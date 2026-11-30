@@ -1,0 +1,198 @@
+
+/* ==========================================
+   CAMPUSOS EXAM MARKS ADMIN
+   ROYAL GOLD THEME
+========================================== */
+
+#examApprovalList {
+    width: 100%;
+    margin-top: 24px;
+    color: #68450a;
+}
+
+.exam-admin-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.exam-admin-header h3 {
+    color: #805000;
+    margin: 0;
+}
+
+.exam-admin-header span {
+    background: #fff0bd;
+    color: #945d00;
+    padding: 9px 16px;
+    border-radius: 20px;
+    font-weight: 700;
+}
+
+.exam-admin-header button {
+    border: 1px solid #d9aa39;
+    background: #fff8df;
+    color: #805000;
+    padding: 10px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.exam-admin-card {
+    background: linear-gradient(145deg, #fffef5, #fff4d6);
+    border: 1px solid #e5c36c;
+    border-radius: 20px;
+    padding: 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 8px 22px rgba(175, 125, 25, 0.13);
+}
+
+.exam-admin-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.exam-admin-card-header h3 {
+    color: #895000;
+    margin: 0 0 6px;
+}
+
+.exam-admin-card-header p {
+    color: #a36a12;
+    margin: 0;
+}
+
+.exam-pending-badge {
+    background: #fff0bd;
+    color: #925700;
+    border: 1px solid #e9c45e;
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.exam-admin-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.exam-admin-details p {
+    background: #fffaf0;
+    border: 1px solid #f0dfb1;
+    border-radius: 12px;
+    padding: 12px;
+    margin: 0;
+    color: #78500d;
+    overflow-wrap: anywhere;
+}
+
+.exam-admin-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin: 20px 0;
+    border-radius: 12px;
+}
+
+.exam-admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 480px;
+    background: #fffdf6;
+}
+
+.exam-admin-table th {
+    background: #f8e5a9;
+    color: #805000;
+    padding: 14px;
+    text-align: left;
+}
+
+.exam-admin-table td {
+    padding: 13px;
+    border-bottom: 1px solid #f0e1bd;
+    color: #684b1c;
+}
+
+.exam-admin-table tr:last-child td {
+    border-bottom: none;
+}
+
+.exam-admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.exam-admin-actions button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.exam-admin-actions button:hover {
+    transform: translateY(-2px);
+}
+
+.exam-approve-btn {
+    background: linear-gradient(135deg, #f6d66e, #d9a52e);
+    color: #684000;
+}
+
+.exam-reject-btn {
+    background: linear-gradient(135deg, #ffe1c7, #f1b08a);
+    color: #8a351c;
+}
+
+.exam-admin-actions button:disabled,
+.exam-admin-header button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.exam-action-message {
+    margin-top: 14px;
+    font-weight: 700;
+}
+
+.exam-admin-empty {
+    text-align: center;
+    padding: 35px 20px;
+    background: #fff9e7;
+    border: 1px solid #ead18b;
+    border-radius: 18px;
+    color: #805000;
+}
+
+@media (max-width: 600px) {
+    .exam-admin-card {
+        padding: 15px;
+    }
+
+    .exam-admin-header {
+        align-items: flex-start;
+    }
+
+    .exam-admin-actions {
+        flex-direction: column;
+    }
+
+    .exam-admin-actions button {
+        width: 100%;
+    }
+}

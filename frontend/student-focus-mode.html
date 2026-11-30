@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10251F">
+  <title>CampusOS | Focus Mode</title>
+  <link rel="stylesheet" href="student-focus-mode.css">
+</head>
+<body>
+  <main class="focus-shell">
+    <header class="focus-header">
+      <a class="back-link" href="student-home.html">← Student Dashboard</a>
+      <span class="brand">CampusOS <span>FOCUS</span></span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">STUDY SMARTER · STAY FOCUSED</p>
+      <h1>Your Focus Space 🎯</h1>
+      <p>Connect your Android Focus Mode app to your CampusOS student account.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">ANDROID DEVICE CONNECTION</p>
+          <h2>Pair your device</h2>
+        </div>
+        <span class="status-pill" id="pairStatus">Not paired</span>
+      </div>
+
+      <p class="description">
+        Generate a temporary one-time code here, then enter it in your
+        CampusOS Focus Mode Android app.
+      </p>
+
+      <button id="generateCodeBtn" class="primary-btn" type="button">
+        Generate pairing code
+      </button>
+
+      <div id="pairCodeArea" class="code-area" hidden>
+        <p class="code-label">YOUR ONE-TIME PAIRING CODE</p>
+        <div class="code-display" id="pairCode">------</div>
+        <p class="expiry" id="codeExpiry">Expires in 5:00</p>
+        <p class="security-note">
+          Keep this code private. It can be used once and expires automatically.
+        </p>
+      </div>
+
+      <p id="pairMessage" class="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel">
+      <p class="eyebrow">HOW IT WORKS</p>
+      <h2>Connect in three steps</h2>
+
+      <div class="steps">
+        <article class="step">
+          <span>1</span>
+          <div>
+            <h3>Generate a code</h3>
+            <p>Sign in to CampusOS and generate a temporary pairing code.</p>
+          </div>
+        </article>
+        <article class="step">
+          <span>2</span>
+          <div>
+            <h3>Open the Android app</h3>
+            <p>Enter the code in your CampusOS Focus Mode Android app.</p>
+          </div>
+        </article>
+        <article class="step">
+          <span>3</span>
+          <div>
+            <h3>Start focusing</h3>
+            <p>Blocking happens on your Android device. WhatsApp and YouTube remain allowed.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">YOUR ACTIVITY</p>
+          <h2>Recent focus sessions</h2>
+        </div>
+        <button id="refreshHistoryBtn" class="secondary-btn" type="button">Refresh</button>
+      </div>
+      <div id="historyArea" class="history-area">
+        <p class="muted">Loading your focus history...</p>
+      </div>
+    </section>
+
+    <p class="privacy-note">
+      Focus Mode uses your student login to associate sessions with your account.
+      App blocking happens on your Android device, not inside the web dashboard.
+    </p>
+  </main>
+
+  <script type="module" src="student-focus-mode.js"></script>
+</body>
+</html>

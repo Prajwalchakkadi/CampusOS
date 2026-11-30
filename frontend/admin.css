@@ -1,111 +1,1120 @@
 
+/* ==========================================
+   CAMPUSOS ADMIN PORTAL
+   Karnataka Red • Gold • Ivory 3D Theme
+========================================== */
+
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+:root {
+    --admin-red: #b71c2c;
+    --admin-red-light: #e53935;
+    --admin-gold: #e5a900;
+    --admin-yellow: #ffd54f;
+    --admin-ivory: #fff9e9;
+    --admin-cream: #fff1c7;
+    --admin-text: #673b24;
+    --admin-muted: #866b52;
+    --admin-glass: rgba(255, 253, 243, 0.88);
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background: #f1f5f9;
-  color: #1e293b;
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--admin-text);
+    background-color: var(--admin-ivory);
+    background-image:
+        linear-gradient(
+            135deg,
+            rgba(255, 249, 233, 0.82),
+            rgba(255, 231, 166, 0.68)
+        ),
+        url("campus-backgrounds/campus_photo_1.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
 }
 
+/* HEADER */
+
 .header {
-  background: #101c36;
-  color: white;
-  padding: 25px 20px;
-  text-align: center;
+    position: relative;
+    padding: 30px 18px;
+    text-align: center;
+    color: #fff9e9;
+    background: linear-gradient(
+        120deg,
+        #a91526,
+        #c62828,
+        #e5a900
+    );
+    border-bottom: 5px solid var(--admin-gold);
+    box-shadow: 0 8px 25px rgba(125, 54, 20, 0.22);
 }
 
 .header h1 {
-  font-size: 30px;
-  margin-bottom: 8px;
+    font-size: clamp(27px, 5vw, 38px);
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 7px;
 }
 
 .header p {
-  color: #cbd5e1;
+    color: #fff0bd;
+    font-size: 15px;
 }
+
+/* MAIN CONTAINER */
 
 .container {
-  width: 92%;
-  max-width: 1100px;
-  margin: 25px auto;
+    width: min(94%, 1180px);
+    margin: 30px auto;
 }
 
+/* WELCOME */
+
 .welcome {
-  background: white;
-  padding: 25px;
-  border-radius: 12px;
-  margin-bottom: 25px;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+    padding: 28px;
+    margin-bottom: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-left: 6px solid var(--admin-red);
+    border-radius: 20px;
+    background: var(--admin-glass);
+    box-shadow: 0 14px 35px rgba(116, 70, 23, 0.15);
+    backdrop-filter: blur(12px);
 }
 
 .welcome h2 {
-  color: #142b50;
-  margin-bottom: 10px;
+    color: var(--admin-red);
+    font-size: 25px;
+    margin-bottom: 10px;
 }
 
 .welcome p {
-  color: #64748b;
+    color: var(--admin-muted);
+    line-height: 1.6;
 }
 
+/* STATISTICS */
+
 .stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 18px;
-  margin-bottom: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
 }
 
 .card {
-  background: white;
-  padding: 25px;
-  border-radius: 12px;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.06);
-  border-left: 5px solid #2563eb;
+    padding: 24px;
+    border-radius: 18px;
+    background: var(--admin-glass);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-top: 5px solid var(--admin-gold);
+    box-shadow: 0 12px 28px rgba(116, 70, 23, 0.14);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 35px rgba(116, 70, 23, 0.2);
 }
 
 .card h3 {
-  font-size: 15px;
-  color: #64748b;
+    color: var(--admin-muted);
+    font-size: 15px;
 }
 
 .card p {
-  font-size: 32px;
-  font-weight: bold;
-  margin-top: 12px;
-  color: #142b50;
+    color: var(--admin-red);
+    font-size: 34px;
+    font-weight: 800;
+    margin-top: 12px;
 }
 
-.applications {
-  background: white;
-  padding: 22px;
-  border-radius: 12px;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+/* MODULE GRID */
+
+.admin-module-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin: 25px 0 35px;
 }
 
-.applications h2 {
-  margin-bottom: 20px;
-  color: #142b50;
+/* MODULE CARDS */
+
+.admin-module-card {
+    position: relative;
+    min-height: 145px;
+    padding: 24px 18px;
+    overflow: hidden;
+    text-align: left;
+    color: var(--admin-text);
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-top: 5px solid var(--admin-gold);
+    border-radius: 20px;
+    background: rgba(255, 252, 239, 0.91);
+    box-shadow:
+        0 12px 25px rgba(116, 70, 23, 0.16),
+        inset 0 1px 2px rgba(255, 255, 255, 0.9);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
+
+.admin-module-card::after {
+    content: "";
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    right: -35px;
+    bottom: -45px;
+    border-radius: 50%;
+    background: rgba(255, 213, 79, 0.24);
+    transition: transform 0.3s ease;
+}
+
+.admin-module-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-top-color: var(--admin-red);
+    box-shadow: 0 20px 38px rgba(116, 70, 23, 0.23);
+}
+
+.admin-module-card:hover::after {
+    transform: scale(1.5);
+}
+
+.admin-module-card:active {
+    transform: translateY(-2px) scale(0.99);
+}
+
+.admin-module-card:focus-visible {
+    outline: 3px solid var(--admin-red);
+    outline-offset: 4px;
+}
+
+/* MODULE PANELS */
+
+.admin-panel {
+    padding: 25px;
+    margin: 25px 0;
+    border-radius: 22px;
+    background: rgba(255, 252, 240, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-top: 6px solid var(--admin-red);
+    box-shadow: 0 16px 38px rgba(116, 70, 23, 0.17);
+    backdrop-filter: blur(12px);
+}
+
+.admin-panel h2 {
+    color: var(--admin-red);
+    margin: 15px 0;
+}
+
+.admin-panel h3 {
+    color: #986000;
+    margin: 18px 0 12px;
+}
+
+/* BACK BUTTON */
+
+.back-home {
+    display: inline-block;
+    padding: 11px 17px;
+    color: white;
+    background: linear-gradient(120deg, var(--admin-red), #d84335);
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 12px rgba(183, 28, 44, 0.2);
+    transition: transform 0.2s ease;
+}
+
+.back-home:hover {
+    transform: translateY(-2px);
+}
+
+/* ADMIN SECTIONS */
+
+.admin-section,
+.applications,
+.timetable-admin {
+    padding: 24px;
+    margin: 22px 0;
+    border-radius: 17px;
+    background: rgba(255, 255, 255, 0.76);
+    border: 1px solid rgba(229, 169, 0, 0.3);
+    box-shadow: 0 8px 22px rgba(116, 70, 23, 0.1);
+}
+
+.admin-section h2,
+.applications h2,
+.timetable-admin h2 {
+    color: var(--admin-red);
+    margin-bottom: 18px;
+}
+
+/* FORMS AND INPUTS */
+
+.admin-section input,
+.admin-section select,
+.admin-section textarea,
+#assignmentForm input,
+#assignmentForm select,
+#timetableForm input,
+#timetableForm select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    margin: 9px 0 16px;
+    color: var(--admin-text);
+    background: #fffdf5;
+    border: 1px solid #e4c77b;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.admin-section input:focus,
+.admin-section select:focus,
+.admin-section textarea:focus,
+#assignmentForm input:focus,
+#assignmentForm select:focus,
+#timetableForm input:focus,
+#timetableForm select:focus {
+    outline: 2px solid var(--admin-gold);
+    border-color: var(--admin-red);
+}
+
+.admin-section label,
+#assignmentForm label,
+#timetableForm label {
+    display: block;
+    color: #754b28;
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+/* BUTTONS */
+
+.admin-section button,
+.applications button,
+#assignmentForm button,
+#timetableForm button,
+#loadTimetableBtn,
+.timetable-admin-card button {
+    padding: 11px 17px;
+    margin: 7px 5px 7px 0;
+    color: white;
+    background: linear-gradient(120deg, var(--admin-red), #d84335);
+    border: none;
+    border-radius: 9px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 12px rgba(183, 28, 44, 0.17);
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.admin-section button:hover,
+.applications button:hover,
+#assignmentForm button:hover,
+#timetableForm button:hover,
+#loadTimetableBtn:hover,
+.timetable-admin-card button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+/* APPLICATIONS */
 
 #applicationList {
-  color: #64748b;
-  overflow-x: auto;
+    color: var(--admin-muted);
+    overflow-x: auto;
+}
+
+#applicationList > *,
+#timetableList > * {
+    margin-bottom: 14px;
+}
+
+/* ASSIGNMENTS */
+
+#assignmentForm {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 18px;
+}
+
+/* TIMETABLE */
+
+#timetableForm {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 18px;
+}
+
+#timetableMessage,
+#teacherMessage,
+#assignmentMessage {
+    margin-top: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.timetable-admin hr {
+    border: 0;
+    border-top: 1px solid #ead7a6;
+    margin: 25px 0;
+}
+
+.timetable-admin > p {
+    color: var(--admin-muted);
+    margin-bottom: 18px;
+}
+
+#timetableList {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+    margin-top: 18px;
+}
+
+.timetable-admin-card {
+    padding: 18px;
+    border: 1px solid #efd99e;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #fffef8, #fff1c7);
+    box-shadow: 0 7px 17px rgba(116, 70, 23, 0.1);
+}
+
+/* PLACEHOLDERS */
+
+.module-placeholder,
+#examApprovalList {
+    padding: 20px;
+    margin-top: 15px;
+    border-radius: 13px;
+    color: var(--admin-muted);
+    background: rgba(255, 241, 199, 0.65);
+    border: 1px dashed var(--admin-gold);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 800px) {
+    .admin-module-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 @media (max-width: 600px) {
-  .header h1 {
-    font-size: 25px;
-  }
+    body {
+        background-attachment: scroll;
+    }
 
-  .container {
-    width: 94%;
-  }
+    .header {
+        padding: 23px 12px;
+    }
 
-  .welcome,
-  .applications {
-    padding: 18px;
-  }
+    .container {
+        width: 94%;
+        margin: 18px auto;
+    }
+
+    .welcome,
+    .admin-panel,
+    .admin-section,
+    .applications,
+    .timetable-admin {
+        padding: 17px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .admin-module-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .admin-module-card {
+        min-height: 110px;
+    }
+
+    #assignmentForm,
+    #timetableForm {
+        grid-template-columns: 1fr;
+    }
 }
 
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* ==========================================
+   CAMPUSOS 3D CAMPUS PHOTO COLLAGE
+========================================== */
+
+body {
+    position: relative;
+    isolation: isolate;
+}
+
+.campus-collage {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 12px;
+    padding: 18px;
+    overflow: hidden;
+    pointer-events: none;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 247, 218, 0.38),
+        rgba(255, 230, 165, 0.42)
+    );
+}
+
+.campus-collage img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+    border: 4px solid rgba(255, 255, 255, 0.85);
+    border-radius: 20px;
+    box-shadow:
+        0 15px 35px rgba(120, 65, 20, 0.24),
+        0 4px 10px rgba(183, 28, 44, 0.12);
+    opacity: 0.52;
+    transform: perspective(900px) rotateX(2deg);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Different 3D positions */
+
+.campus-collage img:nth-child(1) {
+    transform: perspective(900px) rotateY(4deg) rotateZ(-1deg);
+}
+
+.campus-collage img:nth-child(2) {
+    transform: perspective(900px) translateY(12px) rotateZ(1deg);
+}
+
+.campus-collage img:nth-child(3) {
+    transform: perspective(900px) rotateY(-4deg) rotateZ(1deg);
+}
+
+.campus-collage img:nth-child(4) {
+    transform: perspective(900px) rotateY(-3deg) rotateZ(1deg);
+}
+
+.campus-collage img:nth-child(5) {
+    transform: perspective(900px) translateY(-10px) rotateZ(-1deg);
+}
+
+.campus-collage img:nth-child(6) {
+    transform: perspective(900px) rotateY(3deg) rotateZ(1deg);
+}
+
+/* Warm ivory glass layer */
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 249, 233, 0.65),
+        rgba(255, 237, 190, 0.62)
+    );
+}
+
+@media (max-width: 600px) {
+    .campus-collage {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(3, 1fr);
+        gap: 7px;
+        padding: 8px;
+    }
+
+    .campus-collage img {
+        border-width: 3px;
+        border-radius: 13px;
+        opacity: 0.38;
+    }
+}
+
+
+/* Hide personal photo from Admin background */
+.campus-collage img:nth-child(6) {
+    display: none !important;
+}
+
+/* Hide all personal photos from Admin background */
+.campus-collage {
+    display: none !important;
+}
+
+body {
+    background-image: linear-gradient(
+        135deg,
+        #fff9e9,
+        #ffe8a3,
+        #fff3d0
+    ) !important;
+}
+
+/* =====================================
+   PREMIUM ANIMATED 3D CAMPUS COLLAGE
+===================================== */
+
+body {
+    background-image: none !important;
+    background-color: #fff5d9;
+}
+
+body::after {
+    display: none !important;
+}
+
+.campus-collage {
+    display: grid !important;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 16px;
+    padding: 22px;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 247, 220, 0.35),
+        rgba(255, 225, 150, 0.35)
+    );
+}
+
+.campus-collage img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.78;
+    border: 5px solid rgba(255,255,255,0.9);
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(120,65,20,0.25);
+    animation: campusFloat 6s ease-in-out infinite;
+}
+
+.campus-collage img:nth-child(1) {
+    transform: perspective(900px) rotateY(8deg);
+}
+
+.campus-collage img:nth-child(2) {
+    animation-delay: -1s;
+}
+
+.campus-collage img:nth-child(3) {
+    animation-delay: -2s;
+    transform: perspective(900px) rotateY(-8deg);
+}
+
+.campus-collage img:nth-child(4) {
+    animation-delay: -3s;
+}
+
+.campus-collage img:nth-child(5) {
+    animation-delay: -4s;
+}
+
+/* Exclude personal photo */
+.campus-collage img:nth-child(6) {
+    display: none !important;
+}
+
+@keyframes campusFloat {
+    0%, 100% {
+        translate: 0 0;
+    }
+    50% {
+        translate: 0 -12px;
+    }
+}
+
+@media(max-width:600px) {
+    .campus-collage {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(3, 1fr);
+        gap: 8px;
+        padding: 9px;
+    }
+
+    .campus-collage img {
+        border-radius: 14px;
+        border-width: 3px;
+        opacity: 0.65;
+    }
+}
+
+/* =========================================
+   CAMPUSOS ROYAL GOLD 3D BACKGROUND
+   No personal photos or human images
+========================================= */
+
+body {
+    position: relative;
+    isolation: isolate;
+    background: #fff8e8 !important;
+    overflow-x: hidden;
+}
+
+.campus-collage {
+    display: block !important;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 15% 20%, rgba(255, 204, 65, .34), transparent 35%),
+        radial-gradient(ellipse at 85% 65%, rgba(198, 40, 40, .13), transparent 35%),
+        linear-gradient(135deg, #fff9e9, #ffedbd, #fff5dc);
+}
+
+/* 3D futuristic campus building */
+
+.campus-collage::before {
+    content: "";
+    position: absolute;
+    width: min(75vw, 850px);
+    height: 34vh;
+    min-height: 190px;
+    left: 50%;
+    bottom: -35px;
+    transform: translateX(-50%) perspective(800px) rotateX(5deg);
+    border: 5px solid rgba(255, 255, 255, .8);
+    border-radius: 20px 20px 0 0;
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 45px,
+            rgba(255, 255, 255, .8) 46px 51px
+        ),
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 35px,
+            rgba(255, 255, 255, .65) 36px 41px
+        ),
+        linear-gradient(135deg, #f9d77a, #fff0c0 45%, #e7ad42);
+    box-shadow:
+        0 -12px 40px rgba(222, 165, 40, .2),
+        0 0 60px rgba(229, 169, 0, .22);
+    opacity: .52;
+    animation: campusBuilding 7s ease-in-out infinite;
+}
+
+/* Floating golden and red ribbon */
+
+.campus-collage::after {
+    content: "";
+    position: absolute;
+    width: 125vw;
+    height: 190px;
+    left: -12%;
+    top: 12%;
+    border: 18px solid transparent;
+    border-top-color: rgba(221, 35, 40, .78);
+    border-bottom-color: rgba(242, 184, 35, .85);
+    border-radius: 50%;
+    transform: rotate(-9deg);
+    filter: drop-shadow(0 12px 12px rgba(160, 75, 20, .17));
+    animation: royalRibbon 9s ease-in-out infinite alternate;
+}
+
+/* Floating golden orbs */
+
+.admin-module-card,
+.card {
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+}
+
+/* Premium gold glass cards */
+
+.admin-module-card {
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,.94),
+        rgba(255,239,190,.88)
+    ) !important;
+    border: 1px solid rgba(226, 172, 42, .55) !important;
+    box-shadow:
+        0 15px 30px rgba(126, 76, 19, .13),
+        inset 0 2px 5px rgba(255,255,255,.95) !important;
+}
+
+.admin-module-card:hover {
+    transform: translateY(-9px) rotateX(2deg) !important;
+    box-shadow:
+        0 22px 40px rgba(160, 90, 20, .2),
+        0 0 18px rgba(238, 184, 49, .25) !important;
+}
+
+.admin-panel {
+    background: rgba(255, 252, 239, .95) !important;
+    border: 1px solid rgba(225, 170, 40, .5) !important;
+    box-shadow: 0 18px 40px rgba(130, 77, 20, .15) !important;
+}
+
+@keyframes campusBuilding {
+    0%, 100% {
+        transform: translateX(-50%) perspective(800px) rotateX(5deg);
+    }
+    50% {
+        transform: translateX(-50%) perspective(800px) rotateX(2deg) translateY(-7px);
+    }
+}
+
+@keyframes royalRibbon {
+    from {
+        transform: rotate(-9deg) translateY(-8px);
+    }
+    to {
+        transform: rotate(-5deg) translateY(12px);
+    }
+}
+
+@media(max-width:600px) {
+    .campus-collage::before {
+        width: 95vw;
+        height: 25vh;
+    }
+
+    .campus-collage::after {
+        top: 15%;
+        height: 100px;
+        border-width: 10px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .campus-collage::before,
+    .campus-collage::after {
+        animation: none !important;
+    }
+}
+
+
+/* ==========================================
+   ADMIN EVENTS AND NOTICES MANAGEMENT
+========================================== */
+
+#adminEventForm {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 5px;
+}
+
+#adminEventForm input,
+#adminEventForm select,
+#adminEventForm textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    margin: 7px 0 14px;
+    border: 1px solid #e4c77b;
+    border-radius: 10px;
+    background: #fffdf5;
+    color: var(--admin-text);
+    font: inherit;
+}
+
+#adminEventForm label {
+    color: var(--admin-text);
+    font-weight: 700;
+}
+
+#adminEventForm .admin-event-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0 18px;
+}
+
+#adminEventForm .admin-event-checkbox input {
+    width: auto;
+    margin: 0;
+}
+
+#adminEventForm button,
+#adminEventsRefresh,
+.admin-event-actions button {
+    padding: 11px 16px;
+    border: 0;
+    border-radius: 9px;
+    background: linear-gradient(120deg, var(--admin-red), #d84335);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#adminEventCancelEdit {
+    background: linear-gradient(120deg, #9b7517, var(--admin-gold));
+}
+
+.admin-event-card,
+.admin-event-registration {
+    padding: 18px;
+    margin: 15px 0;
+    border: 1px solid rgba(229, 169, 0, 0.45);
+    border-left: 5px solid var(--admin-gold);
+    border-radius: 14px;
+    background: #fffdf5;
+    box-shadow: 0 7px 18px rgba(116, 70, 23, 0.09);
+    overflow-wrap: anywhere;
+}
+
+.admin-event-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.admin-event-heading h3 {
+    margin: 5px 0;
+    color: var(--admin-red);
+}
+
+.admin-event-status {
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: #fff1c7;
+    color: #754b28;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.admin-event-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.admin-event-actions button {
+    margin: 0;
+}
+
+#adminEventsMessage {
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    .admin-event-actions {
+        flex-direction: column;
+    }
+
+    .admin-event-actions button {
+        width: 100%;
+    }
+}
+
+/* ==========================================
+   CAMPUSOS ADMIN ANNOUNCEMENTS DASHBOARD
+   Karnataka-inspired red, yellow and gold
+========================================== */
+
+#announcements-panel .admin-section {
+    background: linear-gradient(145deg, #fffdf3, #fff1c7);
+    border: 1px solid rgba(183, 28, 44, 0.16);
+    border-radius: 18px;
+    padding: 22px;
+    margin-bottom: 24px;
+    box-shadow: 0 10px 28px rgba(103, 59, 36, 0.10);
+}
+
+#announcements-panel .admin-section h2 {
+    color: #b71c2c;
+    font-weight: 800;
+}
+
+#adminAnnouncementForm {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+#adminAnnouncementForm label {
+    color: #673b24;
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+#adminAnnouncementForm input,
+#adminAnnouncementForm select,
+#adminAnnouncementForm textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    border: 1px solid #e5c76d;
+    border-radius: 11px;
+    background: #fffefa;
+    color: #673b24;
+    font: inherit;
+    outline: none;
+}
+
+#adminAnnouncementForm input:focus,
+#adminAnnouncementForm select:focus,
+#adminAnnouncementForm textarea:focus {
+    border-color: #b71c2c;
+    box-shadow: 0 0 0 3px rgba(183, 28, 44, 0.10);
+}
+
+#adminAnnouncementForm button,
+#adminAnnouncementsRefresh,
+.admin-announcement-publish {
+    padding: 12px 17px;
+    border: 0;
+    border-radius: 11px;
+    background: linear-gradient(120deg, #b71c2c, #e53935);
+    color: #fff;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 5px 12px rgba(183, 28, 44, 0.18);
+}
+
+#adminAnnouncementForm button:hover,
+#adminAnnouncementsRefresh:hover,
+.admin-announcement-publish:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+#adminAnnouncementForm button:disabled,
+.admin-announcement-publish:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#adminAnnouncementsMessage {
+    min-height: 22px;
+    font-weight: 700;
+    margin-top: 14px;
+}
+
+#adminAnnouncementsList {
+    display: grid;
+    gap: 16px;
+    margin-top: 18px;
+}
+
+.admin-announcement-card {
+    padding: 19px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid #efd98c;
+    border-left: 5px solid #b71c2c;
+    box-shadow: 0 7px 18px rgba(103, 59, 36, 0.08);
+    overflow-wrap: anywhere;
+}
+
+.admin-announcement-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.admin-announcement-heading h3 {
+    color: #8f1725;
+    margin: 0;
+}
+
+.admin-announcement-message {
+    color: #673b24;
+    line-height: 1.7;
+    white-space: pre-wrap;
+}
+
+.admin-announcement-card p {
+    color: #866b52;
+    line-height: 1.5;
+}
+
+.admin-announcement-status {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: #fff1c7;
+    color: #806000;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.admin-announcement-status.published {
+    background: #e4f4dc;
+    color: #27632a;
+}
+
+.admin-announcement-status.draft {
+    background: #fff1c7;
+    color: #806000;
+}
+
+.admin-announcement-publish {
+    margin-top: 10px;
+    background: linear-gradient(120deg, #9a6b00, #e5a900);
+    color: #fff;
+}
+
+@media (max-width: 600px) {
+    #announcements-panel .admin-section {
+        padding: 15px;
+    }
+
+    .admin-announcement-card {
+        padding: 14px;
+    }
+
+    .admin-announcement-heading {
+        align-items: flex-start;
+    }
+}
+
+/* END ADMIN ANNOUNCEMENTS DASHBOARD */

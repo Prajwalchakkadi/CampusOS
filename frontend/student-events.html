@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events & Notices | CampusOS</title>
+  <link rel="stylesheet" href="student-home.css">
+  <link rel="stylesheet" href="student-events.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <span class="brand-icon">🎓</span>
+        <span>CampusOS</span>
+      </div>
+
+      <nav class="nav">
+        <a class="nav-link" href="student-home.html"><span class="nav-icon">🏠</span> Home</a>
+        <a class="nav-link" href="student-profile.html"><span class="nav-icon">👤</span> My Profile</a>
+        <a class="nav-link" href="student-attendance.html"><span class="nav-icon">📅</span> Attendance</a>
+        <a class="nav-link" href="student-timetable.html"><span class="nav-icon">🗓️</span> My Timetable</a>
+        <a class="nav-link" href="#"><span class="nav-icon">📚</span> Academics</a>
+        <a class="nav-link" href="#"><span class="nav-icon">📝</span> Planner</a>
+        <a class="nav-link" href="student-ai.html"><span class="nav-icon">🤖</span> AI Assistant</a>
+        <a class="nav-link" href="#"><span class="nav-icon">📖</span> Library</a>
+        <a class="nav-link" href="#"><span class="nav-icon">🚌</span> Bus</a>
+        <a class="nav-link" href="#"><span class="nav-icon">🏢</span> Hostel</a>
+        <a class="nav-link" href="#"><span class="nav-icon">🗺️</span> Campus Map</a>
+        <a class="nav-link active" href="student-events.html"><span class="nav-icon">🎉</span> Events & Notices</a>
+        <a class="nav-link" href="student-notifications.html"><span class="nav-icon">🔔</span> Notifications</a>
+        <a class="nav-link" href="#"><span class="nav-icon">📈</span> Improvement</a>
+        <a class="nav-link" href="#"><span class="nav-icon">⚙️</span> Settings</a>
+      </nav>
+
+      <button class="logout-btn" id="logoutBtn" type="button">↪ Logout</button>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu">☰</button>
+        <div>
+          <div class="topbar-title">CampusOS</div>
+          <div class="topbar-subtitle">Student Portal</div>
+        </div>
+        <div class="connection-status" id="connectionLabel">Connecting...</div>
+      </header>
+
+      <section class="events-page">
+        <section class="events-hero">
+          <div>
+            <span class="events-eyebrow">CAMPUS LIFE • UPDATES</span>
+            <h1>Events & Notices</h1>
+            <p>Discover campus activities, stay informed and participate in college events.</p>
+          </div>
+          <div class="events-hero-icon">🎓</div>
+        </section>
+
+        <section class="events-stats">
+          <article class="event-stat">
+            <span class="stat-icon">🎉</span>
+            <div><strong id="totalEvents">0</strong><span>Published items</span></div>
+          </article>
+          <article class="event-stat">
+            <span class="stat-icon">📅</span>
+            <div><strong id="upcomingEvents">0</strong><span>Upcoming events</span></div>
+          </article>
+          <article class="event-stat">
+            <span class="stat-icon">✓</span>
+            <div><strong id="myRegistrations">0</strong><span>My registrations</span></div>
+          </article>
+        </section>
+
+        <section class="events-content">
+          <div class="events-toolbar">
+            <div>
+              <h2>Campus updates</h2>
+              <p>Explore published events and important notices.</p>
+            </div>
+            <button class="events-refresh" id="refreshEvents" type="button">↻ Refresh</button>
+          </div>
+
+          <div class="events-filters" id="eventFilters">
+            <button class="event-filter active" data-filter="upcoming" type="button">Upcoming</button>
+            <button class="event-filter" data-filter="all" type="button">All</button>
+            <button class="event-filter" data-filter="notices" type="button">Notices</button>
+            <button class="event-filter" data-filter="past" type="button">Past</button>
+            <button class="event-filter" data-filter="mine" type="button">My registrations</button>
+          </div>
+
+          <div class="events-list" id="eventsList">
+            <div class="events-state">Loading published events...</div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="student-events.js"></script>
+</body>
+</html>

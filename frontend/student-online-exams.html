@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#064e3b">
+    <title>CampusOS | Online Examinations</title>
+    <link rel="stylesheet" href="student-online-exams.css">
+    <script src="student-online-exams.js" defer></script>
+</head>
+<body>
+
+<header class="exam-header">
+    <a class="exam-brand" href="student-dashboard.html">
+        <span class="brand-icon">C</span>
+        <span>CampusOS</span>
+    </a>
+
+    <div class="header-actions">
+        <span class="portal-label">STUDENT PORTAL</span>
+        <a href="student-dashboard.html" class="back-link">← Dashboard</a>
+    </div>
+</header>
+
+<main class="exam-container">
+
+    <section class="exam-hero">
+        <div>
+            <p class="eyebrow">CAMPUSOS LEARNING SYSTEM</p>
+            <h1>Online Examinations</h1>
+            <p>Prepare, attempt and track your examinations in one place.</p>
+        </div>
+        <div class="hero-icon">✎</div>
+    </section>
+
+    <section class="exam-stats">
+        <article class="stat-card">
+            <span>Available</span>
+            <strong id="availableCount">0</strong>
+        </article>
+        <article class="stat-card">
+            <span>In Progress</span>
+            <strong id="progressCount">0</strong>
+        </article>
+        <article class="stat-card">
+            <span>Completed</span>
+            <strong id="completedCount">0</strong>
+        </article>
+    </section>
+
+    <section id="examListSection">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">YOUR EXAMINATIONS</p>
+                <h2>Examination Centre</h2>
+            </div>
+            <button id="refreshExams" class="refresh-btn" type="button">
+                ↻ Refresh
+            </button>
+        </div>
+
+        <div id="examMessage" class="message-box">
+            Loading your examinations...
+        </div>
+
+        <div id="examList" class="exam-grid"></div>
+    </section>
+
+    <section id="activeExamSection" class="active-exam-section" hidden>
+        <div class="active-exam-top">
+            <div>
+                <p class="eyebrow">EXAMINATION IN PROGRESS</p>
+                <h2 id="activeExamTitle">Examination</h2>
+                <p id="activeExamSubject"></p>
+            </div>
+
+            <div class="timer-card">
+                <span>TIME REMAINING</span>
+                <strong id="examTimer">--:--</strong>
+            </div>
+        </div>
+
+        <div class="exam-progress-track">
+            <div id="questionProgress"></div>
+        </div>
+
+        <div class="question-info">
+            <span id="questionCounter">Question 1</span>
+            <span id="questionMarks">0 marks</span>
+        </div>
+
+        <article class="question-card">
+            <h3 id="questionText">Loading question...</h3>
+            <div id="questionOptions" class="question-options"></div>
+        </article>
+
+        <div class="question-navigation">
+            <button id="previousQuestion" class="secondary-btn" type="button">
+                ← Previous
+            </button>
+            <button id="nextQuestion" class="primary-btn" type="button">
+                Next →
+            </button>
+        </div>
+
+        <div class="submit-area">
+            <p>Your selected answers are preserved in this browser during refreshes.</p>
+            <button id="submitExam" class="submit-btn" type="button">
+                Submit Examination
+            </button>
+        </div>
+    </section>
+
+    <section id="resultSection" class="result-section" hidden>
+        <div class="result-icon">✓</div>
+        <p class="eyebrow">EXAMINATION RESULT</p>
+        <h2>Examination Completed</h2>
+        <div class="result-score" id="resultScore">0 / 0</div>
+
+        <div class="result-stats">
+            <div>
+                <strong id="resultCorrect">0</strong>
+                <span>Correct Answers</span>
+            </div>
+            <div>
+                <strong id="resultTotal">0</strong>
+                <span>Total Questions</span>
+            </div>
+            <div>
+                <strong id="resultPercentage">0%</strong>
+                <span>Percentage</span>
+            </div>
+        </div>
+
+        <p id="resultMessage"></p>
+
+        <button id="backToExams" class="primary-btn" type="button">
+            Back to Examinations
+        </button>
+    </section>
+
+</main>
+
+<footer class="exam-footer">
+    CampusOS · Intelligent Campus Management System
+</footer>
+
+</body>
+</html>

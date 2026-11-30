@@ -553,3 +553,390 @@ button {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================
+   CAMPUSOS PREMIUM 3D HOME - REFERENCE DESIGN
+========================================== */
+
+:root {
+  --primary: #087f5b;
+  --emerald: #10b981;
+  --mint: #d1fae5;
+  --gold: #facc15;
+  --dark: #10251f;
+  --bg: #effbf4;
+  --ink: #173b2e;
+  --muted: #71877b;
+  --line: #dcefe4;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 78% 12%, rgba(16,185,129,.20), transparent 32%),
+    radial-gradient(ellipse at 35% 75%, rgba(167,243,208,.28), transparent 40%),
+    linear-gradient(135deg,#f5fff8,#e8f8ee 55%,#f5fff9);
+  background-attachment: fixed;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 255px;
+  background: linear-gradient(160deg,#10251f 0%,#073f32 55%,#064e3b 100%);
+  box-shadow: 8px 0 30px rgba(3,45,32,.18);
+  border-right: 1px solid rgba(255,255,255,.08);
+}
+
+.brand-mark {
+  background: linear-gradient(145deg,#34d399,#059669);
+  border: 1px solid rgba(255,255,255,.25);
+  box-shadow: 0 6px 0 #046c4d, 0 12px 22px rgba(16,185,129,.25);
+}
+
+.nav {
+  gap: 8px;
+}
+
+.nav-link {
+  min-height: 39px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  transition: all .25s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: linear-gradient(110deg,#047857,#10a879);
+  box-shadow: 0 5px 0 rgba(0,0,0,.12),0 9px 20px rgba(0,0,0,.16);
+  transform: translateX(4px);
+}
+
+.help-card {
+  background: linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.045));
+  box-shadow: 0 8px 20px rgba(0,0,0,.12);
+}
+
+/* Main area */
+.main-area {
+  background: transparent;
+}
+
+.topbar {
+  background: rgba(255,255,255,.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(8,127,91,.10);
+  box-shadow: 0 5px 22px rgba(8,70,48,.055);
+}
+
+.page-content {
+  max-width: 1500px;
+  padding-top: 8px !important;
+  padding-bottom: 45px;
+}
+
+/* Welcome */
+.welcome-row {
+  margin-bottom: 25px;
+}
+
+.welcome-row h1 {
+  letter-spacing: -.8px;
+}
+
+.welcome-row h1 span {
+  color: #087f5b;
+}
+
+.eyebrow {
+  color: #087f5b;
+}
+
+/* 3D hero banner */
+.hero-card {
+  min-height: 225px;
+  padding: 32px;
+  border: 1px solid rgba(255,255,255,.18);
+  background:
+    radial-gradient(circle at 83% 25%,rgba(255,255,255,.13),transparent 24%),
+    linear-gradient(115deg,#064e3b 0%,#047857 58%,#10b981 100%);
+  border-radius: 24px;
+  box-shadow:
+    0 8px 0 #075b43,
+    0 19px 38px rgba(4,120,87,.23);
+}
+
+.hero-card::before {
+  width: 300px;
+  height: 300px;
+  right: 8%;
+  top: -150px;
+  background: rgba(255,255,255,.055);
+}
+
+.hero-card::after {
+  width: 220px;
+  height: 220px;
+  right: -55px;
+  bottom: -125px;
+  background: rgba(255,255,255,.08);
+}
+
+.hero-content h2 {
+  text-shadow: 0 2px 12px rgba(0,0,0,.12);
+}
+
+.hero-tag {
+  background: rgba(250,204,21,.14);
+  box-shadow: inset 0 0 12px rgba(250,204,21,.06);
+}
+
+.campus-art {
+  filter: drop-shadow(0 15px 13px rgba(0,0,0,.15));
+}
+
+.campus-scene {
+  transition: transform .45s ease;
+}
+
+.hero-card:hover .campus-scene {
+  transform: rotateX(53deg) rotateZ(-35deg) translateY(-5px);
+}
+
+/* Service section */
+.section-heading {
+  margin-bottom: 18px;
+}
+
+.section-heading h2 {
+  font-size: 20px;
+  letter-spacing: -.3px;
+}
+
+/* Reference screenshot uses two columns */
+.module-grid {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 15px;
+}
+
+.module-card {
+  min-height: 125px;
+  padding: 17px;
+  border: 1px solid rgba(8,127,91,.10);
+  border-radius: 18px;
+  background: linear-gradient(145deg,#ffffff 0%,#fbfffc 100%);
+  box-shadow:
+    0 5px 0 #e0f1e6,
+    0 10px 22px rgba(8,90,61,.075);
+  transition: transform .25s ease,box-shadow .25s ease;
+}
+
+.module-card:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 9px 0 #c8e9d5,
+    0 19px 30px rgba(8,90,61,.14);
+}
+
+.module-card .card-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 14px;
+  box-shadow:
+    inset 0 2px 4px rgba(255,255,255,.8),
+    0 4px 8px rgba(0,0,0,.055);
+}
+
+.module-card h3 {
+  color: #173b2e;
+  font-size: 13px;
+}
+
+.module-card p {
+  font-size: 10.5px;
+  line-height: 1.55;
+}
+
+.module-card .arrow {
+  opacity: .65;
+  transition: transform .2s ease,opacity .2s ease;
+}
+
+.module-card:hover .arrow {
+  opacity: 1;
+  transform: translate(3px,-3px);
+}
+
+/* Notices and footer */
+.notice-card {
+  border-radius: 18px;
+  box-shadow: 0 8px 22px rgba(8,90,61,.07);
+}
+
+.notice-placeholder {
+  background: linear-gradient(145deg,#effcf4,#e5f7ed);
+}
+
+.footer {
+  color: #6e8c7c;
+}
+
+/* Responsive layout */
+@media (max-width: 1050px) {
+  .module-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .hero-card {
+    min-height: auto;
+    padding: 23px;
+  }
+
+  .hero-content h2 {
+    font-size: 25px;
+  }
+
+  .module-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 11px;
+  }
+
+  .module-card {
+    min-height: 135px;
+    padding: 14px;
+  }
+
+  .module-card .card-icon {
+    width: 39px;
+    height: 39px;
+  }
+
+  .notice-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 360px) {
+  .module-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+
+
+/* ==========================================
+   CAMPUSOS - SLOW EMERALD PARTICLES
+========================================== */
+
+.campus-particles {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+    contain: strict;
+}
+
+.campus-particle {
+    position: absolute;
+    bottom: -20px;
+    border-radius: 50%;
+    background: #6ee7b7;
+    opacity: 0;
+    box-shadow: 0 0 6px #6ee7b7,
+                0 0 14px rgba(110,231,183,0.5);
+    animation: emeraldFloat linear infinite;
+    will-change: transform, opacity;
+}
+
+@keyframes emeraldFloat {
+    0% {
+        transform: translate3d(0,0,0) scale(0.6);
+        opacity: 0;
+    }
+    10% { opacity: 0.65; }
+    50% {
+        transform: translate3d(35px,-50vh,0) scale(1);
+        opacity: 0.45;
+    }
+    100% {
+        transform: translate3d(-25px,-110vh,0) scale(0.4);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .campus-particle {
+        animation: none;
+        display: none;
+    }
+}
+
+
+/* ==========================================
+   PARTICLE VISIBILITY FIX
+========================================== */
+
+.campus-particles {
+    z-index: 1 !important;
+}
+
+/* Keep dashboard content above particles */
+.sidebar,
+.main,
+header,
+main,
+.dashboard-content {
+    position: relative;
+    z-index: 2;
+}
+
+/* More visible emerald particles */
+.campus-particle {
+    background: #A7F3D0;
+    box-shadow:
+        0 0 8px #6EE7B7,
+        0 0 18px rgba(16,185,129,0.8),
+        0 0 30px rgba(16,185,129,0.35);
+    opacity: 0;
+}
+
+
+
+/* STUDENT HOME NOTIFICATION BADGE */
+.home-notification-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  margin-left: auto;
+  padding: 0 6px;
+  border-radius: 20px;
+  background: #facc15;
+  color: #064e3b;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.home-notification-badge[hidden] {
+  display: none;
+}
+
+/* FIX: Keep Student Dashboard sidebar fixed */
+.sidebar {
+    position: fixed;
+}

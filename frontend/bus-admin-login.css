@@ -1,0 +1,547 @@
+:root {
+    --green: #047857;
+    --bright: #10B981;
+    --mint: #D1FAE5;
+    --yellow: #FACC15;
+    --dark: #10251F;
+    --light: #F0FDF4;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: var(--dark);
+    background: var(--light);
+}
+
+.bus-login-layout {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+}
+
+.bus-login-visual {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+    padding: 35px 6%;
+    color: white;
+    background: linear-gradient(145deg, #064e3b, #047857 55%, #10b981);
+}
+
+.brand,
+.mobile-brand {
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    color: white;
+    text-decoration: none;
+}
+
+.brand span,
+.mobile-brand span {
+    color: var(--yellow);
+}
+
+.bus-scene {
+    position: relative;
+    height: 390px;
+    max-width: 650px;
+    margin: 35px auto 0;
+    perspective: 900px;
+}
+
+.scene-glow {
+    position: absolute;
+    width: 330px;
+    height: 260px;
+    left: 50%;
+    top: 40px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: #a7f3d0;
+    opacity: 0.18;
+    filter: blur(45px);
+}
+
+.scene-sun {
+    position: absolute;
+    right: 13%;
+    top: 28px;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fef3c7, #facc15);
+    box-shadow: 0 0 45px #facc1580;
+    animation: sunPulse 4s ease-in-out infinite;
+}
+
+.scene-cloud {
+    position: absolute;
+    width: 95px;
+    height: 25px;
+    border-radius: 30px;
+    background: #ffffffb0;
+    filter: blur(1px);
+    animation: cloudMove 13s linear infinite;
+}
+
+.scene-cloud::before,
+.scene-cloud::after {
+    content: "";
+    position: absolute;
+    bottom: 8px;
+    border-radius: 50%;
+    background: inherit;
+}
+
+.scene-cloud::before {
+    left: 18px;
+    width: 35px;
+    height: 35px;
+}
+
+.scene-cloud::after {
+    right: 16px;
+    width: 28px;
+    height: 28px;
+}
+
+.cloud-one {
+    top: 70px;
+    left: 8%;
+}
+
+.cloud-two {
+    top: 125px;
+    right: 5%;
+    transform: scale(.7);
+    animation-delay: -6s;
+}
+
+.scene-road {
+    position: absolute;
+    left: -10%;
+    right: -10%;
+    bottom: 36px;
+    height: 105px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #263b35, #14251f);
+    transform: perspective(250px) rotateX(15deg);
+    box-shadow: 0 12px 25px #001b1260;
+}
+
+.road-line {
+    position: absolute;
+    top: 52px;
+    left: 0;
+    width: 200%;
+    border-top: 5px dashed #facc15;
+    animation: roadMove 1.5s linear infinite;
+}
+
+.scene-campus {
+    position: absolute;
+    bottom: 115px;
+    font-size: 52px;
+    filter: drop-shadow(0 9px 5px #002d2050);
+}
+
+.campus-one {
+    left: 8%;
+}
+
+.campus-two {
+    right: 12%;
+    font-size: 62px;
+}
+
+.campus-three {
+    right: 2%;
+    bottom: 130px;
+    font-size: 43px;
+}
+
+.animated-bus {
+    position: absolute;
+    z-index: 2;
+    width: 310px;
+    height: 165px;
+    left: 50%;
+    bottom: 100px;
+    transform: translateX(-50%);
+    animation: busFloat 3s ease-in-out infinite;
+}
+
+.bus-shadow {
+    position: absolute;
+    width: 90%;
+    height: 23px;
+    bottom: -17px;
+    left: 5%;
+    border-radius: 50%;
+    background: #001a12a0;
+    filter: blur(9px);
+}
+
+.bus-body {
+    position: absolute;
+    inset: 0 0 18px;
+    border-radius: 23px 31px 15px 15px;
+    background: linear-gradient(160deg, #d1fae5 0%, #ffffff 28%, #10b981 29%, #047857 85%);
+    border: 3px solid #d1fae5;
+    box-shadow: 0 12px 0 #064e3b, 0 22px 35px #002d2060;
+    transform: rotateY(-9deg);
+}
+
+.bus-destination {
+    position: absolute;
+    top: 8px;
+    left: 13px;
+    color: #064e3b;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.bus-windows {
+    position: absolute;
+    top: 31px;
+    left: 12px;
+    display: flex;
+    gap: 7px;
+}
+
+.bus-windows span {
+    width: 53px;
+    height: 37px;
+    border: 3px solid #ffffff;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #a7f3d0, #256b60 75%);
+    box-shadow: inset 0 0 12px #ffffff40;
+}
+
+.bus-front {
+    position: absolute;
+    right: 9px;
+    top: 24px;
+    width: 70px;
+    height: 66px;
+    border-radius: 8px 18px 5px 5px;
+    background: linear-gradient(135deg, #a7f3d0, #164e43);
+    border: 3px solid white;
+    transform: skewY(-5deg);
+}
+
+.bus-windshield {
+    position: absolute;
+    inset: 5px;
+    border-radius: 5px 13px 4px 4px;
+    background: linear-gradient(130deg, #d1fae5, #256b60);
+}
+
+.bus-headlight {
+    position: absolute;
+    right: -8px;
+    bottom: -16px;
+    width: 15px;
+    height: 11px;
+    border-radius: 4px;
+    background: #fef3c7;
+    box-shadow: 0 0 16px #facc15;
+}
+
+.bus-bumper {
+    position: absolute;
+    right: -5px;
+    bottom: 4px;
+    width: 25px;
+    height: 12px;
+    border-radius: 5px;
+    background: #d1d5db;
+}
+
+.bus-wheel {
+    position: absolute;
+    bottom: -22px;
+    width: 43px;
+    height: 43px;
+    border: 6px solid #26332f;
+    border-radius: 50%;
+    background: radial-gradient(circle, #d1d5db 0 23%, #64746e 25% 48%, #17251f 50%);
+    box-shadow: 0 4px 5px #001a12;
+    animation: wheelSpin 1.2s linear infinite;
+}
+
+.wheel-left {
+    left: 37px;
+}
+
+.wheel-right {
+    right: 48px;
+}
+
+.bus-wheel div {
+    position: absolute;
+    inset: 8px;
+    border: 2px dashed #e5e7eb;
+    border-radius: 50%;
+}
+
+.visual-copy {
+    position: relative;
+    z-index: 3;
+    max-width: 570px;
+    margin: 0 auto;
+}
+
+.eyebrow {
+    color: var(--yellow);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.visual-copy h1 {
+    margin: 12px 0;
+    font-size: clamp(30px, 4vw, 46px);
+    line-height: 1.12;
+}
+
+.visual-copy p {
+    max-width: 480px;
+    color: #d1fae5;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+.bus-login-panel {
+    display: grid;
+    place-items: center;
+    padding: 35px 22px;
+    background: linear-gradient(145deg, #f0fdf4, #ffffff);
+}
+
+.bus-login-card {
+    width: 100%;
+    max-width: 410px;
+    padding: 35px;
+    border: 1px solid #d1fae5;
+    border-radius: 24px;
+    background: #ffffff;
+    box-shadow: 0 20px 55px #064e3b12;
+}
+
+.mobile-brand {
+    display: none;
+    color: var(--green);
+    margin-bottom: 25px;
+}
+
+.login-icon {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 19px;
+    background: var(--mint);
+    font-size: 34px;
+    box-shadow: 0 8px 20px #04785718;
+}
+
+.bus-login-card .eyebrow {
+    margin-top: 25px;
+    color: var(--green);
+}
+
+.bus-login-card h2 {
+    margin: 8px 0;
+    font-size: 29px;
+}
+
+.subtitle {
+    margin: 0 0 25px;
+    color: #64746e;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.bus-login-card label {
+    display: block;
+    margin: 17px 0 8px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.bus-login-card input {
+    width: 100%;
+    min-height: 49px;
+    padding: 12px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 11px;
+    outline: none;
+    font-size: 14px;
+    background: #fbfffc;
+}
+
+.bus-login-card input:focus {
+    border-color: var(--bright);
+    box-shadow: 0 0 0 3px #10b98120;
+}
+
+#busLoginButton {
+    width: 100%;
+    min-height: 51px;
+    margin-top: 24px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(110deg, #047857, #10b981);
+    color: white;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 18px #04785730;
+    transition: transform .2s, box-shadow .2s;
+}
+
+#busLoginButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 23px #04785740;
+}
+
+#busLoginButton:disabled {
+    opacity: .65;
+    cursor: wait;
+}
+
+.forgot-link {
+    display: block;
+    margin: 17px auto;
+    padding: 5px;
+    border: 0;
+    background: transparent;
+    color: var(--green);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#busLoginMessage {
+    min-height: 22px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.security-note {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    padding: 13px;
+    border-radius: 11px;
+    background: #f0fdf4;
+    color: #356153;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.back-link {
+    display: block;
+    margin-top: 24px;
+    text-align: center;
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+@keyframes busFloat {
+    0%, 100% { transform: translate(-50%, 0) rotate(-.5deg); }
+    50% { transform: translate(-50%, -9px) rotate(.5deg); }
+}
+
+@keyframes wheelSpin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes roadMove {
+    to { transform: translateX(-90px); }
+}
+
+@keyframes cloudMove {
+    0% { translate: -25px 0; }
+    50% { translate: 25px 0; }
+    100% { translate: -25px 0; }
+}
+
+@keyframes sunPulse {
+    50% { transform: scale(1.08); box-shadow: 0 0 60px #facc1580; }
+}
+
+@media (max-width: 850px) {
+    .bus-login-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .bus-login-visual {
+        min-height: 500px;
+        padding: 25px 6%;
+    }
+
+    .bus-scene {
+        height: 310px;
+        margin-top: 15px;
+        transform: scale(.9);
+        transform-origin: center top;
+    }
+
+    .visual-copy {
+        margin-top: -5px;
+    }
+
+    .bus-login-panel {
+        padding: 35px 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .bus-login-visual {
+        min-height: 430px;
+    }
+
+    .bus-scene {
+        height: 255px;
+        transform: scale(.75);
+        transform-origin: center top;
+        margin-bottom: -45px;
+    }
+
+    .visual-copy h1 {
+        font-size: 29px;
+    }
+
+    .visual-copy p {
+        font-size: 13px;
+    }
+
+    .bus-login-card {
+        padding: 25px 21px;
+    }
+
+    .mobile-brand {
+        display: block;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}

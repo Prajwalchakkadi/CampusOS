@@ -69,18 +69,41 @@ function getDashboard(role) {
         Teacher: "teacher-dashboard.html",
         Parent: "parent-dashboard.html",
         Administrator: "admin.html",
-        Warden: "warden-dashboard.html"
+        Warden: "warden-dashboard.html",
+        LibraryAdmin: "library-admin-dashboard.html",
+        BusAdmin: "bus-admin-dashboard.html",
+        BusDriver: "bus-driver-dashboard.html"
     };
 
     return dashboards[role] || null;
 }
 
-function getActualRole(claims) {
-    if (claims.admin === true) {
+function getActualRole(claims, selectedRole) {
+    if (selectedRole === "Administrator" && claims.admin === true) {
         return "Administrator";
     }
 
-    const role = claims.role;
+    if (
+        selectedRole === "BusAdmin" &&
+        claims.busAdmin === true
+    ) {
+        return "BusAdmin";
+    }
+
+    if (
+        selectedRole === "LibraryAdmin" &&
+        claims.role === "LibraryAdmin" &&
+        claims.libraryAdmin === true
+    ) {
+        return "LibraryAdmin";
+    }
+
+    if (
+        selectedRole === "BusDriver" &&
+        claims.busDriver === true
+    ) {
+        return "BusDriver";
+    }
 
     const allowedRoles = [
         "Student",
@@ -90,8 +113,11 @@ function getActualRole(claims) {
         "Warden"
     ];
 
-    if (allowedRoles.includes(role)) {
-        return role;
+    if (
+        selectedRole === claims.role &&
+        allowedRoles.includes(selectedRole)
+    ) {
+        return selectedRole;
     }
 
     return null;
@@ -142,7 +168,7 @@ if (loginForm) {
             const user = credential.user;
 
             const tokenResult = await user.getIdTokenResult(true);
-            const actualRole = getActualRole(tokenResult.claims);
+            const actualRole = getActualRole(tokenResult.claims, selectedRole);
 
             if (!actualRole) {
                 await signOut(auth);
@@ -151,19 +177,74 @@ if (loginForm) {
                 );
             }
 
-            if (actualRole !== selectedRole) {
-                await signOut(auth);
-                throw new Error(
-                    "Selected role does not match your account. Please select " +
-                    actualRole + "."
-                );
-            }
-
             const dashboard = getDashboard(actualRole);
 
             if (!dashboard) {
                 await signOut(auth);
                 throw new Error("Dashboard not configured for this account.");
+            }
+
+            if (actualRole === "LibraryAdmin") {
+                const profileResponse = await fetch("/api/library/admin/me", {
+                    headers: {
+                        Authorization: `Bearer ${tokenResult.token}`
+                    }
+                });
+
+                const profileData = await profileResponse.json().catch(() => ({}));
+
+                if (
+                    !profileResponse.ok ||
+                    profileData.success !== true ||
+                    profileData.libraryAdmin?.accountStatus !== "active"
+                ) {
+                    await signOut(auth);
+                    throw new Error(
+                        profileData.message || "Your Library Admin account is not active."
+                    );
+                }
+            }
+
+            if (actualRole === "BusAdmin") {
+                const profileResponse = await fetch("/api/bus/admin/me", {
+                    headers: {
+                        Authorization: `Bearer ${tokenResult.token}`
+                    }
+                });
+
+                const profileData = await profileResponse.json().catch(() => ({}));
+
+                if (
+                    !profileResponse.ok ||
+                    profileData.success !== true ||
+                    profileData.busAdmin?.accountStatus !== "active"
+                ) {
+                    await signOut(auth);
+                    throw new Error(
+                        profileData.message || "Your Bus Admin account is not active."
+                    );
+                }
+            }
+
+            if (actualRole === "BusDriver") {
+                const profileResponse = await fetch("/api/bus/driver/me", {
+                    headers: {
+                        Authorization: `Bearer ${tokenResult.token}`
+                    }
+                });
+
+                const profileData = await profileResponse.json().catch(() => ({}));
+
+                if (
+                    !profileResponse.ok ||
+                    profileData.success !== true ||
+                    profileData.busDriver?.accountStatus !== "active"
+                ) {
+                    await signOut(auth);
+                    throw new Error(
+                        profileData.message || "Your Bus Driver account is not active."
+                    );
+                }
             }
 
             saveSession(tokenResult.token, user, actualRole);

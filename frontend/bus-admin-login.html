@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#047857">
+    <title>Bus Admin Login | CampusOS</title>
+    <link rel="stylesheet" href="bus-admin-login.css">
+</head>
+<body>
+    <main class="bus-login-layout">
+
+        <section class="bus-login-visual">
+            <a href="index.html" class="brand">Campus<span>OS</span></a>
+
+            <div class="bus-scene" aria-hidden="true">
+                <div class="scene-glow"></div>
+                <div class="scene-sun"></div>
+
+                <div class="scene-cloud cloud-one"></div>
+                <div class="scene-cloud cloud-two"></div>
+
+                <div class="scene-road">
+                    <div class="road-line"></div>
+                </div>
+
+                <div class="scene-campus campus-one">🏫</div>
+                <div class="scene-campus campus-two">🌳</div>
+                <div class="scene-campus campus-three">🌲</div>
+
+                <div class="animated-bus">
+                    <div class="bus-shadow"></div>
+                    <div class="bus-body">
+                        <div class="bus-destination">CAMPUSOS</div>
+                        <div class="bus-windows">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <div class="bus-front">
+                            <div class="bus-windshield"></div>
+                            <div class="bus-headlight"></div>
+                        </div>
+                        <div class="bus-bumper"></div>
+                        <div class="bus-wheel wheel-left">
+                            <div></div>
+                        </div>
+                        <div class="bus-wheel wheel-right">
+                            <div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="visual-copy">
+                <span class="eyebrow">CAMPUSOS TRANSPORT</span>
+                <h1>Every journey, connected.</h1>
+                <p>Manage college buses, drivers, routes and live student transport operations from one intelligent workspace.</p>
+            </div>
+        </section>
+
+        <section class="bus-login-panel">
+            <div class="bus-login-card">
+                <div class="mobile-brand">Campus<span>OS</span></div>
+
+                <div class="login-icon">🚌</div>
+                <p class="eyebrow">TRANSPORT STAFF ACCESS</p>
+                <h2>Bus Admin Login</h2>
+                <p class="subtitle">Sign in using your registered Bus Admin credentials.</p>
+
+                <form id="busLoginForm">
+                    <label for="busEmail">Email address</label>
+                    <input
+                        type="email"
+                        id="busEmail"
+                        placeholder="Enter your registered email"
+                        autocomplete="username"
+                        required
+                    >
+
+                    <label for="busPassword">Password</label>
+                    <input
+                        type="password"
+                        id="busPassword"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button type="submit" id="busLoginButton">
+                        Sign in to Bus Portal
+                    </button>
+                </form>
+
+                <button type="button" id="forgotBusPassword" class="forgot-link">
+                    Forgot password?
+                </button>
+
+                <p id="busLoginMessage" role="status" aria-live="polite"></p>
+
+                <div class="security-note">
+                    <span>🔒</span>
+                    Restricted access for authorised CampusOS Transport Administrators only.
+                </div>
+
+                <a href="index.html" class="back-link">← Back to CampusOS Login</a>
+            </div>
+        </section>
+
+    </main>
+
+    <script type="module" src="bus-admin-login.js"></script>
+</body>
+</html>

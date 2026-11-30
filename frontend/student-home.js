@@ -126,3 +126,39 @@ if (logoutBtn) {
 if (token && role === "Student") {
   loadStudentHome();
 }
+
+
+// ==========================================
+// STUDENT NOTIFICATION UNREAD BADGE
+// ==========================================
+
+async function loadStudentNotificationCount() {
+  const badge = $("homeUnreadBadge");
+  if (!badge || !token || role !== "Student") return;
+
+  try {
+    const response = await fetch(`${API_URL}/api/notifications`, {
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+    });
+
+    if (!response.ok) {
+      throw new Error("Unable to load notification count.");
+    }
+
+    const result = await response.json();
+    const count = Number(result.unreadCount) || 0;
+
+    badge.textContent = count > 99 ? "99+" : count;
+    badge.hidden = count === 0;
+
+  } catch (error) {
+    console.warn("Notification badge:", error.message);
+  }
+}
+
+
+if (token && role === "Student") {
+  loadStudentNotificationCount();
+}

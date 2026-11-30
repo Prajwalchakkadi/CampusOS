@@ -84,25 +84,35 @@ async function authenticateStudent(req, res, next) {
     }
 }
 
+// GEMINI TEMPORARY ERROR DETECTION
+function isTemporaryGeminiError(error) {
+    const code = String(error.code || "").toLowerCase();
+    const status = Number(error.status || (/^\d+$/.test(code) ? code : 0));
+    const message = String(error.message || "").toLowerCase();
+
+    return (
+        [429, 500, 502, 503, 504, 529].includes(status) ||
+        ["unavailable", "service_unavailable", "resource_exhausted", "internal"].includes(code) ||
+        /high demand|temporarily unavailable|overloaded|fetch failed|timeout|timed out/.test(message)
+    );
+}
+
 // GEMINI AUTOMATIC RETRY
 async function generateWithRetry(ai, request) {
-    const maxAttempts = 3;
+    const maxAttempts = 4;
 
     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
         try {
             return await ai.models.generateContent(request);
         } catch (error) {
-            const status = Number(error.status || error.code || 0);
-            const temporary = [429, 500, 503].includes(status);
-
-            if (!temporary || attempt === maxAttempts) {
+            if (!isTemporaryGeminiError(error) || attempt === maxAttempts) {
                 throw error;
             }
 
-            const delay = attempt * 2000;
+            const delay = 2000 * (2 ** (attempt - 1));
 
             console.log(
-                `CampusOS AI: temporary Gemini error (${status}). Retrying in ${delay / 1000}s. Attempt ${attempt + 1}/${maxAttempts}.`
+                `CampusOS AI: temporary Gemini error. Retrying in ${delay / 1000}s. Attempt ${attempt + 1}/${maxAttempts}.`
             );
 
             await new Promise(resolve => setTimeout(resolve, delay));
@@ -165,9 +175,7 @@ router.post(
         } catch (error) {
             console.error("CampusOS AI error:", error.message);
 
-            const status = Number(error.status || error.code || 0);
-
-            if ([429, 500, 503].includes(status)) {
+            if (isTemporaryGeminiError(error)) {
                 return res.status(503).json({
                     success: false,
                     message: "Gemini AI is currently busy. Please try again in a little while."

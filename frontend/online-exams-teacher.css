@@ -1,0 +1,272 @@
+/* CAMPUSOS - TEACHER ONLINE EXAMINATIONS */
+
+.online-exam-workspace {
+    display: grid;
+    gap: 22px;
+    margin-top: 22px;
+    color: var(--text-primary, #153d32);
+}
+
+.online-exam-intro,
+.online-exam-card {
+    background: linear-gradient(145deg, #ffffff, #edfff5);
+    border: 1px solid #c9ead8;
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: 0 12px 30px rgba(13, 75, 49, .09);
+}
+
+.online-exam-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+}
+
+.online-exam-intro h3,
+.online-exam-card h3 {
+    margin: 8px 0;
+    color: #124b35;
+}
+
+.online-exam-intro p {
+    color: #648276;
+    line-height: 1.6;
+}
+
+.online-exam-tag {
+    color: #168653;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.online-exam-icon {
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #b9f4d0, #42bd83);
+    color: #075333;
+    font-size: 30px;
+    box-shadow: 0 8px 18px #16865330;
+}
+
+.online-exam-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.online-exam-stat {
+    padding: 20px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #e4fff0, #c8f3dc);
+    border: 1px solid #b5e7ca;
+    box-shadow: 0 7px 18px #0c70401a;
+}
+
+.online-exam-stat span {
+    display: block;
+    color: #54816a;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.online-exam-stat strong {
+    display: block;
+    margin-top: 9px;
+    color: #087044;
+    font-size: 29px;
+}
+
+.online-exam-card-heading,
+.online-exam-question-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.online-exam-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.online-exam-form-grid label {
+    display: grid;
+    gap: 8px;
+    color: #285b45;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.online-exam-form-grid input,
+.online-exam-form-grid select,
+.online-exam-form-grid textarea,
+.online-question-card input,
+.online-question-card select {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #c9e5d5;
+    border-radius: 12px;
+    padding: 12px 13px;
+    background: #fbfffc;
+    color: #173d2d;
+    font: inherit;
+    outline: none;
+}
+
+.online-exam-form-grid input:focus,
+.online-exam-form-grid select:focus,
+.online-exam-form-grid textarea:focus,
+.online-question-card input:focus {
+    border-color: #22a66a;
+    box-shadow: 0 0 0 3px #22a66a20;
+}
+
+.online-exam-full {
+    grid-column: 1 / -1;
+}
+
+.online-exam-question-heading {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid #d9eee1;
+}
+
+.online-question-card {
+    padding: 18px;
+    margin-bottom: 15px;
+    border: 1px solid #c9e8d5;
+    border-radius: 16px;
+    background: #f5fff8;
+}
+
+.online-question-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 13px;
+    color: #13814d;
+    font-weight: 800;
+}
+
+.online-question-card label {
+    display: grid;
+    gap: 7px;
+    margin-top: 12px;
+    color: #416d55;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.online-question-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.online-question-remove {
+    border: 0;
+    background: #ffe8e8;
+    color: #bd3434;
+    border-radius: 9px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.online-exam-add-btn,
+.online-exam-publish-btn,
+#onlineExamRefresh {
+    border: 0;
+    border-radius: 12px;
+    padding: 12px 17px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.online-exam-add-btn {
+    background: #d9f8e6;
+    color: #087044;
+}
+
+.online-exam-publish-btn {
+    background: linear-gradient(135deg, #087044, #27ad70);
+    color: white;
+    box-shadow: 0 7px 17px #08704435;
+}
+
+#onlineExamRefresh {
+    background: #e0f8e9;
+    color: #087044;
+}
+
+.online-exam-form-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 23px;
+}
+
+#onlineExamFormStatus {
+    color: #168653;
+    font-size: 13px;
+}
+
+#onlineExamFormStatus.error {
+    color: #c03939;
+}
+
+.online-exam-item {
+    padding: 15px;
+    border: 1px solid #d2ebdc;
+    border-radius: 13px;
+    margin-bottom: 12px;
+    background: #f8fff9;
+}
+
+.online-exam-item button {
+    border: 0;
+    border-radius: 9px;
+    background: #d9f8e6;
+    color: #087044;
+    padding: 9px 12px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.online-exam-muted {
+    color: #718b7c;
+    font-size: 13px;
+}
+
+@media (max-width: 650px) {
+    .online-exam-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .online-exam-form-grid,
+    .online-question-options {
+        grid-template-columns: 1fr;
+    }
+
+    .online-exam-intro {
+        align-items: flex-start;
+    }
+
+    .online-exam-card,
+    .online-exam-intro {
+        padding: 17px;
+    }
+
+    .online-exam-form-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+}

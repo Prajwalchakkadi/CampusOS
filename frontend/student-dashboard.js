@@ -457,10 +457,49 @@ if ($("enrollFaceBtn")) {
 // STUDY TIMER
 // ==========================================
 
+
+const STUDY_PROGRESS_KEY = "campusos_study_progress";
+const STUDY_GOAL_KEY = "campusos_study_goal";
+
+function getTodayKey() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+}
+
+function readStudyProgress() {
+    try {
+        const data = JSON.parse(localStorage.getItem(STUDY_PROGRESS_KEY) || "null");
+        if (data && data.date === getTodayKey()) return data;
+    } catch (e) {}
+    return { date: getTodayKey(), seconds: 0 };
+}
+
+function updateStudyProgress() {
+    const progress = readStudyProgress();
+    const goal = Math.min(12, Math.max(1, Number($("studyGoalInput")?.value) || 4));
+    const minutes = Math.floor((progress.seconds || 0) / 60);
+    const hours = Math.floor(minutes / 60);
+    const remainder = minutes % 60;
+    const percent = Math.min(100, (progress.seconds / (goal * 3600)) * 100);
+
+    if ($("studyProgressBar")) $("studyProgressBar").style.width = percent + "%";
+    if ($("studyProgressText")) {
+        $("studyProgressText").textContent =
+            `${hours} hour(s) ${remainder} minutes studied today · ${Math.round(percent)}% of goal`;
+    }
+}
+
+function saveStudyGoal() {
+    const input = $("studyGoalInput");
+    if (!input) return;
+    input.value = Math.min(12, Math.max(1, Number(input.value) || 4));
+    localStorage.setItem(STUDY_GOAL_KEY, input.value);
+    updateStudyProgress();
+}
+
 function formatTime(seconds) {
     const minutes = Math.floor(seconds / 60);
     const secs = seconds % 60;
-
     return `${String(minutes).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
 }
 
@@ -470,11 +509,27 @@ function updateTimer() {
 
 function stopTimer() {
     clearInterval(timerInterval);
-
     timerInterval = null;
     timerRunning = false;
-
     setText("timerStartBtn", "Start");
+}
+
+if ($("studyGoalInput")) {
+    const savedGoal = Number(localStorage.getItem(STUDY_GOAL_KEY));
+    if (savedGoal >= 1 && savedGoal <= 12) $("studyGoalInput").value = savedGoal;
+    $("studyGoalInput").addEventListener("change", saveStudyGoal);
+}
+
+if ($("studyDurationSelect")) {
+    $("studyDurationSelect").addEventListener("change", () => {
+        if (timerRunning) {
+            setText("timerStatus", "Pause the timer before changing session length.");
+            return;
+        }
+        remainingSeconds = Number($("studyDurationSelect").value) * 60;
+        updateTimer();
+        setText("timerStatus", "Session length updated. Ready to focus!");
+    });
 }
 
 if ($("timerStartBtn")) {
@@ -486,22 +541,22 @@ if ($("timerStartBtn")) {
         }
 
         timerRunning = true;
-
         setText("timerStartBtn", "Pause");
         setText("timerStatus", "Stay focused!");
 
         timerInterval = setInterval(() => {
-            remainingSeconds--;
-            updateTimer();
+            if (remainingSeconds > 0) {
+                remainingSeconds--;
+                const progress = readStudyProgress();
+                progress.seconds = (progress.seconds || 0) + 1;
+                localStorage.setItem(STUDY_PROGRESS_KEY, JSON.stringify(progress));
+                updateStudyProgress();
+                updateTimer();
+            }
 
             if (remainingSeconds <= 0) {
                 stopTimer();
-
-                setText(
-                    "timerStatus",
-                    "Study session complete!"
-                );
-
+                setText("timerStatus", "Study session complete!");
                 showToast("Great work! Take a short break.");
             }
         }, 1000);
@@ -511,19 +566,16 @@ if ($("timerStartBtn")) {
 if ($("timerResetBtn")) {
     $("timerResetBtn").addEventListener("click", () => {
         stopTimer();
-
-        remainingSeconds = 25 * 60;
-
+        const duration = Number($("studyDurationSelect")?.value) || 25;
+        remainingSeconds = duration * 60;
         updateTimer();
-
-        setText(
-            "timerStatus",
-            "Timer reset to 25 minutes."
-        );
+        setText("timerStatus", `Timer reset to ${duration} minutes.`);
     });
 }
 
-// ==========================================
+updateTimer();
+updateStudyProgress();
+
 // STUDY TASKS
 // ==========================================
 

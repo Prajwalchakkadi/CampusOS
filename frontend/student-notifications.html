@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications | CampusOS</title>
+  <link rel="stylesheet" href="student-home.css">
+  <link rel="stylesheet" href="student-notifications.css">
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="student-home.html">
+    <span class="brand-mark">C</span>
+    <span>CampusOS</span>
+  </a>
+
+  <p class="nav-label">STUDENT WORKSPACE</p>
+
+  <nav class="nav">
+    <a class="nav-link" href="student-home.html"><span class="nav-icon">🏠</span> Home</a>
+    <a class="nav-link" href="student-profile.html"><span class="nav-icon">👤</span> My Profile</a>
+    <a class="nav-link" href="student-attendance.html"><span class="nav-icon">📅</span> Attendance</a>
+    <a class="nav-link" href="student-timetable.html"><span class="nav-icon">🗓️</span> My Timetable</a>
+    <a class="nav-link" href="student-academics.html"><span class="nav-icon">📚</span> Academics</a>
+    <a class="nav-link" href="student-planner.html"><span class="nav-icon">⏱️</span> Study Planner</a>
+    <a class="nav-link" href="student-ai.html"><span class="nav-icon">🤖</span> AI Assistant</a>
+    <a class="nav-link" href="student-library.html"><span class="nav-icon">📖</span> Library</a>
+    <a class="nav-link" href="student-bus.html"><span class="nav-icon">🚌</span> College Bus</a>
+    <a class="nav-link" href="student-hostel.html"><span class="nav-icon">🏢</span> Hostel</a>
+    <a class="nav-link" href="student-campus-map.html"><span class="nav-icon">🗺️</span> Campus Map</a>
+    <a class="nav-link" href="student-events.html"><span class="nav-icon">🎉</span> Events & Notices</a>
+    <a class="nav-link" href="student-notifications.html"><span class="nav-icon">🔔</span> Notifications <span id="sidebarUnread" class="notification-badge" hidden>0</span></a>
+    <a class="nav-link" href="student-improvement.html"><span class="nav-icon">📈</span> Improvement</a>
+    <a class="nav-link" href="student-settings.html"><span class="nav-icon">⚙️</span> Settings</a>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <div class="help-card">
+      <strong>🌟 Keep Growing!</strong>
+      <p>Your learning journey starts here. Explore, learn and achieve.</p>
+    </div>
+    <button class="logout-btn" id="logoutBtn" type="button">↪ Log out</button>
+  </div>
+</aside>
+
+<main class="main-area">
+  <header class="topbar">
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu">☰</button>
+    <div>
+      <h2>Notifications</h2>
+      <p id="connectionLabel">Connecting...</p>
+    </div>
+  </header>
+
+  <section class="notifications-page">
+    <div class="notification-heading">
+      <div>
+        <p class="eyebrow">STUDENT WORKSPACE</p>
+        <h1>Your Notifications 🔔</h1>
+        <p class="subtitle">Stay updated with your campus activities and important alerts.</p>
+      </div>
+      <div class="unread-summary">
+        <span id="unreadCount">0</span>
+        <small>Unread</small>
+      </div>
+    </div>
+
+    <div class="notification-toolbar">
+      <div class="notification-filters">
+        <button class="filter-btn active" data-filter="all" type="button">All</button>
+        <button class="filter-btn" data-filter="unread" type="button">Unread</button>
+      </div>
+      <button id="markAllRead" class="mark-all-btn" type="button">✓ Mark all as read</button>
+    </div>
+
+    <div id="notificationList" class="notification-list">
+      <div class="notification-state">Loading your notifications...</div>
+    </div>
+  </section>
+</main>
+
+<script src="student-notifications.js"></script>
+</body>
+</html>

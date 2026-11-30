@@ -1,0 +1,233 @@
+/* ==========================================
+   CAMPUSOS - TEACHER EXAM MARKS WORKSPACE
+   Emerald 3D Theme
+========================================== */
+
+#exam-marks .exam-workspace {
+    display: grid;
+    gap: 22px;
+    margin-top: 22px;
+}
+
+#exam-marks .exam-intro {
+    padding: 24px;
+    border: 1px solid rgba(16, 185, 129, .22);
+    border-radius: 20px;
+    background: linear-gradient(135deg, #073b2e, #08765a);
+    color: #ecfdf5;
+    box-shadow: 0 14px 32px rgba(2, 44, 34, .2);
+}
+
+#exam-marks .exam-intro h3 {
+    margin: 0 0 8px;
+    font-size: 21px;
+}
+
+#exam-marks .exam-intro p {
+    margin: 0;
+    color: #c8f7e5;
+    line-height: 1.6;
+}
+
+#exam-marks .exam-form-card,
+#exam-marks .exam-students-card {
+    padding: 24px;
+    border: 1px solid rgba(16, 185, 129, .2);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, .92);
+    box-shadow: 0 12px 30px rgba(4, 47, 36, .09);
+}
+
+#exam-marks .exam-card-heading {
+    margin-bottom: 20px;
+}
+
+#exam-marks .exam-card-heading h3 {
+    margin: 0 0 6px;
+    color: #064e3b;
+}
+
+#exam-marks .exam-card-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+#exam-marks .exam-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+#exam-marks .exam-field {
+    display: grid;
+    gap: 8px;
+}
+
+#exam-marks .exam-field label {
+    color: #14532d;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .5px;
+}
+
+#exam-marks .exam-field input,
+#exam-marks .exam-field select {
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 13px;
+    border: 1px solid #cbded4;
+    border-radius: 12px;
+    background: #f8fffb;
+    color: #123b2e;
+    font: inherit;
+    outline: none;
+}
+
+#exam-marks .exam-field input:focus,
+#exam-marks .exam-field select:focus {
+    border-color: #059669;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, .13);
+}
+
+#exam-marks .exam-action {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+#exam-marks .exam-btn {
+    min-height: 45px;
+    padding: 11px 19px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #047857, #10b981);
+    color: white;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 7px 16px rgba(5, 150, 105, .2);
+}
+
+#exam-marks .exam-btn.secondary {
+    border: 1px solid #a7d9c3;
+    background: #ecfdf5;
+    color: #065f46;
+    box-shadow: none;
+}
+
+#exam-marks .exam-btn:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+#exam-marks .exam-status {
+    min-height: 22px;
+    margin-top: 14px;
+    color: #047857;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+#exam-marks .exam-status.error {
+    color: #b91c1c;
+}
+
+#exam-marks .exam-table-wrap {
+    overflow-x: auto;
+}
+
+#exam-marks .exam-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 460px;
+}
+
+#exam-marks .exam-table th,
+#exam-marks .exam-table td {
+    padding: 13px 12px;
+    border-bottom: 1px solid #e2eee7;
+    text-align: left;
+}
+
+#exam-marks .exam-table th {
+    background: #ecfdf5;
+    color: #065f46;
+    font-size: 11px;
+    letter-spacing: .5px;
+}
+
+#exam-marks .exam-table td {
+    color: #334155;
+    font-size: 14px;
+}
+
+#exam-marks .exam-table input {
+    width: 100px;
+    max-width: 100%;
+    padding: 10px;
+    border: 1px solid #b7d8c8;
+    border-radius: 9px;
+    background: #f8fffb;
+    color: #064e3b;
+}
+
+#exam-marks .exam-empty {
+    padding: 24px;
+    border: 1px dashed #a7d9c3;
+    border-radius: 14px;
+    background: #f0fdf4;
+    color: #477263;
+    text-align: center;
+    line-height: 1.6;
+}
+
+#exam-marks .exam-count {
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 7px 12px;
+    border-radius: 30px;
+    background: #d1fae5;
+    color: #065f46;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+@media (max-width: 650px) {
+    #exam-marks .exam-fields {
+        grid-template-columns: 1fr;
+    }
+
+    #exam-marks .exam-form-card,
+    #exam-marks .exam-students-card {
+        padding: 17px;
+    }
+
+    #exam-marks .exam-intro {
+        padding: 19px;
+    }
+}
+
+/* EXAM MARKS INPUT FIELDS */
+#exam-marks .exam-marks-input {
+    width: 115px;
+    min-height: 40px;
+    padding: 9px 11px;
+    border: 1px solid #a7d9c3;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #064e3b;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+#exam-marks .exam-marks-input:focus {
+    outline: none;
+    border-color: #059669;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, .13);
+}
+
+/* SUCCESS MESSAGE */
+#exam-marks .exam-status.success {
+    color: #047857;
+}

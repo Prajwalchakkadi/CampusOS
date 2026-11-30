@@ -6,48 +6,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CampusOS | Admin Dashboard</title>
     <link rel="stylesheet" href="admin.css">
-
-    <style>
-        .admin-section {
-            background: #fff;
-            padding: 22px;
-            margin: 25px 0;
-            border-radius: 12px;
-            box-shadow: 0 3px 14px rgba(0,0,0,0.08);
-        }
-
-        .admin-section input {
-            display: block;
-            width: 100%;
-            box-sizing: border-box;
-            padding: 12px;
-            margin: 10px 0 18px;
-            border: 1px solid #ccc;
-            border-radius: 7px;
-        }
-
-        .admin-section button {
-            background: #171717;
-            color: white;
-            padding: 12px 18px;
-            border: 0;
-            border-radius: 7px;
-            cursor: pointer;
-        }
-
-        .admin-section button:disabled {
-            opacity: .6;
-            cursor: wait;
-        }
-
-        #teacherMessage {
-            margin-top: 15px;
-            font-weight: bold;
-        }
-    </style>
+<link rel="stylesheet" href="exam-marks-admin.css">
 </head>
 
 <body>
+
+<div class="campus-collage" aria-hidden="true">
+</div>
+
 
 <header class="header">
     <h1>CampusOS</h1>
@@ -55,6 +21,7 @@
 </header>
 
 <main class="container">
+<section id="adminHome">
 
     <section class="welcome">
         <h2>Welcome, Administrator!</h2>
@@ -80,6 +47,54 @@
 
     </section>
 
+    <section class="admin-module-grid">
+        <button class="admin-module-card" data-panel="applications-panel">
+            <span>📋</span><h3>Student Applications</h3>
+            <p>Review and manage student registrations.</p>
+        </button>
+        <button class="admin-module-card" data-panel="teachers-panel">
+            <span>👨‍🏫</span><h3>Teacher Accounts</h3>
+            <p>Create and manage teacher accounts.</p>
+        </button>
+        <button class="admin-module-card" data-panel="assignments-panel">
+            <span>🎓</span><h3>Teacher–Student Assignments</h3>
+            <p>Assign students to teachers and classes.</p>
+        </button>
+        <button class="admin-module-card" data-panel="timetable-panel">
+            <span>🗓️</span><h3>Timetable Management</h3>
+            <p>Create and publish class timetables.</p>
+        </button>
+        <button class="admin-module-card" data-panel="exam-panel">
+            <span>📝</span><h3>Exam Marks Approval</h3>
+            <p>Review and approve submitted exam marks.</p>
+        </button>
+        <button class="admin-module-card" data-panel="events-panel">
+            <span>📅</span><h3>Events & Notices</h3>
+            <p>Create campus events, publish notices and view registrations.</p>
+        </button>
+        <button class="admin-module-card" data-panel="announcements-panel">
+            <span>📢</span>
+            <h3>Announcements & Notifications</h3>
+            <p>Create announcements, publish important updates and notify approved students.</p>
+        </button>
+
+        <button class="admin-module-card" data-panel="campus-panel">
+            <span>🏛️</span><h3>Campus Management</h3>
+            <p>Manage campus resources and facilities.</p>
+        </button>
+        <button class="admin-module-card" data-panel="library-admins-panel">
+            <span>📚</span><h3>Library Admin Accounts</h3>
+            <p>Create and manage separate Library Admin logins.</p>
+        </button>
+        <button class="admin-module-card" data-panel="bus-admins-panel">
+            <span>🚌</span><h3>Bus Admin Accounts</h3>
+            <p>Create and manage separate Bus Admin logins.</p>
+        </button>
+    </section>
+</section>
+
+<section id="teachers-panel" class="admin-panel" hidden>
+    <button type="button" class="back-home">← Back to Home</button>
     <!-- TEACHER ACCOUNT CREATION -->
 
     <section class="admin-section">
@@ -122,7 +137,10 @@
         <p id="teacherMessage" role="status" aria-live="polite"></p>
 
     </section>
+</section>
 
+<section id="applications-panel" class="admin-panel" hidden>
+    <button type="button" class="back-home">← Back to Home</button>
     <!-- EXISTING STUDENT APPLICATION MANAGEMENT -->
 
     <section class="applications">
@@ -135,7 +153,10 @@
 
 
     </section>
+</section>
 
+<section id="assignments-panel" class="admin-panel" hidden>
+    <button type="button" class="back-home">← Back to Home</button>
     <!-- TEACHER-STUDENT ASSIGNMENT MANAGEMENT -->
     <section class="admin-section">
         <h2>Teacher–Student Assignment</h2>
@@ -177,10 +198,417 @@
         <p id="assignmentMessage" role="status" aria-live="polite"></p>
     </section>
 
+</section>
+
+<section id="timetable-panel" class="admin-panel" hidden>
+    <button type="button" class="back-home">← Back to Home</button>
+
+<!-- ==========================================
+     CAMPUSOS TIMETABLE MANAGEMENT
+========================================== -->
+
+<section class="admin-section timetable-admin">
+
+    <h2>🗓️ College Timetable Management</h2>
+
+    <p>
+        Create, manage and publish class and laboratory timetables.
+    </p>
+
+    <form id="timetableForm">
+
+        <label for="timetableSubject">Subject Name</label>
+        <input
+            type="text"
+            id="timetableSubject"
+            placeholder="Example: Programming in C"
+            required
+        >
+
+        <label for="timetableCode">Subject Code</label>
+        <input
+            type="text"
+            id="timetableCode"
+            placeholder="Example: BCS101"
+            required
+        >
+
+        <label for="timetableTeacher">Select Teacher</label>
+        <select id="timetableTeacher" required>
+            <option value="">Select teacher</option>
+        </select>
+
+        <label for="timetableClassroom">Classroom / Lab</label>
+        <input
+            type="text"
+            id="timetableClassroom"
+            placeholder="Example: CSE Room 101"
+            required
+        >
+
+        <label for="timetableDay">Day</label>
+        <select id="timetableDay" required>
+            <option value="">Select day</option>
+            <option>Monday</option>
+            <option>Tuesday</option>
+            <option>Wednesday</option>
+            <option>Thursday</option>
+            <option>Friday</option>
+            <option>Saturday</option>
+        </select>
+
+        <label for="timetableStart">Start Time</label>
+        <input type="time" id="timetableStart" required>
+
+        <label for="timetableEnd">End Time</label>
+        <input type="time" id="timetableEnd" required>
+
+        <label for="timetableType">Class Type</label>
+        <select id="timetableType" required>
+            <option value="">Select class type</option>
+            <option value="Lecture">Lecture</option>
+            <option value="Lab">Laboratory</option>
+        </select>
+
+        <label for="timetableClass">Class</label>
+        <input
+            type="text"
+            id="timetableClass"
+            placeholder="Example: CSE"
+            required
+        >
+
+        <label for="timetableSection">Section</label>
+        <input
+            type="text"
+            id="timetableSection"
+            placeholder="Example: B"
+            required
+        >
+
+        <label for="timetableSemester">Semester</label>
+        <input
+            type="text"
+            id="timetableSemester"
+            placeholder="Example: 1"
+            required
+        >
+
+        <button type="submit" id="saveTimetableBtn">
+            Save Timetable Entry
+        </button>
+
+        <button
+            type="button"
+            id="cancelTimetableEdit"
+            hidden
+        >
+            Cancel Editing
+        </button>
+
+    </form>
+
+    <p
+        id="timetableMessage"
+        role="status"
+        aria-live="polite"
+    ></p>
+
+    <hr>
+
+    <h3>Published and Draft Timetable Entries</h3>
+
+    <button type="button" id="loadTimetableBtn">
+        Refresh Timetable
+    </button>
+
+    <div id="timetableList">
+        Login as administrator to manage timetable entries.
+    </div>
+
+</section>
+
+</section>
+
+<section id="exam-panel" class="admin-panel" hidden>
+    <button type="button" class="back-home">← Back to Home</button>
+    <h2>Exam Marks Approval</h2>
+    <p>Teacher-submitted marks will appear here for administrator review.</p>
+    <div id="examApprovalList"><p>Loading examination submissions...</p></div>
+</section>
+
+<section id="campus-panel" class="admin-panel" hidden>
+    <button type="button" class="back-home">← Back to Home</button>
+
+    <h2>🏛️ Campus Management</h2>
+    <p>Register and manage classroom GPS locations for attendance verification.</p>
+
+    <div class="gps-admin-card">
+        <h3>📍 Classroom GPS Registration</h3>
+        <p>Stand inside the classroom before capturing its GPS coordinates.</p>
+
+        <form id="classroomGpsForm">
+            <label for="gpsVenueType">Venue Type</label>
+            <select id="gpsVenueType" required>
+                <option value="">Select venue type</option>
+                <option value="Classroom">Classroom</option>
+                <option value="Laboratory">Laboratory</option>
+                <option value="Auditorium">Auditorium</option>
+            </select>
+
+            <label for="gpsBuilding">Building</label>
+            <input id="gpsBuilding" type="text" placeholder="Example: Main Block" required maxlength="80">
+
+            <label for="gpsFloor">Floor</label>
+            <input id="gpsFloor" type="text" placeholder="Example: First Floor" required maxlength="40">
+
+            <label for="gpsClassroom">Classroom Name / Number</label>
+            <input id="gpsClassroom" type="text" placeholder="Example: CSE-B Classroom" required maxlength="80">
+
+            <div class="gps-capture-box">
+                <h4>Current GPS Reading</h4>
+                <p id="classroomGpsStatus" role="status" aria-live="polite">GPS has not been captured yet.</p>
+                <p id="classroomGpsCoordinates">Coordinates: Not available</p>
+                <p id="classroomGpsAccuracy">Accuracy: Not available</p>
+
+                <button type="button" id="captureClassroomGps">
+                    📍 Capture Classroom GPS
+                </button>
+            </div>
+
+            <div class="gps-radius-info">
+                <strong>Verification radius: 15 metres</strong>
+                <p>GPS readings with accuracy worse than 30 metres will be rejected.</p>
+            </div>
+
+            <button type="submit" id="saveClassroomGps" disabled>
+                Save Classroom Location
+            </button>
+        </form>
+
+        <p id="classroomGpsMessage" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="gps-admin-card">
+        <h3>Registered Classrooms</h3>
+        <button type="button" id="refreshClassroomsGps">↻ Refresh Locations</button>
+        <div id="registeredClassroomsGps">Loading registered classrooms...</div>
+    </div>
+</section>
+
+
+<section id="announcements-panel" class="admin-panel" hidden>
+    <button type="button" class="back-home">← Back to Home</button>
+
+    <section class="admin-section">
+        <h2>📢 Announcements & Notifications</h2>
+        <p>Create campus-wide announcements and send notifications to all approved students.</p>
+
+        <form id="adminAnnouncementForm">
+            <label for="adminAnnouncementTitle">Announcement Title</label>
+            <input
+                id="adminAnnouncementTitle"
+                name="title"
+                type="text"
+                maxlength="150"
+                placeholder="Enter announcement title"
+                required
+            >
+
+            <label for="adminAnnouncementType">Announcement Category</label>
+            <select id="adminAnnouncementType" name="type" required>
+                <option value="general">General Announcement</option>
+                <option value="important">Important Update</option>
+                <option value="urgent">Urgent Notice</option>
+                <option value="academic">Academic Information</option>
+                <option value="holiday">Holiday Notice</option>
+            </select>
+
+            <label for="adminAnnouncementMessage">Announcement Message</label>
+            <textarea
+                id="adminAnnouncementMessage"
+                name="message"
+                rows="6"
+                maxlength="5000"
+                placeholder="Write your announcement here..."
+                required
+            ></textarea>
+
+            <button type="submit">Save Announcement as Draft</button>
+        </form>
+
+        <p id="adminAnnouncementsMessage" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="admin-section">
+        <h2>Announcement History</h2>
+        <button type="button" id="adminAnnouncementsRefresh">
+            ↻ Refresh Announcements
+        </button>
+
+        <div id="adminAnnouncementsList">
+            Checking administrator access...
+        </div>
+    </section>
+</section>
+
+<section id="events-panel" class="admin-panel" hidden>
+    <button type="button" class="back-home">← Back to Home</button>
+
+    <section class="admin-section">
+        <h2>Events & Notices Management</h2>
+        <p>Create campus events and notices. Save drafts before publishing them to students.</p>
+
+        <form id="adminEventForm">
+            <label for="adminEventTitle">Title</label>
+            <input id="adminEventTitle" name="title" maxlength="150" required>
+
+            <label for="adminEventType">Type</label>
+            <select id="adminEventType" name="type">
+                <option value="event">Campus Event</option>
+                <option value="notice">Notice</option>
+            </select>
+
+            <label for="adminEventCategory">Category</label>
+            <input id="adminEventCategory" name="category" maxlength="80" value="General">
+
+            <label for="adminEventDescription">Description</label>
+            <textarea id="adminEventDescription" name="description" rows="4" maxlength="10000"></textarea>
+
+            <label for="adminEventVenue">Venue</label>
+            <input id="adminEventVenue" name="venue" maxlength="200">
+
+            <label for="adminEventDate">Start Date & Time</label>
+            <input id="adminEventDate" name="date" type="datetime-local">
+
+            <label for="adminEventEndDate">End Date & Time</label>
+            <input id="adminEventEndDate" name="endDate" type="datetime-local">
+
+            <label for="adminEventDeadline">Registration Deadline</label>
+            <input id="adminEventDeadline" name="registrationDeadline" type="datetime-local">
+
+            <label for="adminEventCapacity">Maximum Registrations (optional)</label>
+            <input id="adminEventCapacity" name="maxCapacity" type="number" min="1" step="1">
+
+            <label class="admin-event-checkbox">
+                <input id="adminEventRegistrationOpen" name="registrationOpen" type="checkbox" checked>
+                Allow student registrations
+            </label>
+
+            <label for="adminEventStatus">Publication Status</label>
+            <select id="adminEventStatus" name="status">
+                <option value="draft">Save as Draft</option>
+                <option value="published">Publish to Students</option>
+            </select>
+
+            <button type="submit" id="adminEventSubmit">Create Event / Notice</button>
+            <button type="button" id="adminEventCancelEdit" hidden>Cancel Editing</button>
+        </form>
+
+        <p id="adminEventsMessage" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="admin-section">
+        <h2>Manage Existing Events & Notices</h2>
+        <button type="button" id="adminEventsRefresh">↻ Refresh Events</button>
+        <div id="adminEventsList">Checking administrator access...</div>
+    </section>
+
+    <section class="admin-section">
+        <h2>Student Registrations</h2>
+        <div id="adminEventRegistrations">Select an event and choose View Registrations.</div>
+    </section>
+</section>
+
+
+<section id="library-admins-panel" class="admin-panel" hidden>
+    <button type="button" class="back-home">← Back to Home</button>
+
+    <section class="admin-section">
+        <h2>📚 Library Admin Account Management</h2>
+        <p>Create a separate Library Admin login. The new administrator will receive an email to set their password.</p>
+
+        <form id="libraryAdminCreateForm">
+            <label for="libraryAdminName">Library Admin Full Name</label>
+            <input type="text" id="libraryAdminName" maxlength="100"
+                placeholder="Enter full name" autocomplete="name" required>
+
+            <label for="libraryAdminEmail">Official Email Address</label>
+            <input type="email" id="libraryAdminEmail" maxlength="254"
+                placeholder="Enter email address" autocomplete="email" required>
+
+            <button type="submit" id="libraryAdminCreateButton">
+                Create Library Admin Account
+            </button>
+        </form>
+
+        <p id="libraryAdminCreateMessage" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="admin-section">
+        <h2>Existing Library Admins</h2>
+        <button type="button" id="libraryAdminRefresh">
+            ↻ Refresh Library Admins
+        </button>
+        <div id="libraryAdminList" aria-live="polite">
+            Select Refresh to load Library Admin accounts.
+        </div>
+    </section>
+</section>
+
+<section id="bus-admins-panel" class="admin-panel" hidden>
+    <button type="button" class="back-home">← Back to Home</button>
+
+    <section class="admin-section">
+        <h2>🚌 Bus Admin Account Management</h2>
+        <p>Create a separate Bus Admin account, or grant Bus Admin access to an existing College Administrator account using the same email. Existing administrators keep their current password and can select either role at login.</p>
+
+        <form id="busAdminCreateForm">
+            <label for="busAdminName">Bus Admin Full Name</label>
+            <input type="text" id="busAdminName" maxlength="100"
+                placeholder="Enter full name" autocomplete="name" required>
+
+            <label for="busAdminEmail">Official Email Address</label>
+            <input type="email" id="busAdminEmail" maxlength="254"
+                placeholder="Enter email address" autocomplete="email" required>
+
+            <button type="submit" id="busAdminCreateButton">
+                Create / Grant Bus Admin Access
+            </button>
+        </form>
+
+        <p id="busAdminCreateMessage" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="admin-section">
+        <h2>Existing Bus Admins</h2>
+        <button type="button" id="busAdminRefresh">
+            ↻ Refresh Bus Admins
+        </button>
+        <div id="busAdminList" aria-live="polite">
+            Select Refresh to load Bus Admin accounts.
+        </div>
+
+        <p>
+            <a href="bus-admin-login.html" target="_blank" rel="noopener noreferrer">
+                🚌 Open Bus Admin Login Portal →
+            </a>
+        </p>
+    </section>
+</section>
+
 </main>
 
+<script type="module" src="admin-events.js"></script>
+<script type="module" src="admin-announcements.js"></script>
 <script type="module" src="admin.js"></script>
 <script type="module" src="assignment-admin.js"></script>
+<script type="module" src="timetable-admin.js"></script>
+<script type="module" src="exam-marks-admin.js"></script>
+<script type="module" src="admin-navigation.js"></script>
+    <script type="module" src="classroom-gps-admin.js"></script>
+<script type="module" src="library-admin-management.js"></script>
+<script type="module" src="bus-admin-management.js"></script>
 </body>
 </html>
 

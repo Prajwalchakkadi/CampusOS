@@ -1,0 +1,262 @@
+/* CAMPUSOS - STUDENT NOTIFICATIONS */
+/* Emerald Green + Mint + Gold */
+
+.notifications-page {
+  padding: 28px;
+  color: #eafff3;
+}
+
+.notification-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 30px;
+  border: 1px solid rgba(110, 231, 183, .22);
+  border-radius: 24px;
+  background: linear-gradient(135deg, #064e3b, #047857 65%, #065f46);
+  box-shadow: 0 16px 35px rgba(0, 0, 0, .16);
+}
+
+.eyebrow {
+  color: #facc15;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin: 0 0 10px;
+}
+
+.notification-heading h1 {
+  color: #ecfdf5;
+  font-size: clamp(24px, 4vw, 34px);
+  margin: 0;
+}
+
+.notification-heading .subtitle {
+  color: #bbf7d0;
+  margin: 10px 0 0;
+  line-height: 1.6;
+}
+
+.unread-summary {
+  min-width: 105px;
+  height: 105px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, .12);
+  border: 1px solid rgba(255, 255, 255, .2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.unread-summary span {
+  color: #fde68a;
+  font-size: 34px;
+  font-weight: 900;
+}
+
+.unread-summary small {
+  color: #d1fae5;
+  font-weight: 700;
+}
+
+.notification-toolbar {
+  margin: 24px 0 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.notification-filters {
+  display: flex;
+  gap: 9px;
+}
+
+.filter-btn,
+.mark-all-btn {
+  border: 1px solid rgba(110, 231, 183, .25);
+  border-radius: 12px;
+  padding: 11px 17px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.filter-btn {
+  color: #bbf7d0;
+  background: rgba(6, 78, 59, .75);
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  color: #064e3b;
+  background: #a7f3d0;
+}
+
+.mark-all-btn {
+  color: #064e3b;
+  background: linear-gradient(135deg, #fde68a, #facc15);
+  border-color: #facc15;
+}
+
+.mark-all-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(250, 204, 21, .2);
+}
+
+.notification-list {
+  display: grid;
+  gap: 14px;
+}
+
+.notification-card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 20px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(6, 78, 59, .96), rgba(4, 120, 87, .85));
+  border: 1px solid rgba(110, 231, 183, .2);
+  box-shadow: 0 9px 22px rgba(0, 0, 0, .12);
+}
+
+.notification-card.unread {
+  border-left: 4px solid #facc15;
+}
+
+.notification-icon {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+  background: rgba(167, 243, 208, .15);
+}
+
+.notification-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.notification-content h3 {
+  color: #ecfdf5;
+  font-size: 16px;
+  margin: 1px 0 7px;
+}
+
+.notification-content p {
+  color: #d1fae5;
+  line-height: 1.6;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.notification-meta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: #a7f3d0;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+.notification-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.read-btn {
+  border: 1px solid rgba(167, 243, 208, .35);
+  border-radius: 10px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, .1);
+  color: #ecfdf5;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.read-btn:hover {
+  background: #a7f3d0;
+  color: #064e3b;
+}
+
+.read-status {
+  color: #fde68a;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.notification-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  margin-left: auto;
+  padding: 0 6px;
+  border-radius: 20px;
+  background: #facc15;
+  color: #064e3b;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.notification-badge[hidden] {
+  display: none;
+}
+
+.notification-state {
+  text-align: center;
+  padding: 42px 20px;
+  border-radius: 18px;
+  color: #bbf7d0;
+  background: rgba(6, 78, 59, .72);
+  border: 1px dashed rgba(167, 243, 208, .3);
+  line-height: 1.7;
+}
+
+@media (max-width: 650px) {
+  .notifications-page {
+    padding: 16px;
+  }
+
+  .notification-heading {
+    padding: 22px;
+    align-items: flex-start;
+  }
+
+  .unread-summary {
+    min-width: 75px;
+    height: 75px;
+    border-radius: 16px;
+  }
+
+  .unread-summary span {
+    font-size: 25px;
+  }
+
+  .notification-card {
+    padding: 15px;
+    gap: 10px;
+  }
+
+  .notification-icon {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+  }
+
+  .notification-toolbar {
+    align-items: stretch;
+  }
+}

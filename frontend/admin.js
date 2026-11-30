@@ -43,6 +43,8 @@ function showMessage(message) {
 // ==========================================
 
 onAuthStateChanged(auth, async (user) => {
+    console.log("[ADMIN AUTH TEST] Current Firebase user:", user ? user.email : "NULL");
+    console.log("[ADMIN AUTH TEST] Auth persistence:", auth.currentUser ? "SIGNED IN" : "SIGNED OUT");
 
     adminAuthorized = false;
 
@@ -56,8 +58,10 @@ onAuthStateChanged(auth, async (user) => {
         const token = await user.getIdTokenResult(true);
 
         if (token.claims.admin !== true) {
-            showMessage("Access denied. Administrator permission required.");
-            return;
+showMessage(
+    "DEBUG | Account: " + user.email +
+    " | Admin claim: " + String(token.claims.admin)
+);            return;
         }
 
         adminAuthorized = true;

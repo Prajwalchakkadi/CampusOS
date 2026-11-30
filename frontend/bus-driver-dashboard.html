@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#047857">
+    <title>CampusOS | Bus Driver Dashboard</title>
+    <link rel="stylesheet" href="bus-driver-dashboard.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+    <div class="driver-layout">
+
+        <aside class="driver-sidebar">
+            <a class="driver-brand" href="bus-driver-dashboard.html">
+                <span>🚌</span>
+                <span>CampusOS<small>TRANSPORT</small></span>
+            </a>
+
+            <div class="driver-profile">
+                <div class="driver-avatar">👨‍✈️</div>
+                <div>
+                    <strong id="driverName">Bus Driver</strong>
+                    <small>Verified Driver</small>
+                </div>
+            </div>
+
+            <nav class="driver-navigation">
+                <p>DRIVER WORKSPACE</p>
+                <button class="driver-nav active" data-section="overview">🏠 Overview</button>
+                <button class="driver-nav" data-section="bus">🚌 My Assigned Bus</button>
+                <button class="driver-nav" data-section="route">🗺️ My Route</button>
+                <button class="driver-nav" data-section="trip">📍 Trip Control</button>
+                <button class="driver-nav" data-section="history">📋 Trip History</button>
+                <button class="driver-nav" data-section="profile">👤 My Profile</button>
+            </nav>
+
+            <div class="driver-sidebar-bottom">
+                <button id="driverLogout">↪ Sign Out</button>
+                <small>CampusOS Transport Platform</small>
+            </div>
+        </aside>
+
+        <main class="driver-main">
+
+            <header class="driver-topbar">
+                <div>
+                    <p>COLLEGE TRANSPORT</p>
+                    <h1 id="driverPageTitle">Driver Overview</h1>
+                </div>
+                <span class="driver-status"><i></i> Driver Portal</span>
+            </header>
+
+            <section class="driver-hero">
+                <div class="driver-hero-copy">
+                    <span>YOUR JOURNEY STARTS HERE</span>
+                    <h2>Drive safely.<br>Keep campus connected.</h2>
+                    <p>Your transport workspace for assigned buses, routes and trips.</p>
+                </div>
+
+                <div class="driver-bus-scene" aria-label="Campus bus illustration">
+                    <div class="driver-sun"></div>
+                    <div class="driver-road"></div>
+                    <div class="driver-bus">
+                        <div class="driver-window"></div>
+                        <div class="driver-window second"></div>
+                        <div class="driver-front"></div>
+                        <div class="driver-wheel one"></div>
+                        <div class="driver-wheel two"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="overview-section" class="driver-section active">
+                <div class="driver-welcome">
+                    <div>
+                        <span>WELCOME BACK</span>
+                        <h2>Hello, <strong id="welcomeDriverName">Driver</strong> 👋</h2>
+                        <p>Check your assignment and trip information before departure.</p>
+                    </div>
+                    <div class="welcome-icon">🚌</div>
+                </div>
+
+                <div class="driver-stats">
+                    <article><span>🚌</span><p>Assigned Bus</p><strong id="overviewBus">Not assigned</strong></article>
+                    <article><span>🗺️</span><p>Assigned Route</p><strong id="overviewRoute">Not assigned</strong></article>
+                    <article><span>📍</span><p>Trip Status</p><strong id="overviewTripStatus">Not started</strong></article>
+                </div>
+
+                <article class="driver-card">
+                    <h3>🚦 Trip Quick Control</h3>
+                    <p>Start your assigned trip when you are ready to depart.</p>
+                    <button class="driver-primary-button" data-open-section="trip">Open Trip Control →</button>
+                </article>
+
+                <article class="driver-card">
+                    <h3>🛡️ Safe Driving Reminder</h3>
+                    <p>Follow your assigned route, obey traffic rules and never use your phone while driving.</p>
+                </article>
+            </section>
+
+            <section id="bus-section" class="driver-section">
+                <h2>My Assigned Bus</h2>
+                <article class="driver-card" id="assignedBusDetails">
+                    <p>Bus assignment information will appear here once assigned by your Bus Admin.</p>
+                </article>
+            </section>
+
+            <section id="route-section" class="driver-section">
+                <h2>My Route & Stops</h2>
+                <article class="driver-card" id="assignedRouteDetails">
+                    <p>Your assigned route and stops will appear here once configured by your Bus Admin.</p>
+                </article>
+
+                <article class="driver-card driver-map-card">
+                    <h3>Live Bus Route Map</h3>
+                    <p id="driverMapStatus">Loading assigned route...</p>
+                    <div id="driverRouteMap" aria-label="Interactive bus route map"></div>
+                    <p class="driver-map-legend">🟢 Start · 🟡 Stops · 🔴 Destination · 🚌 Bus location</p>
+                </article>
+            </section>
+
+            <section id="trip-section" class="driver-section">
+                <h2>Trip Control</h2>
+                <article class="driver-card trip-control-card">
+                    <div class="trip-indicator" id="tripIndicator">● Trip not started</div>
+                    <h3>Ready for your journey?</h3>
+                    <p>Start your assigned trip when you are ready to depart. GPS sharing begins only after you tap Start Trip and grant location permission.</p>
+                    <p class="trip-privacy-notice">🔒 Privacy: CampusOS shares your GPS location only during an active trip. Refreshing the dashboard pauses GPS sharing until you explicitly resume it. Ending the trip stops location updates.</p>
+                    <button id="startTripButton" class="driver-primary-button" disabled>▶ Start Trip</button>
+                    <button id="endTripButton" class="driver-danger-button" disabled>■ End Trip</button>
+                    <p id="tripMessage" role="status" aria-live="polite"></p>
+                </article>
+            </section>
+
+            <section id="history-section" class="driver-section">
+                <h2>Trip History</h2>
+                <article class="driver-card" id="tripHistory">
+                    <p>Your completed trip history will appear here.</p>
+                </article>
+            </section>
+
+            <section id="profile-section" class="driver-section">
+                <h2>My Driver Profile</h2>
+                <article class="driver-card">
+                    <p><strong>Name:</strong> <span id="profileDriverName">—</span></p>
+                    <p><strong>Email:</strong> <span id="profileDriverEmail">—</span></p>
+                    <p><strong>Phone:</strong> <span id="profileDriverPhone">—</span></p>
+                    <p><strong>Account Status:</strong> <span id="profileDriverStatus">—</span></p>
+                </article>
+            </section>
+
+            <footer>© 2026 CampusOS · College Transport Management</footer>
+        </main>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script type="module" src="bus-driver-dashboard.js"></script>
+</body>
+</html>

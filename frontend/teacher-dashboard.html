@@ -1,199 +1,788 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#080d12">
+    <meta name="theme-color" content="#071b15">
     <title>CampusOS | Teacher Command Center</title>
     <link rel="stylesheet" href="teacher-dashboard.css">
+<link rel="stylesheet" href="exam-marks-teacher.css">
+<link rel="stylesheet" href="online-exams-teacher.css">
 </head>
 <body>
 
 <div class="app-shell">
 
+    <!-- SIDEBAR: ONLY TWO MAIN SECTIONS -->
     <aside class="sidebar">
-        <a href="#" class="brand">
+        <a href="#home" class="brand">
             <span class="brand-mark">C</span>
-            <span>CAMPUS<span class="brand-accent">OS</span>
+            <span>
+                CAMPUS<span class="brand-accent">OS</span>
                 <small>TEACHER COMMAND</small>
             </span>
         </a>
 
-        <div class="side-label">WORKSPACE</div>
+        <div class="side-label">MAIN MENU</div>
+
         <nav class="navigation">
-            <a class="nav-link active" href="#overview"><span>◈</span> Overview</a>
-            <a class="nav-link" href="#create-session"><span>▦</span> Create Session</a>
-            <a class="nav-link" href="#sessions"><span>▣</span> QR Attendance</a>
-            <a class="nav-link" href="#profile"><span>◎</span> My Profile</a>
+            <a class="nav-link active" href="#home">
+                <span>⌂</span> Home
+            </a>
+            <a class="nav-link" href="#profile">
+                <span>◎</span> Profile
+            </a>
         </nav>
 
         <div class="sidebar-bottom">
             <div class="system-indicator"><span></span> SYSTEM ONLINE</div>
             <p>CampusOS Education Platform</p>
-            <small>Teacher workspace · v1.0</small>
+            <small>Teacher workspace · v2.0</small>
         </div>
     </aside>
 
     <main class="main-content">
 
+        <!-- TOP BAR -->
         <header class="topbar">
             <div>
                 <div class="eyebrow">CAMPUSOS / TEACHER PORTAL</div>
-                <div class="topbar-title">Command Center</div>
+                <div class="topbar-title">Teacher Command Center</div>
             </div>
+
             <div class="topbar-actions">
                 <div class="live-pill"><span></span> LIVE SYSTEM</div>
                 <button id="logoutBtn" class="logout-btn">↗ Logout</button>
             </div>
         </header>
 
-        <section class="welcome-section" id="overview">
-            <div>
-                <div class="eyebrow">YOUR TEACHING WORKSPACE</div>
-                <h1>Welcome back, <span id="welcomeName">Teacher</span><span class="lime-dot">.</span></h1>
-                <p>Manage your classes, launch attendance and monitor your sessions.</p>
-            </div>
-            <div class="welcome-decoration">
-                <div class="orbit orbit-one"></div>
-                <div class="orbit orbit-two"></div>
-                <div class="orbit-core">C</div>
-            </div>
-        </section>
+        <!-- HOME -->
+        <section id="home">
 
-        <section class="stats-grid">
-            <article class="stat-card">
-                <div class="stat-top"><span>TOTAL SESSIONS</span><span class="stat-icon">▦</span></div>
-                <div class="stat-value" id="totalSessions">0</div>
-                <div class="stat-foot">Sessions created by you</div>
-            </article>
 
-            <article class="stat-card">
-                <div class="stat-top"><span>ACTIVE SESSIONS</span><span class="stat-icon">◉</span></div>
-                <div class="stat-value lime-text" id="activeSessions">0</div>
-                <div class="stat-foot">Currently accepting scans</div>
-            </article>
 
-            <article class="stat-card">
-                <div class="stat-top"><span>STUDENTS VERIFIED</span><span class="stat-icon">♙</span></div>
-                <div class="stat-value" id="studentsVerified">0</div>
-                <div class="stat-foot">Across your sessions</div>
-            </article>
+            <!-- DASHBOARD STATISTICS -->
+            <section class="stats-grid">
+                <article class="stat-card">
+                    <div class="stat-top"><span>TOTAL SESSIONS</span><span class="stat-icon">▦</span></div>
+                    <div class="stat-value" id="totalSessions">0</div>
+                    <div class="stat-foot">Sessions created by you</div>
+                </article>
 
-            <article class="stat-card">
-                <div class="stat-top"><span>CONNECTION</span><span class="stat-icon">⌁</span></div>
-                <div class="stat-value connection-value">ONLINE</div>
-                <div class="stat-foot" id="status">Connecting to CampusOS...</div>
-            </article>
-        </section>
+                <article class="stat-card">
+                    <div class="stat-top"><span>ACTIVE SESSIONS</span><span class="stat-icon">◉</span></div>
+                    <div class="stat-value lime-text" id="activeSessions">0</div>
+                    <div class="stat-foot">Currently accepting scans</div>
+                </article>
 
-        <section class="content-grid">
+                <article class="stat-card">
+                    <div class="stat-top"><span>STUDENTS VERIFIED</span><span class="stat-icon">♙</span></div>
+                    <div class="stat-value" id="studentsVerified">0</div>
+                    <div class="stat-foot">Across your sessions</div>
+                </article>
 
-            <article class="panel create-panel" id="create-session">
+                <article class="stat-card">
+                    <div class="stat-top"><span>CONNECTION</span><span class="stat-icon">⌁</span></div>
+                    <div class="stat-value connection-value">ONLINE</div>
+                    <div class="stat-foot" id="status">Connecting to CampusOS...</div>
+                </article>
+            </section>
+
+            <!-- HOME FEATURE LAUNCHER -->
+            <section class="feature-area">
+                <div class="section-heading">
+                    <div class="eyebrow">TEACHING CONTROL PANEL</div>
+                    <h2>Explore Your Workspace</h2>
+                    <p>Select a module to open its separate workspace.</p>
+                </div>
+
+                <div class="feature-grid">
+                    <a class="feature-card" href="#student-attendance">
+                        <span class="feature-icon">♙</span>
+                        <span class="feature-number">01</span>
+                        <h3>Student Attendance</h3>
+                        <p>Assigned students and attendance management.</p>
+                        <span class="feature-open">OPEN MODULE ↗</span>
+                    </a>
+
+                    <a class="feature-card" href="#exam-marks">
+                        <span class="feature-icon">🎓</span>
+                        <span class="feature-number">02</span>
+                        <h3>Exam Marks Entry</h3>
+                        <p>Enter and manage students' examination marks.</p>
+                        <span class="feature-open">OPEN MODULE ↗</span>
+                    </a>
+
+                    <a class="feature-card" href="#teacher-attendance">
+                        <span class="feature-icon">◷</span>
+                        <span class="feature-number">03</span>
+                        <h3>Teacher Attendance</h3>
+                        <p>View and manage teacher attendance records.</p>
+                        <span class="feature-open">OPEN MODULE ↗</span>
+                    </a>
+
+                    <a class="feature-card" href="#qr-attendance">
+                        <span class="feature-icon">▦</span>
+                        <span class="feature-number">04</span>
+                        <h3>QR Attendance</h3>
+                        <p>Generate temporary QR codes for class sections.</p>
+                        <span class="feature-open">OPEN MODULE ↗</span>
+                    </a>
+
+                    <a class="feature-card" href="#homework">
+                        <span class="feature-icon">📚</span>
+                        <span class="feature-number">05</span>
+                        <h3>Homework</h3>
+                        <p>Create homework and track student submissions.</p>
+                        <span class="feature-open">OPEN MODULE ↗</span>
+                    </a>
+
+                    <a class="feature-card" href="#online-exams">
+                        <span class="feature-icon">▣</span>
+                        <span class="feature-number">06</span>
+                        <h3>Online Examinations</h3>
+                        <p>Create online tests and review results.</p>
+                        <span class="feature-open">OPEN MODULE ↗</span>
+                    </a>
+
+                    <a class="feature-card" href="#notices">
+                        <span class="feature-icon">📢</span>
+                        <span class="feature-number">07</span>
+                        <h3>Notice Sending</h3>
+                        <p>Send announcements to selected classes.</p>
+                        <span class="feature-open">OPEN MODULE ↗</span>
+                    </a>
+
+                    <a class="feature-card" href="#student-timetable">
+                        <span class="feature-icon">🗓</span>
+                        <span class="feature-number">08</span>
+                        <h3>Student Timetable</h3>
+                        <p>View the timetable of your assigned classes.</p>
+                        <span class="feature-open">OPEN MODULE ↗</span>
+                    </a>
+
+                    <a class="feature-card" href="#teacher-timetable">
+                        <span class="feature-icon">◷</span>
+                        <span class="feature-number">09</span>
+                        <h3>Teacher Timetable</h3>
+                        <p>View your personal teaching schedule.</p>
+                        <span class="feature-open">OPEN MODULE ↗</span>
+                    </a>
+
+                    <a class="feature-card" href="#student-location">
+                        <span class="feature-icon">⌖</span>
+                        <span class="feature-number">10</span>
+                        <h3>Student Campus Location</h3>
+                        <p>View permitted student campus location status.</p>
+                        <span class="feature-open">OPEN MODULE ↗</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- 01 STUDENT ATTENDANCE -->
+            <section class="panel module-panel" id="student-attendance">
                 <div class="panel-heading">
                     <div>
-                        <div class="eyebrow">ATTENDANCE CONTROL</div>
-                        <h2>Launch a Class Session</h2>
+                        <div class="eyebrow">MODULE 01</div>
+                        <h2>Student Attendance</h2>
+                        <p class="panel-description">Students assigned to you by the administrator.</p>
                     </div>
-                    <span class="panel-symbol">＋</span>
+                    <span class="panel-symbol">♙</span>
                 </div>
 
-                <p class="panel-description">
-                    Create a unique temporary QR code for each lecture or laboratory session.
-                </p>
-
-                <form id="sessionForm">
-                    <label for="subject">SUBJECT NAME</label>
-                    <input type="text" id="subject" placeholder="e.g. Programming in C" required>
-
-                    <div class="form-row">
-                        <div>
-                            <label for="classType">SESSION TYPE</label>
-                            <select id="classType" required>
-                                <option value="">Select type</option>
-                                <option value="Lecture">Lecture</option>
-                                <option value="Lab">Laboratory</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label for="classroom">CLASSROOM / LAB</label>
-                            <input type="text" id="classroom" placeholder="e.g. CSE-101" required>
-                        </div>
+                <div class="module-content">
+                    <p id="assignmentStatus">Loading assigned students...</p>
+                    <button id="refreshAssignmentsBtn" class="refresh-btn">↻ Refresh Students</button>
+                    <div id="assignedStudentsList" class="sessions-grid">
+                        <div class="empty-state">Loading assigned students...</div>
                     </div>
+                </div>
+            </section>
 
-                    <button type="submit" id="createBtn" class="primary-btn">
-                        <span>＋</span> GENERATE ATTENDANCE QR
-                    </button>
-                </form>
-
-                <p id="sessionMessage" class="message"></p>
-            </article>
-
-            <article class="panel profile-panel" id="profile">
+            <!-- 02 EXAM MARKS -->
+            <section class="panel module-panel" id="exam-marks">
                 <div class="panel-heading">
                     <div>
-                        <div class="eyebrow">ACCOUNT DETAILS</div>
-                        <h2>Teacher Profile</h2>
+                        <div class="eyebrow">MODULE 02</div>
+                        <h2>Student Exam Marks Entry</h2>
+                        <p class="panel-description">Workspace for entering and managing examination marks.</p>
                     </div>
-                    <span class="profile-avatar">T</span>
+                    <span class="panel-symbol">🎓</span>
+                </div>
+                <div class="exam-workspace">
+                    <div class="exam-intro">
+                        <h3>Examination Marks Workspace</h3>
+                        <p>Select your assigned subject, enter examination details and record student marks.</p>
+                    </div>
+
+                    <div class="exam-form-card">
+                        <h3>Exam Details</h3>
+
+                        <div class="exam-fields">
+                            <div class="exam-field">
+                                <label for="examAssignment">Assigned Class & Subject</label>
+                                <select id="examAssignment">
+                                    <option value="">Loading your assignments...</option>
+                                </select>
+                            </div>
+
+                            <div class="exam-field">
+                                <label for="examName">Examination Name</label>
+                                <select id="examName">
+                                    <option value="">Select examination</option>
+                                </select>
+                            </div>
+
+                            <div class="exam-field">
+                                <label for="examMaxMarks">Maximum Marks</label>
+                                <input id="examMaxMarks" type="number" min="1" max="10000" placeholder="Example: 50">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="exam-students-card">
+                        <div class="exam-count">
+                            <h3>Student Marks Entry</h3>
+                            <span id="examStudentCount">0 students</span>
+                        </div>
+
+                        <div id="examStudentsList" class="exam-table-wrap">
+                            <div class="exam-empty">
+                                Select an assigned subject to load students.
+                            </div>
+                        </div>
+
+                        <div class="exam-action">
+                            <button type="button" id="submitExamMarksBtn" class="exam-btn">
+                                Submit Marks for Admin Approval
+                            </button>
+                        </div>
+
+                        <p id="examMarksStatus" class="exam-status" role="status">
+                            Your submitted marks will remain hidden from students until approved by the administrator.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 03 TEACHER ATTENDANCE -->
+            <section class="panel module-panel" id="teacher-attendance">
+                <div class="panel-heading">
+                    <div>
+                        <div class="eyebrow">MODULE 03</div>
+                        <h2>Teacher Attendance</h2>
+                        <p class="panel-description">Teacher attendance records and status.</p>
+                    </div>
+                    <span class="panel-symbol">◷</span>
+                </div>
+                <div class="module-placeholder">
+                    <span>03</span>
+                    <h3>Teacher Attendance Management</h3>
+                    <p>This module will be connected after checking the teacher attendance API.</p>
+                </div>
+            </section>
+
+            <!-- 04 QR ATTENDANCE: EXISTING FUNCTIONALITY -->
+            <section class="panel module-panel" id="qr-attendance">
+                <div class="panel-heading">
+                    <div>
+                        <div class="eyebrow">MODULE 04 · ATTENDANCE CONTROL</div>
+                        <h2>QR Attendance Generator</h2>
+                        <p class="panel-description">Create a temporary QR code for a lecture or laboratory session.</p>
+                    </div>
+                    <span class="panel-symbol">▦</span>
                 </div>
 
-                <div class="profile-details">
-                    <div class="profile-row">
-                        <span>FULL NAME</span>
-                        <strong id="teacherName">Loading...</strong>
-                    </div>
-                    <div class="profile-row">
-                        <span>EMAIL ADDRESS</span>
-                        <strong id="teacherEmail">Loading...</strong>
-                    </div>
-                    <div class="profile-row">
-                        <span>ACCESS ROLE</span>
-                        <strong id="teacherRole">Teacher</strong>
-                    </div>
+                <div class="content-grid">
+                    <article class="panel create-panel" id="create-session">
+                        <div class="panel-heading">
+                            <div>
+                                <div class="eyebrow">CREATE SESSION</div>
+                                <h2>Launch a Class Session</h2>
+                            </div>
+                            <span class="panel-symbol">＋</span>
+                        </div>
+
+                        <p class="panel-description">Generate a unique temporary attendance QR code.</p>
+
+                        <form id="sessionForm">
+    <label for="qrClassName">ASSIGNED CLASS</label>
+    <select id="qrClassName" required>
+        <option value="">Loading assigned classes...</option>
+    </select>
+
+    <div class="form-row">
+        <div>
+            <label for="qrSection">SECTION</label>
+            <select id="qrSection" required disabled>
+                <option value="">Select section</option>
+            </select>
+        </div>
+        <div>
+            <label for="qrSemester">SEMESTER</label>
+            <select id="qrSemester" required disabled>
+                <option value="">Select semester</option>
+            </select>
+        </div>
+    </div>
+
+    <label for="qrSubject">ASSIGNED SUBJECT</label>
+    <select id="qrSubject" required disabled>
+        <option value="">Select subject</option>
+    </select>
+
+    <div class="form-row">
+        <div>
+            <label for="classType">SESSION TYPE</label>
+            <select id="classType" required>
+                <option value="">Select type</option>
+                <option value="Lecture">Lecture</option>
+                <option value="Lab">Laboratory</option>
+            </select>
+        </div>
+        <div>
+            <label for="qrVenueType">VENUE TYPE</label>
+            <select id="qrVenueType" required disabled>
+                <option value="">Select venue type</option>
+            </select>
+        </div>
+    </div>
+
+    <label for="classroom">REGISTERED CLASSROOM / VENUE</label>
+    <select id="classroom" required disabled>
+        <option value="">Select registered venue</option>
+    </select>
+
+    <div id="qrClassStrength" class="panel-description">
+        Select your assigned class to view its strength.
+    </div>
+
+    <label for="teacherReportedPresentCount">
+        PHYSICAL STUDENTS PRESENT (TEACHER COUNT)
+    </label>
+    <input
+        type="number"
+        id="teacherReportedPresentCount"
+        min="0"
+        step="1"
+        placeholder="Enter physical present count"
+        required
+    >
+
+    <p class="panel-description">
+        This is a reference count only. Attendance is recorded only after
+        student QR, classroom GPS, face matching and liveness verification.
+    </p>
+
+    <button type="submit" id="createBtn" class="primary-btn">
+        <span>＋</span> GENERATE ATTENDANCE QR
+    </button>
+</form>
+                        <p id="sessionMessage" class="message"></p>
+                    </article>
                 </div>
 
-                <div class="profile-security">
-                    <span class="security-dot"></span>
-                    Authenticated teacher account
+                <div class="panel-heading sessions-heading">
+                    <div>
+                        <div class="eyebrow">LIVE ATTENDANCE MANAGEMENT</div>
+                        <h2>Your Class Sessions</h2>
+                        <p class="panel-description">Generated QR codes and student scan counts.</p>
+                    </div>
+                    <button id="refreshBtn" class="refresh-btn">↻ Refresh</button>
                 </div>
-            </article>
 
-        </section>
-<!-- MY ASSIGNED STUDENTS -->
-<section class="panel sessions-panel" id="assigned-students">
+                <div id="sessionsList" class="sessions-grid">
+                    <div class="empty-state">Loading your sessions...</div>
+                </div>
+            </section>
+
+            <!-- 05 HOMEWORK -->
+            <section class="panel module-panel homework-workspace" id="homework">
+                <div class="panel-heading">
+                    <div>
+                        <div class="eyebrow">MODULE 05</div>
+                        <h2>Homework Management</h2>
+                        <p class="panel-description">Create homework, manage deadlines and evaluate student submissions.</p>
+                    </div>
+                    <span class="panel-symbol">📚</span>
+                </div>
+
+                <div class="homework-layout">
+                    <form id="homeworkForm" class="homework-form">
+                        <h3>✦ Create New Homework</h3>
+                        <p>Choose one of your assigned classes and subjects.</p>
+
+                        <label for="homeworkClass">Class</label>
+                        <select id="homeworkClass" required>
+                            <option value="">Loading assigned classes...</option>
+                        </select>
+
+                        <label for="homeworkSection">Section</label>
+                        <select id="homeworkSection" required>
+                            <option value="">Select section</option>
+                        </select>
+
+                        <label for="homeworkSemester">Semester</label>
+                        <select id="homeworkSemester" required>
+                            <option value="">Select semester</option>
+                        </select>
+
+                        <label for="homeworkSubject">Subject</label>
+                        <select id="homeworkSubject" required>
+                            <option value="">Select subject</option>
+                        </select>
+
+                        <label for="homeworkTitle">Homework title</label>
+                        <input id="homeworkTitle" maxlength="150" required placeholder="e.g. Unit 2 assignment">
+
+                        <label for="homeworkInstructions">Instructions</label>
+                        <textarea id="homeworkInstructions" rows="5" maxlength="10000" required placeholder="Explain the tasks and submission requirements..."></textarea>
+
+                        <label for="homeworkDueAt">Submission deadline</label>
+                        <input id="homeworkDueAt" type="datetime-local" required>
+
+                        <label for="homeworkMaxMarks">Maximum marks</label>
+                        <input id="homeworkMaxMarks" type="number" min="1" max="1000" value="10" required>
+
+                        <button type="submit" id="publishHomeworkBtn">Publish Homework</button>
+                        <p id="homeworkStatus" role="status">Loading your teaching assignments...</p>
+                    </form>
+
+                    <div class="homework-list-panel">
+                        <div class="homework-list-heading">
+                            <div>
+                                <span class="eyebrow">YOUR CLASSROOM</span>
+                                <h3>Published Homework</h3>
+                            </div>
+                            <button type="button" id="refreshHomeworkBtn">↻ Refresh</button>
+                        </div>
+                        <div id="homeworkList">
+                            <p>Loading published homework...</p>
+                        </div>
+                        <div id="homeworkSubmissions" hidden>
+                            <h3>Student Submissions</h3>
+                            <div id="homeworkSubmissionsList"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 06 ONLINE EXAMS -->
+<section class="panel module-panel" id="online-exams">
     <div class="panel-heading">
         <div>
-            <div class="eyebrow">TEACHING MANAGEMENT</div>
-            <h2>My Assigned Students</h2>
-            <p class="panel-description">
-                Students assigned to you by the administrator.
-            </p>
+            <div class="eyebrow">MODULE 06</div>
+            <h2>Online Examinations</h2>
+            <p class="panel-description">Create, schedule and manage secure online tests.</p>
+        </div>
+        <span class="panel-symbol">📝</span>
+    </div>
+
+    <div class="online-exam-workspace">
+        <div class="online-exam-intro">
+            <div>
+                <span class="online-exam-tag">TEACHER WORKSPACE</span>
+                <h3>Examination Control Centre</h3>
+                <p>Create MCQ tests for your assigned classes and monitor student performance.</p>
+            </div>
+            <div class="online-exam-icon">✦</div>
         </div>
 
-        <button id="refreshAssignmentsBtn" class="refresh-btn">
-            ↻ Refresh Students
-        </button>
-    </div>
+        <div class="online-exam-stats">
+            <div class="online-exam-stat">
+                <span>CREATED TESTS</span>
+                <strong id="onlineExamTotal">0</strong>
+            </div>
+            <div class="online-exam-stat">
+                <span>PUBLISHED TESTS</span>
+                <strong id="onlineExamPublished">0</strong>
+            </div>
+            <div class="online-exam-stat">
+                <span>STUDENT ATTEMPTS</span>
+                <strong id="onlineExamAttempts">0</strong>
+            </div>
+        </div>
 
-    <p id="assignmentStatus">Loading assigned students...</p>
-
-    <div id="assignedStudentsList" class="sessions-grid">
-        <div class="empty-state">Loading...</div>
-    </div>
-</section>
-        <section class="panel sessions-panel" id="sessions">
-            <div class="panel-heading sessions-heading">
+        <div class="online-exam-card">
+            <div class="online-exam-card-heading">
                 <div>
-                    <div class="eyebrow">LIVE ATTENDANCE MANAGEMENT</div>
-                    <h2>Your Class Sessions</h2>
-                    <p class="panel-description">Generated QR codes and student scan counts.</p>
+                    <span class="online-exam-tag">NEW EXAMINATION</span>
+                    <h3>Create Online Test</h3>
                 </div>
-                <button id="refreshBtn" class="refresh-btn">↻ Refresh</button>
+                <span>＋</span>
             </div>
 
-            <div id="sessionsList" class="sessions-grid">
-                <div class="empty-state">Loading your sessions...</div>
+            <form id="onlineExamCreateForm">
+                <div class="online-exam-form-grid">
+                    <label>
+                        Test Title
+                        <input id="onlineExamTitle" type="text" maxlength="120"
+                            placeholder="Example: Data Structures Unit Test" required>
+                    </label>
+
+                    <label>
+                        Subject
+                        <select id="onlineExamAssignment" required>
+                            <option value="">Loading assignments...</option>
+                        </select>
+                    </label>
+
+                    <label class="online-exam-full">
+                        Instructions
+                        <textarea id="onlineExamDescription" rows="3"
+                            maxlength="1000" placeholder="Enter instructions for students..."></textarea>
+                    </label>
+
+                    <label>
+                        Start Date & Time
+                        <input id="onlineExamStart" type="datetime-local" required>
+                    </label>
+
+                    <label>
+                        End Date & Time
+                        <input id="onlineExamEnd" type="datetime-local" required>
+                    </label>
+
+                    <label>
+                        Duration (minutes)
+                        <input id="onlineExamDuration" type="number"
+                            min="1" max="240" value="30" required>
+                    </label>
+                </div>
+
+                <div class="online-exam-question-heading">
+                    <div>
+                        <span class="online-exam-tag">QUESTION BUILDER</span>
+                        <h3>Multiple Choice Questions</h3>
+                    </div>
+                    <span id="onlineExamQuestionCount">0 Questions</span>
+                </div>
+
+                <div id="onlineExamQuestions"></div>
+
+                <button type="button" class="online-exam-add-btn"
+                    id="onlineExamAddQuestion">＋ Add Question</button>
+
+                <div class="online-exam-form-actions">
+                    <span id="onlineExamFormStatus" role="status"></span>
+                    <button type="submit" class="online-exam-publish-btn"
+                        id="onlineExamPublishBtn">Publish Examination ↗</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="online-exam-card">
+            <div class="online-exam-card-heading">
+                <div>
+                    <span class="online-exam-tag">EXAMINATION MANAGEMENT</span>
+                    <h3>My Created Tests</h3>
+                </div>
+                <button type="button" id="onlineExamRefresh">↻ Refresh</button>
+            </div>
+            <div id="onlineExamList">
+                <p>Loading your examinations...</p>
+            </div>
+        </div>
+
+        <div class="online-exam-card">
+            <div class="online-exam-card-heading">
+                <div>
+                    <span class="online-exam-tag">PERFORMANCE TRACKING</span>
+                    <h3>Student Results</h3>
+                </div>
+            </div>
+            <div id="onlineExamResults">
+                <p>Select a created test to view student results.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 07 NOTICES -->
+            <section class="panel module-panel" id="notices">
+                <div class="panel-heading">
+                    <div>
+                        <div class="eyebrow">MODULE 07</div>
+                        <h2>Notice Sending</h2>
+                        <p class="panel-description">Send announcements to selected classes and sections.</p>
+                    </div>
+                    <span class="panel-symbol">📢</span>
+                </div>
+                <div class="teacher-notice-workspace">
+
+                    <div class="teacher-notice-info">
+                        <span>📢</span>
+                        <div>
+                            <h3>Teacher Notice Center</h3>
+                            <p>Send important updates to students assigned to your classes.</p>
+                        </div>
+                    </div>
+
+                    <form id="teacherNoticeForm" class="teacher-notice-form">
+
+                        <div class="teacher-notice-field">
+                            <label for="teacherNoticeTitle">Notice Title</label>
+                            <input
+                                type="text"
+                                id="teacherNoticeTitle"
+                                maxlength="120"
+                                placeholder="Enter notice title"
+                                required
+                            >
+                        </div>
+
+                        <div class="teacher-notice-field">
+                            <label for="teacherNoticeClass">Select Class</label>
+                            <select id="teacherNoticeClass" required>
+                                <option value="">Loading assigned classes...</option>
+                            </select>
+                        </div>
+
+                        <div class="teacher-notice-field">
+                            <label for="teacherNoticeSection">Select Section</label>
+                            <select id="teacherNoticeSection" required disabled>
+                                <option value="">Select section</option>
+                            </select>
+                        </div>
+
+                        <div class="teacher-notice-field">
+                            <label for="teacherNoticeSemester">Select Semester</label>
+                            <select id="teacherNoticeSemester" required disabled>
+                                <option value="">Select semester</option>
+                            </select>
+                        </div>
+
+                        <div class="teacher-notice-field">
+                            <label for="teacherNoticeSubject">Subject (Optional)</label>
+                            <select id="teacherNoticeSubject" disabled>
+                                <option value="">All assigned subjects in this class</option>
+                            </select>
+                        </div>
+
+                        <div class="teacher-notice-field">
+                            <label for="teacherNoticeMessage">Notice Message</label>
+                            <textarea
+                                id="teacherNoticeMessage"
+                                rows="5"
+                                maxlength="2000"
+                                placeholder="Write your notice here..."
+                                required
+                            ></textarea>
+                        </div>
+
+                        <div id="teacherNoticeStatus" class="teacher-notice-status" aria-live="polite">
+                            Loading your assigned classes...
+                        </div>
+
+                        <div class="teacher-notice-actions">
+                            <button type="submit" id="teacherNoticeSave" class="teacher-notice-save">
+                                💾 Save Draft
+                            </button>
+                        </div>
+
+                    </form>
+
+                    <div class="teacher-notice-history">
+                        <div class="teacher-notice-history-heading">
+                            <div>
+                                <h3>Notice History</h3>
+                                <p>View your saved drafts and published notices.</p>
+                            </div>
+                            <button type="button" id="teacherNoticeRefresh">
+                                ↻ Refresh
+                            </button>
+                        </div>
+
+                        <div id="teacherNoticeHistory">
+                            <p>Loading notice history...</p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- 08 STUDENT TIMETABLE -->
+            <section class="panel module-panel" id="student-timetable">
+                <div class="panel-heading">
+                    <div>
+                        <div class="eyebrow">MODULE 08</div>
+                        <h2>Student Timetable</h2>
+                        <p class="panel-description">View schedules for your assigned classes and sections.</p>
+                    </div>
+                    <span class="panel-symbol">🗓</span>
+                </div>
+                <div class="module-placeholder">
+                    <span>08</span>
+                    <h3>Class Timetable</h3>
+                    <p>Approved class timetables will be displayed here.</p>
+                </div>
+            </section>
+
+            <!-- 09 TEACHER TIMETABLE -->
+            <section class="panel module-panel" id="teacher-timetable">
+                <div class="panel-heading">
+                    <div>
+                        <div class="eyebrow">MODULE 09</div>
+                        <h2>Teacher Timetable</h2>
+                        <p class="panel-description">Your personal lecture and laboratory schedule.</p>
+                    </div>
+                    <span class="panel-symbol">◷</span>
+                </div>
+                <div class="module-placeholder">
+                    <span>09</span>
+                    <h3>My Teaching Schedule</h3>
+                    <p>Your approved teaching timetable will appear here.</p>
+                </div>
+            </section>
+
+            <!-- 10 STUDENT LOCATION -->
+            <section class="panel module-panel" id="student-location">
+                <div class="panel-heading">
+                    <div>
+                        <div class="eyebrow">MODULE 10</div>
+                        <h2>Student Campus Location</h2>
+                        <p class="panel-description">Campus location status, subject to student permission and access rules.</p>
+                    </div>
+                    <span class="panel-symbol">⌖</span>
+                </div>
+                <div class="module-placeholder">
+                    <span>10</span>
+                    <h3>Campus Location Monitor</h3>
+                    <p>Location sharing will respect student consent, role permissions and campus privacy controls.</p>
+                </div>
+            </section>
+
+        </section>
+
+        <!-- PROFILE: SECOND AND ONLY OTHER MAIN SECTION -->
+        <section class="panel profile-page" id="profile">
+            <div class="panel-heading">
+                <div>
+                    <div class="eyebrow">ACCOUNT MANAGEMENT</div>
+                    <h2>Teacher Profile</h2>
+                    <p class="panel-description">Your authenticated CampusOS account information.</p>
+                </div>
+                <span class="profile-avatar">T</span>
+            </div>
+
+            <div class="profile-details">
+                <div class="profile-row">
+                    <span>FULL NAME</span>
+                    <strong id="teacherName">Loading...</strong>
+                </div>
+                <div class="profile-row">
+                    <span>EMAIL ADDRESS</span>
+                    <strong id="teacherEmail">Loading...</strong>
+                </div>
+                <div class="profile-row">
+                    <span>ACCESS ROLE</span>
+                    <strong id="teacherRole">Teacher</strong>
+                </div>
+            </div>
+
+            <div class="profile-security">
+                <span class="security-dot"></span>
+                Authenticated teacher account
             </div>
         </section>
 
@@ -206,7 +795,9 @@
 </div>
 
 <script src="teacher-dashboard.js"></script>
+<script src="teacher-notices.js"></script>
+<script src="exam-marks-teacher.js"></script>
+<script src="online-exams-teacher.js"></script>
+<script src="teacher-homework.js"></script>
 </body>
 </html>
-
-

@@ -1,0 +1,66 @@
+
+/* ==========================================
+   CAMPUSOS - SLOW EMERALD PARTICLES
+========================================== */
+
+.campus-particles {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+    contain: strict;
+}
+
+.campus-particle {
+    position: absolute;
+    bottom: -20px;
+    border-radius: 50%;
+    background: #6ee7b7;
+    opacity: 0;
+    box-shadow: 0 0 6px #6ee7b7,
+                0 0 14px rgba(110,231,183,0.5);
+    animation: emeraldFloat linear infinite;
+    will-change: transform, opacity;
+}
+
+@keyframes emeraldFloat {
+    0% {
+        transform: translate3d(0,0,0) scale(0.6);
+        opacity: 0;
+    }
+    10% { opacity: 0.65; }
+    50% {
+        transform: translate3d(35px,-50vh,0) scale(1);
+        opacity: 0.45;
+    }
+    100% {
+        transform: translate3d(-25px,-110vh,0) scale(0.4);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .campus-particle { display: none; }
+}
+
+
+/* FIX: Remove unnecessary top spacing */
+html,
+body {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.main {
+    margin-top: 0 !important;
+    padding-top: 12px !important;
+}
+
+.main-content,
+.dashboard-content {
+    margin-top: 0 !important;
+    padding-top: 12px !important;
+}

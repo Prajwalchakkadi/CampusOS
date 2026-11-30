@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#047857">
+    <title>Library Admin Login | CampusOS</title>
+    <link rel="stylesheet" href="library-admin-login.css">
+</head>
+<body>
+    <main class="login-layout">
+        <section class="login-visual">
+            <a href="index.html" class="brand">Campus<span>OS</span></a>
+
+            <div class="book-scene" aria-hidden="true">
+                <div class="book-orbit orbit-one"></div>
+                <div class="book-orbit orbit-two"></div>
+                <div class="floating-book book-one">📗</div>
+                <div class="floating-book book-two">📘</div>
+                <div class="floating-book book-three">📙</div>
+                <div class="library-symbol">📚</div>
+            </div>
+
+            <div class="visual-copy">
+                <span class="eyebrow">CAMPUSOS LIBRARY</span>
+                <h1>Knowledge begins here.</h1>
+                <p>Manage books, borrowing requests and library operations from one dedicated workspace.</p>
+            </div>
+        </section>
+
+        <section class="login-panel">
+            <div class="login-card">
+                <div class="mobile-brand">Campus<span>OS</span></div>
+                <div class="login-icon">📖</div>
+                <p class="eyebrow">STAFF ACCESS</p>
+                <h2>Library Admin Login</h2>
+                <p class="subtitle">Sign in using your Library Admin credentials.</p>
+
+                <form id="libraryLoginForm">
+                    <label for="libraryEmail">Email address</label>
+                    <input
+                        type="email"
+                        id="libraryEmail"
+                        placeholder="Enter your registered email"
+                        autocomplete="username"
+                        required
+                    >
+
+                    <label for="libraryPassword">Password</label>
+                    <input
+                        type="password"
+                        id="libraryPassword"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button type="submit" id="libraryLoginButton">
+                        Sign in to Library Portal
+                    </button>
+                </form>
+
+                <button type="button" id="forgotLibraryPassword" class="forgot-link">
+                    Forgot password?
+                </button>
+
+                <p id="libraryLoginMessage" role="status" aria-live="polite"></p>
+
+                <div class="security-note">
+                    <span>🔒</span>
+                    Restricted access for authorised Library Administrators only.
+                </div>
+
+                <a href="index.html" class="back-link">← Back to CampusOS Login</a>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="library-admin-login.js"></script>
+</body>
+</html>

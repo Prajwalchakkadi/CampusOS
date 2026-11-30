@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10251F">
+    <title>CampusOS | Digital Library</title>
+    <link rel="stylesheet" href="student-library.css">
+</head>
+<body>
+    <div class="library-particles" aria-hidden="true"></div>
+
+    <header class="library-header">
+        <a href="student-home.html" class="brand">
+            <span class="brand-icon">C</span>
+            <span>CampusOS <small>DIGITAL LIBRARY</small></span>
+        </a>
+        <a href="student-home.html" class="back-link">← Student Dashboard</a>
+    </header>
+
+    <main class="library-container">
+        <section class="library-hero">
+            <div class="hero-content">
+                <span class="eyebrow">YOUR KNOWLEDGE SPACE</span>
+                <h1>Explore. Read. <span>Grow.</span></h1>
+                <p>Discover books, explore new subjects and manage your borrowing activity in one place.</p>
+                <a href="#catalogue" class="explore-button">Explore Books ↓</a>
+            </div>
+            <div class="hero-books" aria-hidden="true">
+                <div class="book book-one">C</div>
+                <div class="book book-two">M</div>
+                <div class="book book-three">P</div>
+                <div class="book book-four">E</div>
+                <div class="book-shelf"></div>
+            </div>
+        </section>
+
+        <section class="library-stats">
+            <article class="stat-card">
+                <span>📚</span>
+                <div><strong id="totalBooks">—</strong><small>Book Titles</small></div>
+            </article>
+            <article class="stat-card">
+                <span>📗</span>
+                <div><strong id="availableBooks">—</strong><small>Available Copies</small></div>
+            </article>
+            <article class="stat-card">
+                <span>📩</span>
+                <div><strong id="myRequests">—</strong><small>My Requests</small></div>
+            </article>
+            <article class="stat-card">
+                <span>📖</span>
+                <div><strong id="myIssuedBooks">—</strong><small>Books Issued</small></div>
+            </article>
+        </section>
+
+        <section class="catalogue-section" id="catalogue">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">DISCOVER YOUR NEXT READ</span>
+                    <h2>Book Catalogue</h2>
+                    <p>Search the books available in your college library.</p>
+                </div>
+            </div>
+
+            <div class="search-area">
+                <span>⌕</span>
+                <input type="search" id="bookSearch" placeholder="Search by title, author, ISBN or category..." autocomplete="off">
+            </div>
+
+            <div class="category-filters" id="categoryFilters">
+                <button type="button" class="filter-chip active" data-category="all">All Books</button>
+            </div>
+
+            <div id="bookCatalogue" class="book-grid" aria-live="polite">
+                <p class="loading-message">Loading your library catalogue...</p>
+            </div>
+        </section>
+
+        <section class="requests-section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">YOUR LIBRARY ACTIVITY</span>
+                    <h2>My Borrowing Activity</h2>
+                    <p>Track your book requests, issued books and returns.</p>
+                </div>
+                <button type="button" id="refreshRequests" class="refresh-button">↻ Refresh</button>
+            </div>
+            <div id="borrowingHistory" class="history-container" aria-live="polite">
+                Sign in to view your borrowing activity.
+            </div>
+        </section>
+    </main>
+
+    <div id="libraryMessage" class="library-message" role="status" aria-live="polite"></div>
+
+    <footer class="library-footer">
+        <a href="student-home.html">CampusOS</a>
+        <span>Digital Library · Learn without limits.</span>
+    </footer>
+
+    <script type="module" src="student-library.js"></script>
+</body>
+</html>

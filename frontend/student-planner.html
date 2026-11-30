@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#047857">
+  <title>CampusOS | Study Planner</title>
+  <link rel="stylesheet" href="student-planner.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="student-home.html">
+      <span class="brand-mark">C</span>
+      <span>CampusOS</span>
+    </a>
+    <a class="back-link" href="student-home.html">← Student Dashboard</a>
+  </header>
+
+  <main class="container">
+
+    <div class="study-layout">
+      <aside class="study-sidebar" aria-label="Study Planner navigation">
+        <div class="sidebar-heading">MY LEARNING</div>
+        <button class="study-nav active" data-view="dashboard">🏠 Dashboard</button>
+        <button class="study-nav" data-view="timetable">📅 Study Timetable</button>
+        <button class="study-nav" data-view="focus">⏱️ Focus Room</button>
+        <button class="study-nav" data-view="subjects">📚 My Subjects</button>
+        <button class="study-nav" data-view="tasks">✅ Tasks & Assignments</button>
+        <button class="study-nav" data-view="analytics">📊 Performance Analytics</button>
+        <button class="study-nav" data-view="ai">🤖 AI Study Coach</button>
+        <button class="study-nav" data-view="revision">📝 Practice & Revision</button>
+      </aside>
+      <div class="study-content">
+    <section class="welcome">
+      <p class="eyebrow">STUDENT WORKSPACE</p>
+      <h1>My Study Planner 📚</h1>
+      <p>Plan your day, stay focused and track your learning progress.</p>
+    </section>
+
+    <!-- CAMPUSOS 3D LEARNING SCENE -->
+    <section class="learning-scene" aria-label="Animated learning illustration">
+      <div class="scene-glow"></div>
+      <div class="scene-orbit orbit-one"></div>
+      <div class="scene-orbit orbit-two"></div>
+
+      <div class="scene-caption">
+        <span class="scene-tag">✦ YOUR LEARNING SPACE</span>
+        <h2>Learn. Focus. Achieve.</h2>
+        <p>Small steps every day create big achievements.</p>
+      </div>
+
+      <div class="scene-art" aria-hidden="true">
+        <div class="floating-star star-one">✦</div>
+        <div class="floating-star star-two">✧</div>
+        <div class="floating-star star-three">✦</div>
+
+        <div class="study-orb">
+          <span>✦</span>
+        </div>
+
+        <div class="book book-back">
+          <span>LEARN</span>
+        </div>
+        <div class="book book-middle">
+          <span>GROW</span>
+        </div>
+        <div class="book book-front">
+          <span>CREATE</span>
+        </div>
+
+        <div class="scene-cap">
+          <div class="cap-top"></div>
+          <div class="cap-base"></div>
+          <div class="cap-tassel"></div>
+        </div>
+
+        <div class="scene-platform"></div>
+      </div>
+    </section>
+
+    <section class="goal-card card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">DAILY TARGET</p>
+          <h2>Study Goal</h2>
+        </div>
+        <span class="goal-icon">🎯</span>
+      </div>
+
+      <label for="studyGoalInput">Daily study goal (1–12 hours)</label>
+      <div class="goal-input-row">
+        <input id="studyGoalInput" type="number" min="1" max="12" value="4">
+        <span>hours per day</span>
+      </div>
+
+      <div class="progress-track">
+        <div id="studyProgressBar" class="progress-fill"></div>
+      </div>
+      <p id="studyProgressText" class="muted">0 minutes studied today</p>
+    </section>
+
+
+    <section class="weekly-card card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR PERFORMANCE</p>
+          <h2>Weekly Study Analytics</h2>
+        </div>
+        <span class="goal-icon">📊</span>
+      </div>
+
+      <div class="weekly-summary">
+        <div class="weekly-stat">
+          <span>Weekly total</span>
+          <strong id="weeklyTotal">0h 0m</strong>
+        </div>
+        <div class="weekly-stat">
+          <span>Daily average</span>
+          <strong id="weeklyAverage">0h 0m</strong>
+        </div>
+        <div class="weekly-stat">
+          <span>Best study day</span>
+          <strong id="weeklyBestDay">—</strong>
+        </div>
+        <div class="weekly-stat">
+          <span>Weekly goal</span>
+          <strong id="weeklyGoalPercent">0%</strong>
+        </div>
+      </div>
+
+      <p class="weekly-chart-title">Study time · Monday to Sunday</p>
+      <div id="weeklyChart" class="weekly-chart"
+           role="img" aria-label="Weekly study hours chart"></div>
+      <p class="muted weekly-note" id="weeklyNote">
+        Your study activity will appear here.
+      </p>
+    </section>
+
+    <section class="subject-card card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">SUBJECT PERFORMANCE</p>
+          <h2>Subject-wise Study Tracking</h2>
+        </div>
+        <span class="goal-icon">📚</span>
+      </div>
+      <p class="muted">Track how much time you spend studying each subject this week.</p>
+      <div id="subjectAnalytics" class="subject-analytics">
+        <p class="muted">Your subject-wise study activity will appear here.</p>
+      </div>
+    </section>
+
+    <section class="achievements-card card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR STUDY JOURNEY</p>
+          <h2>Study Achievements & Streaks</h2>
+        </div>
+        <span class="goal-icon">🏆</span>
+      </div>
+
+      <div class="achievement-summary">
+        <div class="achievement-stat">
+          <span>Daily completion</span>
+          <strong id="dailyCompletion">0%</strong>
+          <div class="achievement-track">
+            <div id="dailyCompletionBar" class="achievement-fill"></div>
+          </div>
+        </div>
+
+        <div class="achievement-stat">
+          <span>Weekly completion</span>
+          <strong id="weeklyCompletion">0%</strong>
+          <div class="achievement-track">
+            <div id="weeklyCompletionBar" class="achievement-fill"></div>
+          </div>
+        </div>
+
+        <div class="achievement-stat">
+          <span>Current study streak</span>
+          <strong id="studyStreak">0 days 🔥</strong>
+        </div>
+      </div>
+
+      <p class="weekly-chart-title">Your unlocked achievements</p>
+      <div id="achievementBadges" class="achievement-badges">
+        <p class="muted">Your achievements will appear here.</p>
+      </div>
+    </section>
+
+    <!-- 3D Study Performance Insights -->
+    <section class="insights-3d-card card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR LEARNING OVERVIEW</p>
+          <h2>Study Performance Insights</h2>
+        </div>
+        <span class="insights-3d-icon">📊</span>
+      </div>
+      <div class="insights-3d-grid">
+        <div class="insight-3d-tile">
+          <span class="insight-3d-icon">⏱️</span>
+          <span>Total study time</span>
+          <strong id="insightTotalTime">0h 0m</strong>
+        </div>
+        <div class="insight-3d-tile">
+          <span class="insight-3d-icon">📅</span>
+          <span>Daily average</span>
+          <strong id="insightDailyAverage">0h 0m</strong>
+        </div>
+        <div class="insight-3d-tile">
+          <span class="insight-3d-icon">🎯</span>
+          <span>Daily goal progress</span>
+          <strong id="insightGoalProgress">0%</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAMPUSOS REVISION PERFORMANCE ANALYTICS -->
+    <section class="revision-analytics-card card" id="revisionAnalyticsCard">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PRACTICE & REVISION INSIGHTS</p>
+          <h2>Revision Performance</h2>
+        </div>
+        <span class="goal-icon">🧠</span>
+      </div>
+
+      <div class="revision-analytics-summary">
+        <div class="revision-analytics-stat">
+          <span>Total flashcards</span>
+          <strong id="analyticsTotalCards">0</strong>
+        </div>
+        <div class="revision-analytics-stat">
+          <span>Cards reviewed</span>
+          <strong id="analyticsReviewedCards">0</strong>
+        </div>
+        <div class="revision-analytics-stat">
+          <span>Latest quiz score</span>
+          <strong id="analyticsQuizScore">—</strong>
+        </div>
+      </div>
+
+      <p class="weekly-chart-title">Subject-wise revision progress</p>
+      <div id="revisionSubjectAnalytics" class="revision-subject-analytics">
+        <p class="muted">Your revision progress will appear here.</p>
+      </div>
+      <div class="revision-weekly-panel">
+        <div class="revision-weekly-heading">
+          <h3>Last 7 Days Activity</h3>
+          <span id="revisionWeeklyTotal">0 reviews</span>
+        </div>
+        <div id="revisionWeeklyActivity" class="revision-weekly-chart"
+             role="img" aria-label="Daily flashcard review activity for the last seven days">
+        </div>
+        <div id="revisionWeeklyQuizSummary" class="revision-weekly-quiz">
+          No quiz activity this week yet.
+        </div>
+      </div>
+
+      <p class="muted revision-analytics-note" id="revisionAnalyticsNote">
+        Your flashcard and quiz activity will be updated automatically.
+      </p>
+    </section>
+
+    <!-- 3D Subject Performance Comparison -->
+    <section class="comparison-3d-card card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">SUBJECT ANALYSIS</p>
+          <h2>Subject Performance Comparison</h2>
+        </div>
+        <span class="comparison-3d-icon">📚</span>
+      </div>
+      <p class="muted">Compare your study time across subjects this week.</p>
+      <div id="subjectComparison3D" class="comparison-3d-content">
+        <p class="muted">Your subject comparison will appear here.</p>
+      </div>
+    </section>
+
+    <!-- 3D Subjects Needing Attention -->
+    <section class="attention-3d-card card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">IMPROVEMENT ZONE</p>
+          <h2>Subjects Needing Attention</h2>
+        </div>
+        <span class="attention-3d-icon">🎯</span>
+      </div>
+      <div id="subjectsNeedingAttention" class="attention-3d-content">
+        <p class="muted">Your study priorities will appear here.</p>
+      </div>
+    </section>
+
+    <!-- 3D AI Study Recommendations -->
+    <section class="ai-recommendations-3d-card card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">SMART LEARNING ASSISTANT</p>
+          <h2>AI Study Recommendations</h2>
+        </div>
+        <span class="ai-3d-icon">✨</span>
+      </div>
+      <p class="muted">Get study suggestions based on your recorded progress.</p>
+      <div id="aiStudyRecommendations" class="ai-3d-content">
+        <p class="muted">Your personalized study recommendations will appear here.</p>
+      </div>
+      <button type="button" id="generateStudyRecommendations" class="ai-3d-button">
+        ✨ Generate Study Recommendations
+      </button>
+    </section>
+
+    <section class="timer-card card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">DEEP WORK</p>
+          <h2>Focus Timer</h2>
+        </div>
+        <span class="timer-icon">⏱️</span>
+      </div>
+
+      <label for="timerSubjectSelect">Choose study subject</label>
+      <select id="timerSubjectSelect">
+        <option value="Programming in C">Programming in C</option>
+        <option value="Mathematics">Mathematics</option>
+        <option value="Physics">Physics</option>
+        <option value="Electronics">Electronics</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label for="studyDurationSelect">Choose session length</label>
+      <select id="studyDurationSelect">
+        <option value="25">25 minutes</option>
+        <option value="45">45 minutes</option>
+        <option value="50">50 minutes</option>
+        <option value="60">60 minutes</option>
+      </select>
+
+      <div id="timerDisplay" class="timer-display">25:00</div>
+      <p id="timerStatus" class="muted center">Ready for your focused study session.</p>
+
+      <div class="button-row">
+        <button class="primary-btn" id="timerStartBtn" type="button">Start</button>
+        <button class="secondary-btn" id="timerResetBtn" type="button">Reset</button>
+      </div>
+    </section>
+
+    <section class="tasks-card card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR DAILY WORK</p>
+          <h2>Study Tasks</h2>
+        </div>
+        <span class="task-icon">📝</span>
+      </div>
+
+      <label for="taskSubject">Subject</label>
+      <select id="taskSubject">
+        <option value="Programming in C">Programming in C</option>
+        <option value="Mathematics">Mathematics</option>
+        <option value="Physics">Physics</option>
+        <option value="Electronics">Electronics</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label for="taskInput">What do you need to study?</label>
+      <div class="task-entry">
+        <input id="taskInput" type="text" maxlength="100"
+          placeholder="Example: Complete C programming exercises">
+        <button id="addTaskBtn" type="button" aria-label="Add task">+</button>
+      </div>
+
+      <div class="task-summary">
+        <span id="taskCount">0 tasks</span>
+        <span id="completedCount">0 completed</span>
+      </div>
+      <ul id="taskList" class="task-list"></ul>
+    </section>
+
+
+    <section class="timetable-workspace" data-extra-view="timetable" hidden>
+      <div class="timetable-hero">
+        <div class="timetable-hero-content">
+          <span class="timetable-eyebrow">✦ CAMPUSOS SMART PLANNER</span>
+          <h2>Your Week.<br><span>Your Success.</span></h2>
+          <p>Build a balanced study routine, one focused session at a time.</p>
+          <div class="timetable-hero-stats">
+            <div><strong id="timetableSessionCount">0</strong><span>Sessions</span></div>
+            <div><strong id="timetableSubjectCount">0</strong><span>Subjects</span></div>
+            <div><strong id="timetableStudyHours">0h</strong><span>Planned</span></div>
+          </div>
+        </div>
+        <div class="timetable-3d-art" aria-hidden="true">
+          <div class="tt-orbit tt-orbit-one"></div>
+          <div class="tt-orbit tt-orbit-two"></div>
+          <div class="tt-calendar">
+            <div class="tt-calendar-top">MY WEEK</div>
+            <div class="tt-calendar-grid">
+              <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+              <b>✓</b><b>✓</b><b>✦</b><b>✓</b><b>✦</b><b>•</b><b>•</b>
+            </div>
+          </div>
+          <div class="tt-floating-book">📚</div>
+          <div class="tt-floating-clock">⏱️</div>
+          <div class="tt-platform"></div>
+        </div>
+      </div>
+
+      <div class="timetable-section-heading">
+        <div><span class="tt-kicker">YOUR ROUTINE</span><h3>Weekly Schedule</h3></div>
+        <span class="tt-live-label">✦ LIVE PLANNER</span>
+      </div>
+
+      <div class="timetable-day-strip" id="timetableDayStrip" aria-label="Choose a day">
+        <button type="button" class="tt-day active" data-day="Monday"><span>MON</span><strong>Mon</strong></button>
+        <button type="button" class="tt-day" data-day="Tuesday"><span>TUE</span><strong>Tue</strong></button>
+        <button type="button" class="tt-day" data-day="Wednesday"><span>WED</span><strong>Wed</strong></button>
+        <button type="button" class="tt-day" data-day="Thursday"><span>THU</span><strong>Thu</strong></button>
+        <button type="button" class="tt-day" data-day="Friday"><span>FRI</span><strong>Fri</strong></button>
+        <button type="button" class="tt-day" data-day="Saturday"><span>SAT</span><strong>Sat</strong></button>
+        <button type="button" class="tt-day" data-day="Sunday"><span>SUN</span><strong>Sun</strong></button>
+      </div>
+
+      <div class="timetable-main-grid">
+        <div class="tt-sessions-panel">
+          <div class="tt-panel-heading">
+            <div><span class="tt-kicker">YOUR PLAN</span><h3 id="timetableSelectedDay">Monday Sessions</h3></div>
+            <span class="tt-session-count" id="timetableDayCount">0 sessions</span>
+          </div>
+          <div id="timetableSessionList" class="tt-session-list">
+            <div class="tt-empty-state"><span>📖</span><h4>Your week starts here</h4><p>Add your first study session to build your timetable.</p></div>
+          </div>
+        </div>
+
+        <div class="tt-form-panel">
+          <div class="tt-form-heading"><span class="tt-form-icon">✦</span><div><span class="tt-kicker">PLAN AHEAD</span><h3 id="ttFormTitle">Add a Session</h3></div></div>
+          <form id="timetableForm">
+            <input type="hidden" id="ttSessionId">
+            <label for="ttSubject">Subject</label>
+            <select id="ttSubject" required>
+              <option value="">Choose a subject</option>
+              <option>Programming in C</option>
+              <option>Mathematics</option>
+              <option>Physics</option>
+              <option>Electronics</option>
+              <option>Other</option>
+            </select>
+
+            <label for="ttDay">Day</label>
+            <select id="ttDay" required>
+              <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+              <option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
+            </select>
+
+            <div class="tt-time-fields">
+              <div><label for="ttStart">Start time</label><input id="ttStart" type="time" value="09:00" required></div>
+              <div><label for="ttEnd">End time</label><input id="ttEnd" type="time" value="10:00" required></div>
+            </div>
+
+            <label for="ttRoom">Room / Location <span>(optional)</span></label>
+            <input id="ttRoom" type="text" maxlength="60" placeholder="e.g. Library, Room 204">
+
+            <button class="tt-save-button" id="ttSaveButton" type="submit">✦ Add to My Timetable</button>
+            <button class="tt-cancel-button" id="ttCancelButton" type="button" hidden>Cancel editing</button>
+          </form>
+          <p class="tt-sync-status" id="timetableSyncStatus" role="status">Connecting to your study timetable...</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="revision-workspace" data-extra-view="revision" hidden>
+      <div class="revision-hero">
+        <div class="revision-hero-content">
+          <span class="revision-eyebrow">✦ CAMPUSOS LEARNING LAB</span>
+          <h2>Learn it.<br><span>Remember it.</span></h2>
+          <p>Practice smarter with flashcards, quizzes and subject-wise revision.</p>
+          <div class="revision-hero-stats">
+            <div><strong id="revisionTotalCards">0</strong><span>Flashcards</span></div>
+            <div><strong id="revisionQuizScore">—</strong><span>Last quiz</span></div>
+            <div><strong id="revisionCompleted">0</strong><span>Reviewed</span></div>
+          </div>
+        </div>
+        <div class="revision-3d-art" aria-hidden="true">
+          <div class="revision-orbit revision-orbit-one"></div>
+          <div class="revision-orbit revision-orbit-two"></div>
+          <div class="revision-floating-card"><span>✦</span><strong>LEARN</strong><small>GROW EVERY DAY</small></div>
+          <div class="revision-floating-book">📚</div>
+          <div class="revision-floating-star">✦</div>
+          <div class="revision-platform"></div>
+        </div>
+      </div>
+
+      <div class="revision-section-heading">
+        <div><span class="revision-kicker">YOUR LEARNING SPACE</span><h3>Practice & Revision</h3></div>
+        <span class="revision-live-label">✦ INTERACTIVE LAB</span>
+      </div>
+
+      <div class="revision-subject-panel">
+        <div><span class="revision-kicker">CHOOSE YOUR SUBJECT</span><h3>What are we learning today?</h3></div>
+        <select id="revisionSubject">
+          <option value="Programming in C">Programming in C</option>
+          <option value="Mathematics">Mathematics</option>
+          <option value="Physics">Physics</option>
+          <option value="Electronics">Electronics</option>
+        </select>
+      </div>
+
+      <div class="revision-mode-grid">
+        <button type="button" class="revision-mode active" data-revision-mode="flashcards">
+          <span>🃏</span><strong>Flashcards</strong><small>Recall key concepts</small>
+        </button>
+        <button type="button" class="revision-mode" data-revision-mode="quiz">
+          <span>🧠</span><strong>MCQ Practice</strong><small>Test your knowledge</small>
+        </button>
+        <button type="button" class="revision-mode" data-revision-mode="questionbank">
+          <span>📚</span><strong>Question Bank</strong><small>Explore important questions</small>
+        </button>
+      </div>
+
+      <div class="revision-content-panel" id="revisionFlashcardPanel">
+        <div class="revision-panel-heading">
+          <div><span class="revision-kicker">ACTIVE RECALL</span><h3>Smart Flashcards</h3></div>
+          <span id="revisionCardPosition">Card 0 / 0</span>
+        </div>
+        <div class="revision-progress-track"><div id="revisionCardProgress"></div></div>
+        <div class="revision-flashcard" id="revisionFlashcard" tabindex="0" role="button" aria-label="Reveal flashcard answer">
+          <span class="revision-card-label" id="revisionCardLabel">QUESTION</span>
+          <h3 id="revisionCardQuestion">Choose a subject to begin revising.</h3>
+          <p id="revisionCardAnswer" hidden></p>
+          <span class="revision-card-hint" id="revisionCardHint">Tap the card to reveal the answer</span>
+        </div>
+        <div class="revision-card-actions">
+          <button type="button" id="revisionPrevious">← Previous</button>
+          <button type="button" id="revisionReveal">Reveal Answer</button>
+          <button type="button" id="revisionNext">Next →</button>
+        </div>
+        <div class="revision-confidence" id="revisionConfidence" hidden>
+          <span>How well did you remember?</span>
+          <button type="button" data-confidence="again">Need practice</button>
+          <button type="button" data-confidence="good">Remembered</button>
+        </div>
+      </div>
+
+      <div class="revision-content-panel" id="revisionQuizPanel" hidden>
+        <div class="revision-panel-heading">
+          <div><span class="revision-kicker">TEST YOURSELF</span><h3>Knowledge Challenge</h3></div>
+          <span id="revisionQuizPosition">Question 1</span>
+        </div>
+        <div class="revision-quiz-card">
+          <p class="revision-kicker" id="revisionQuizSubject">SUBJECT QUIZ</p>
+          <h3 id="revisionQuestion">Your quiz question will appear here.</h3>
+          <div id="revisionOptions" class="revision-options"></div>
+          <p id="revisionFeedback" role="status"></p>
+          <button type="button" id="revisionQuizNext" disabled>Next Question →</button>
+          <div id="revisionQuizResult" hidden></div>
+        </div>
+      </div>
+
+      <div class="revision-content-panel" id="revisionQuestionBankPanel" hidden>
+        <div class="revision-panel-heading">
+          <div><span class="revision-kicker">IMPORTANT QUESTIONS</span><h3>Question Bank</h3></div>
+        </div>
+        <div id="revisionQuestionBank" class="revision-question-bank"></div>
+      </div>
+
+      <div class="revision-create-panel">
+        <div><span class="revision-kicker">MAKE IT YOURS</span><h3>Create a Flashcard</h3><p>Add your own questions and answers for revision.</p></div>
+        <form id="revisionCreateForm">
+          <label for="revisionNewQuestion">Question</label>
+          <textarea id="revisionNewQuestion" maxlength="500" required placeholder="Enter your question"></textarea>
+          <label for="revisionNewAnswer">Answer</label>
+          <textarea id="revisionNewAnswer" maxlength="1000" required placeholder="Enter the answer"></textarea>
+          <button type="submit">✦ Add Flashcard</button>
+        </form>
+        <p id="revisionStatus" role="status">Your revision workspace is ready.</p>
+      </div>
+    </section>
+      </div>
+    </div>
+
+    <footer>© 2026 CampusOS — Study Planner</footer>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="student-planner.js"></script>
+  <script type="module" src="student-planner-nav.js"></script>
+  <script type="module" src="student-timetable.js"></script>
+  <script type="module" src="student-revision.js"></script>
+</body>
+</html>

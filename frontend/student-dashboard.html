@@ -23,10 +23,12 @@
       <a class="nav-link active" href="#home">⌂ Overview</a>
       <a class="nav-link" href="#academics">▤ Academics</a>
       <a class="nav-link" href="#attendance">◷ Attendance</a>
-      <a class="nav-link" href="#planner">✓ Study Planner</a>
+      <a class="nav-link" href="student-planner.html">✓ Study Planner</a>
       <a class="nav-link" href="#learning">▣ Learning Hub</a>
       <a class="nav-link" href="#career">↗ Career & Placement</a>
       <a class="nav-link" href="#services">⌖ Campus Services</a>
+
+      <a class="nav-link" href="student-online-exams.html">✎ Online Examinations</a>
     </nav>
 
     <div class="sidebar-bottom">
@@ -340,60 +342,73 @@
 
           </article>
 
-          <!-- STUDY TIMER -->
-
+          <!-- CAMPUSOS STUDY PLANNER -->
           <article class="panel planner-panel" id="planner">
 
             <div class="section-heading">
-              <h2>Study Timer</h2>
+              <h2>Study Planner</h2>
+              <p>Plan your study sessions and achieve your daily goals.</p>
             </div>
 
-            <div class="timer-display" id="timerDisplay">
-              25:00
+            <div class="study-goal-card">
+              <label for="studyGoalInput">DAILY STUDY GOAL</label>
+              <div class="study-goal-controls">
+                <input id="studyGoalInput" type="number" min="1" max="12" value="4">
+                <span>hours per day</span>
+              </div>
+              <div class="study-progress-track">
+                <div id="studyProgressBar" class="study-progress-fill"></div>
+              </div>
+              <p id="studyProgressText">0 minutes studied today</p>
             </div>
 
-            <p class="muted center" id="timerStatus">
-              Start your focused study session.
-            </p>
+            <div class="study-timer-card">
+              <div class="study-timer-heading">
+                <h3>Focus Timer</h3>
+                <label for="studyDurationSelect">SESSION LENGTH</label>
+                <select id="studyDurationSelect">
+                  <option value="25">25 minutes</option>
+                  <option value="45">45 minutes</option>
+                  <option value="50">50 minutes</option>
+                  <option value="60">60 minutes</option>
+                </select>
+              </div>
 
-            <div class="button-row">
+              <div class="timer-display" id="timerDisplay">25:00</div>
 
-              <button
-                class="button primary"
-                id="timerStartBtn"
-                type="button">
-                Start
-              </button>
+              <p class="muted center" id="timerStatus">
+                Ready for your focused study session.
+              </p>
 
-              <button
-                class="button secondary"
-                id="timerResetBtn"
-                type="button">
-                Reset
-              </button>
-
+              <div class="button-row">
+                <button class="button primary" id="timerStartBtn" type="button">
+                  Start
+                </button>
+                <button class="button secondary" id="timerResetBtn" type="button">
+                  Reset
+                </button>
+              </div>
             </div>
 
             <div class="task-area">
+              <label class="eyebrow" for="taskInput">TODAY'S STUDY TASKS</label>
 
-              <label class="eyebrow" for="taskInput">
-                TODAY'S TASKS
-              </label>
+              <label for="taskSubject" class="study-field-label">SUBJECT</label>
+              <select id="taskSubject" class="study-subject-select">
+                <option value="Programming in C">Programming in C</option>
+                <option value="Mathematics">Mathematics</option>
+                <option value="Physics">Physics</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Other">Other</option>
+              </select>
 
               <div class="task-entry">
-
-                <input
-                  id="taskInput"
-                  type="text"
-                  maxlength="100"
+                <input id="taskInput" type="text" maxlength="100"
                   placeholder="Add a study task...">
-
-                <button id="addTaskBtn" type="button">+</button>
-
+                <button id="addTaskBtn" type="button" aria-label="Add task">+</button>
               </div>
 
               <ul class="task-list" id="taskList"></ul>
-
             </div>
 
           </article>
@@ -512,4 +527,3 @@
 
 </body>
 </html>
-

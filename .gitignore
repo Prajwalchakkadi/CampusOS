@@ -5,3 +5,22 @@ node_modules/
 serviceAccountKey.json
 firebase-adminsdk*.json
 *.log
+
+# Android build and Gradle cache
+.gradle/
+**/.gradle/
+**/build/
+local.properties
+
+# Temporary backups and previous versions
+*.backup*
+*.before-*
+*.bak
+
+# Additional temporary backup files
+*-backup*
+*-before-*
+*before-*
+
+# Exclude unidentified temporary file
+/how aapt2

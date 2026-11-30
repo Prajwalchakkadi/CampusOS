@@ -137,29 +137,48 @@ async function getStudentProfile(user) {
     const snapshot = await db
         .collection("pendingRegistrations")
         .where("studentUid", "==", user.sub)
+        .where("status", "==", "approved")
         .limit(1)
         .get();
 
     if (snapshot.empty) {
-        return {
-            id: user.sub,
-            uid: user.sub,
-            name: user.name || user.email || "CampusOS Student",
-            email: user.email || "",
-            role: "Student"
-        };
+        return null;
     }
 
-    const data = snapshot.docs[0].data();
+    const document = snapshot.docs[0];
+    const data = document.data();
 
     return {
         id: user.sub,
         uid: user.sub,
-        name: data.studentName || "CampusOS Student",
-        email: data.email || user.email || "",
-        role: "Student",
+        applicationId: document.id,
+
+        // Personal details
+        name: data.studentName || user.name || "",
+        dob: data.dob || "",
+        dateOfBirth: data.dob || "",
+        gender: data.gender || "",
+
+        // Academic and admission details
         registrationNumber: data.registrationNumber || "",
-        applicationId: data.applicationId || user.applicationId || ""
+        admissionYear: data.admissionYear || "",
+
+        // Student contact details
+        email: data.email || user.email || "",
+        phone: data.phone || "",
+
+        // Parent details
+        fatherName: data.fatherName || "",
+        motherName: data.motherName || "",
+        fatherPhone: data.fatherPhone || "",
+        motherPhone: data.motherPhone || "",
+        parentEmail: data.parentEmail || "",
+
+        // Residential details
+        village: data.village || "",
+        accommodation: data.accommodation || "",
+
+        role: "Student"
     };
 }
 
@@ -381,7 +400,7 @@ app.post(
     }
 );
 
-// TEACHER CREATES LECTURE QR - FIRESTORE
+// TEACHER CREATES LECTURE QR - ASSIGNMENT AND VENUE VALIDATION
 app.post(
     "/api/teacher/sessions",
     authenticateToken,
@@ -389,15 +408,25 @@ app.post(
     async (req, res) => {
         try {
             const {
+                className,
+                section,
+                semester,
                 subject,
                 classType,
-                classroom
+                venueType,
+                venueId,
+                teacherReportedPresentCount
             } = req.body || {};
 
-            if (!subject || !classType || !classroom) {
+            const teacherUid = String(req.user.sub);
+
+            if (
+                !className || !section || !semester ||
+                !subject || !classType || !venueType || !venueId
+            ) {
                 return res.status(400).json({
                     success: false,
-                    message: "Subject, class type and classroom are required."
+                    message: "Select your assigned class, section, semester, subject and registered venue."
                 });
             }
 
@@ -408,11 +437,124 @@ app.post(
                 });
             }
 
+            if (!["Classroom", "Laboratory", "Auditorium"].includes(venueType)) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Invalid venue type."
+                });
+            }
+
+            if (
+                (classType === "Lab" && venueType !== "Laboratory") ||
+                (classType === "Lecture" && venueType === "Laboratory")
+            ) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Lecture sessions require a classroom or auditorium. Lab sessions require a laboratory."
+                });
+            }
+
+            const reportedCount = Number(teacherReportedPresentCount);
+
+            if (
+                !Number.isInteger(reportedCount) ||
+                reportedCount < 0
+            ) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Enter a valid physical present-student count."
+                });
+            }
+
+            // Verify the teacher's active assignments.
+            const assignmentSnapshot = await db
+                .collection("studentAssignments")
+                .where("teacherUid", "==", teacherUid)
+                .get();
+
+            const matchingAssignments = assignmentSnapshot.docs
+                .map(doc => doc.data())
+                .filter(item =>
+                    item.status === "active" &&
+                    String(item.className).trim() === String(className).trim() &&
+                    String(item.section).trim() === String(section).trim() &&
+                    String(item.semester).trim() === String(semester).trim() &&
+                    String(item.subject).trim() === String(subject).trim()
+                );
+
+            if (matchingAssignments.length === 0) {
+                return res.status(403).json({
+                    success: false,
+                    message: "You are not assigned to teach this class, section and subject."
+                });
+            }
+
+            // Count unique students assigned to this class and subject.
+            const assignedStudentIds = new Set(
+                matchingAssignments
+                    .map(item => item.studentUid)
+                    .filter(Boolean)
+                    .map(String)
+            );
+
+            const assignedStrength = assignedStudentIds.size;
+
+            if (assignedStrength === 0) {
+                return res.status(400).json({
+                    success: false,
+                    message: "No assigned students were found for this class."
+                });
+            }
+
+            if (reportedCount > assignedStrength) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Reported present count cannot exceed assigned class strength (" + assignedStrength + ")."
+                });
+            }
+
+            // Verify the Admin-registered venue.
+            const venueSnapshot = await db
+                .collection("classroomLocations")
+                .doc(String(venueId))
+                .get();
+
+            if (!venueSnapshot.exists) {
+                return res.status(404).json({
+                    success: false,
+                    message: "Registered venue not found. Contact the Admin."
+                });
+            }
+
+            const venue = venueSnapshot.data();
+
+            if (venue.active !== true) {
+                return res.status(403).json({
+                    success: false,
+                    message: "This venue is inactive. Contact the Admin."
+                });
+            }
+
+            if (venue.venueType !== venueType) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Selected venue type does not match the Admin registration."
+                });
+            }
+
+            const classroom = String(venue.classroomName || "").trim();
+
+            if (!classroom) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Registered venue has no classroom name."
+                });
+            }
+
             const sessionId = crypto.randomUUID();
             const qrToken = crypto.randomBytes(32).toString("hex");
 
             const createdAt = new Date();
-
             const expiresAt = new Date(
                 createdAt.getTime() + QR_EXPIRY_MS
             );
@@ -426,10 +568,19 @@ app.post(
 
             const session = {
                 id: sessionId,
-                teacherId: String(req.user.sub),
+                teacherId: teacherUid,
+                className: String(className).trim(),
+                section: String(section).trim(),
+                semester: String(semester).trim(),
                 subject: String(subject).trim(),
                 classType,
-                classroom: String(classroom).trim(),
+                venueId: String(venueId),
+                venueType,
+                classroom,
+                building: venue.building || "",
+                floor: venue.floor || "",
+                assignedStrength,
+                teacherReportedPresentCount: reportedCount,
                 qrToken,
                 qrCodeDataUrl,
                 createdAt: createdAt.toISOString(),
@@ -444,7 +595,7 @@ app.post(
                 .set(session);
 
             logSuccess(
-                `Firestore attendance QR created: ${subject}`
+                "Firestore attendance QR created: " + subject
             );
 
             return res.status(201).json({
@@ -452,9 +603,15 @@ app.post(
                 message: "Attendance QR created!",
                 session: {
                     id: session.id,
+                    className: session.className,
+                    section: session.section,
+                    semester: session.semester,
                     subject: session.subject,
                     classType: session.classType,
+                    venueType: session.venueType,
                     classroom: session.classroom,
+                    assignedStrength: session.assignedStrength,
+                    teacherReportedPresentCount: session.teacherReportedPresentCount,
                     qrCodeDataUrl: session.qrCodeDataUrl,
                     createdAt: session.createdAt,
                     expiresAt: session.expiresAt,
@@ -632,6 +789,10 @@ app.use(
     require("./studentAccountRoutes")
 );
 
+// LIBRARY ADMIN ACCOUNT MANAGEMENT ROUTES
+app.use("/api/admin/library-admins", require("./libraryAdminRoutes"));
+app.use("/api/admin/bus-admins", require("./busAdminRoutes"));
+
 // ADMIN AND TEACHER ASSIGNMENT ROUTES
 app.use(
     "/api",
@@ -640,7 +801,32 @@ app.use(
 
 // CAMPUSOS AI ASSISTANT ROUTES
 app.use("/api", require("./aiRoutes"));
+// CAMPUSOS TIMETABLE ROUTES
+app.use("/api", require("./timetableRoutes"));
 
+// EXAM MARKS SUBMISSION AND ADMIN APPROVAL ROUTES
+app.use("/api", require("./examMarksRoutes"));
+app.use("/api", require("./onlineExamRoutes"));
+
+// CLASSROOM GPS REGISTRATION ROUTES
+app.use("/api", require("./classroomGpsRoutes"));
+
+// STUDENT NOTIFICATIONS ROUTES
+app.use("/api/notifications", require("./notificationRoutes"));
+
+// ADMIN ANNOUNCEMENTS AND STUDENT NOTIFICATION DELIVERY
+app.use("/api/announcements", require("./announcementRoutes"));
+
+// STUDENT EVENTS AND NOTICES ROUTES
+app.use("/api/events", require("./eventRoutes"));
+
+// TEACHER ANNOUNCEMENTS ROUTES
+app.use("/api/teacher/announcements", require("./teacherAnnouncementRoutes"));
+
+app.use("/api/library", require("./libraryRoutes"));
+app.use("/api/bus", require("./busRoutes"));
+app.use("/api/study-planner", require("./studyPlannerRoutes"));
+app.use("/api/focus", require("./focusModeRoutes"));
 // START SERVER
 app.listen(PORT, () => {
     console.log("\n");

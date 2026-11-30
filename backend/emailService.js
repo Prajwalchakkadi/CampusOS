@@ -1,25 +1,79 @@
 const nodemailer = require("nodemailer");
 
 const transporter = nodemailer.createTransport({
-  service: "gmail",
-  auth: {
-    user: process.env.GMAIL_USER,
-    pass: process.env.GMAIL_APP_PASSWORD
-  }
+    service: "gmail",
+    auth: {
+        user: process.env.GMAIL_USER,
+        pass: process.env.GMAIL_APP_PASSWORD
+    }
 });
 
+// Existing student and teacher password setup email.
 async function sendPasswordSetupEmail(email, link) {
-  return transporter.sendMail({
-    from: `"CampusOS Admin" <${process.env.GMAIL_USER}>`,
-    to: email,
-    subject: "Activate your CampusOS student account",
-    text: `Your student account has been approved.
+    return transporter.sendMail({
+        from: `"CampusOS Admin" <${process.env.GMAIL_USER}>`,
+        to: email,
+        subject: "Activate your CampusOS student account",
+        text: `Your student account has been approved.
 
 Open this secure link to set your password:
 ${link}
 
 If you did not expect this email, please contact your college administrator.`
-  });
+    });
 }
 
-module.exports = { transporter, sendPasswordSetupEmail };
+// Separate Library Admin activation email.
+async function sendLibraryAdminSetupEmail(email, link) {
+    return transporter.sendMail({
+        from: `"CampusOS Library" <${process.env.GMAIL_USER}>`,
+        to: email,
+        subject: "Activate your CampusOS Library Admin account",
+        text: `Your CampusOS Library Admin account has been created.
+
+Open this secure link to set your password:
+${link}
+
+You can use your credentials to access the separate Library Admin Portal.
+
+If you did not expect this email, please contact your college administrator.`
+    });
+}
+
+// Separate Bus Admin activation email.
+async function sendBusAdminSetupEmail(email, link) {
+    return transporter.sendMail({
+        from: `"CampusOS Transport" <${process.env.GMAIL_USER}>`,
+        to: email,
+        subject: "Activate your CampusOS Bus Admin account",
+        text: `Your CampusOS Bus Admin account has been created.
+
+Open this secure link to set your password:
+${link}
+
+If you did not expect this email, please contact your college administrator.`
+    });
+}
+
+// Separate Bus Driver activation email.
+async function sendBusDriverSetupEmail(email, link) {
+    return transporter.sendMail({
+        from: `"CampusOS Transport" <${process.env.GMAIL_USER}>`,
+        to: email,
+        subject: "Activate your CampusOS Bus Driver account",
+        text: `Your CampusOS Bus Driver account has been created.
+
+Open this secure link to set your password:
+${link}
+
+If you did not expect this email, please contact your Bus Admin.`
+    });
+}
+
+module.exports = {
+    transporter,
+    sendPasswordSetupEmail,
+    sendLibraryAdminSetupEmail,
+    sendBusAdminSetupEmail,
+    sendBusDriverSetupEmail
+};

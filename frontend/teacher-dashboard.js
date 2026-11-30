@@ -34,8 +34,6 @@ async function loadTeacherDashboard() {
             sessionStorage.getItem("userName") || "Teacher";
 
         document.getElementById("teacherName").textContent = teacherName;
-        document.getElementById("welcomeName").textContent =
-            teacherName.split(" ")[0];
 
         document.getElementById("teacherEmail").textContent =
             sessionStorage.getItem("userEmail") || "Not available";
@@ -54,25 +52,293 @@ async function loadTeacherDashboard() {
     }
 }
 
+// TEACHER QR FORM: ASSIGNMENTS AND REGISTERED VENUES
+
+let teacherAssignments = [];
+let teacherVenues = [];
+
+function setOptions(select, placeholder, items) {
+    select.innerHTML = "";
+
+    const first = document.createElement("option");
+    first.value = "";
+    first.textContent = placeholder;
+    select.appendChild(first);
+
+    items.forEach(item => {
+        const option = document.createElement("option");
+        option.value = item.value;
+        option.textContent = item.label;
+        select.appendChild(option);
+    });
+
+    select.disabled = items.length === 0;
+}
+
+function uniqueValues(values) {
+    return [...new Set(values.filter(value =>
+        value !== undefined && value !== null && String(value).trim() !== ""
+    ).map(String))].sort();
+}
+
+function getSelectedAssignments() {
+    const className = document.getElementById("qrClassName").value;
+    const section = document.getElementById("qrSection").value;
+    const semester = document.getElementById("qrSemester").value;
+
+    return teacherAssignments.filter(item =>
+        String(item.className) === className &&
+        String(item.section) === section &&
+        String(item.semester) === semester
+    );
+}
+
+function updateSections() {
+    const className = document.getElementById("qrClassName").value;
+    const sectionSelect = document.getElementById("qrSection");
+
+    const sections = uniqueValues(
+        teacherAssignments
+            .filter(item => String(item.className) === className)
+            .map(item => item.section)
+    );
+
+    setOptions(sectionSelect, "Select section",
+        sections.map(value => ({ value, label: value }))
+    );
+
+    setOptions(document.getElementById("qrSemester"), "Select semester", []);
+    setOptions(document.getElementById("qrSubject"), "Select subject", []);
+    updateClassStrength();
+}
+
+function updateSemesters() {
+    const assignments = teacherAssignments.filter(item =>
+        String(item.className) === document.getElementById("qrClassName").value &&
+        String(item.section) === document.getElementById("qrSection").value
+    );
+
+    const semesters = uniqueValues(assignments.map(item => item.semester));
+
+    setOptions(
+        document.getElementById("qrSemester"),
+        "Select semester",
+        semesters.map(value => ({ value, label: "Semester " + value }))
+    );
+
+    setOptions(document.getElementById("qrSubject"), "Select subject", []);
+    updateClassStrength();
+}
+
+function updateSubjects() {
+    const assignments = getSelectedAssignments();
+    const subjects = uniqueValues(assignments.map(item => item.subject));
+
+    setOptions(
+        document.getElementById("qrSubject"),
+        "Select subject",
+        subjects.map(value => ({ value, label: value }))
+    );
+
+    updateClassStrength();
+}
+
+function updateClassStrength() {
+    const assignments = getSelectedAssignments();
+    const subject = document.getElementById("qrSubject").value;
+
+    const matching = assignments.filter(item =>
+        String(item.subject) === subject
+    );
+
+    const studentIds = new Set(
+        matching.map(item => item.studentUid).filter(Boolean)
+    );
+
+    const strength = studentIds.size;
+    const info = document.getElementById("qrClassStrength");
+    const countInput = document.getElementById("teacherReportedPresentCount");
+
+    if (!subject || strength === 0) {
+        info.textContent = "Select an assigned subject to view its class strength.";
+        countInput.removeAttribute("max");
+        return;
+    }
+
+    info.textContent = "Assigned class strength: " + strength + " students.";
+    countInput.max = String(strength);
+
+    if (Number(countInput.value) > strength) {
+        countInput.value = "";
+    }
+}
+
+function updateVenueTypes() {
+    const classType = document.getElementById("classType").value;
+    const venueTypeSelect = document.getElementById("qrVenueType");
+
+    let allowedTypes = [];
+
+    if (classType === "Lecture") {
+        allowedTypes = ["Classroom", "Auditorium"];
+    } else if (classType === "Lab") {
+        allowedTypes = ["Laboratory"];
+    }
+
+    setOptions(
+        venueTypeSelect,
+        "Select venue type",
+        allowedTypes.map(value => ({ value, label: value }))
+    );
+
+    setOptions(
+        document.getElementById("classroom"),
+        "Select registered venue",
+        []
+    );
+}
+
+function updateVenues() {
+    const venueType = document.getElementById("qrVenueType").value;
+
+    const venues = teacherVenues.filter(venue =>
+        venue.venueType === venueType
+    );
+
+    setOptions(
+        document.getElementById("classroom"),
+        "Select registered venue",
+        venues.map(venue => ({
+            value: venue.id,
+            label: [
+                venue.classroomName,
+                venue.building,
+                venue.floor
+            ].filter(Boolean).join(" | ")
+        }))
+    );
+}
+
+async function loadSessionFormOptions() {
+    const classSelect = document.getElementById("qrClassName");
+    const info = document.getElementById("qrClassStrength");
+
+    try {
+        info.textContent = "Loading your assignments and registered venues...";
+
+        const [assignmentResponse, venueResponse] = await Promise.all([
+            fetch(`${API_URL}/api/teacher/assignments`, {
+                headers: { Authorization: `Bearer ${token}` }
+            }),
+            fetch(`${API_URL}/api/teacher/classrooms`, {
+                headers: { Authorization: `Bearer ${token}` }
+            })
+        ]);
+
+        const [assignmentData, venueData] = await Promise.all([
+            assignmentResponse.json(),
+            venueResponse.json()
+        ]);
+
+        if (!assignmentResponse.ok || !assignmentData.success) {
+            throw new Error(assignmentData.message || "Could not load teacher assignments.");
+        }
+
+        if (!venueResponse.ok || !venueData.success) {
+            throw new Error(venueData.message || "Could not load registered venues.");
+        }
+
+        teacherAssignments = (assignmentData.assignments || []).filter(item =>
+            item.status === "active"
+        );
+
+        teacherVenues = (venueData.venues || []).filter(venue =>
+            venue.id && venue.venueType && venue.classroomName
+        );
+
+        const classes = uniqueValues(
+            teacherAssignments.map(item => item.className)
+        );
+
+        setOptions(
+            classSelect,
+            "Select assigned class",
+            classes.map(value => ({ value, label: value }))
+        );
+
+        if (classes.length === 0) {
+            info.textContent = "No active class assignments found.";
+        } else if (teacherVenues.length === 0) {
+            info.textContent = "No active registered venues found. Contact the Admin.";
+        } else {
+            info.textContent = "Select your assigned class to view its strength.";
+        }
+
+    } catch (error) {
+        console.error("QR form options error:", error);
+        setOptions(classSelect, "Unable to load classes", []);
+        info.textContent = error.message;
+    }
+}
+
+document.getElementById("qrClassName")
+    .addEventListener("change", updateSections);
+
+document.getElementById("qrSection")
+    .addEventListener("change", updateSemesters);
+
+document.getElementById("qrSemester")
+    .addEventListener("change", updateSubjects);
+
+document.getElementById("qrSubject")
+    .addEventListener("change", updateClassStrength);
+
+document.getElementById("classType")
+    .addEventListener("change", updateVenueTypes);
+
+document.getElementById("qrVenueType")
+    .addEventListener("change", updateVenues);
+
 // CREATE ATTENDANCE SESSION
 document.getElementById("sessionForm")
 .addEventListener("submit", async function(event) {
     event.preventDefault();
 
-    const subject =
-        document.getElementById("subject").value.trim();
+    const className = document.getElementById("qrClassName").value;
+    const section = document.getElementById("qrSection").value;
+    const semester = document.getElementById("qrSemester").value;
+    const subject = document.getElementById("qrSubject").value;
+    const classType = document.getElementById("classType").value;
+    const venueType = document.getElementById("qrVenueType").value;
+    const venueId = document.getElementById("classroom").value;
+    const countInput = document.getElementById("teacherReportedPresentCount");
+    const teacherReportedPresentCount = Number(countInput.value);
 
-    const classType =
-        document.getElementById("classType").value;
+    const matchingAssignments = getSelectedAssignments().filter(item =>
+        String(item.subject) === subject
+    );
 
-    const classroom =
-        document.getElementById("classroom").value.trim();
+    const assignedStrength = new Set(
+        matchingAssignments.map(item => item.studentUid).filter(Boolean)
+    ).size;
+
+    if (!className || !section || !semester || !subject ||
+        !classType || !venueType || !venueId) {
+        sessionMessage.textContent = "Please complete all class and venue selections.";
+        return;
+    }
+
+    if (!Number.isInteger(teacherReportedPresentCount) ||
+        teacherReportedPresentCount < 0 ||
+        teacherReportedPresentCount > assignedStrength) {
+        sessionMessage.textContent =
+            "Enter a valid present count between 0 and " + assignedStrength + ".";
+        return;
+    }
 
     const createBtn = document.getElementById("createBtn");
-
     createBtn.disabled = true;
     createBtn.textContent = "GENERATING QR...";
-
     sessionMessage.textContent = "";
 
     try {
@@ -85,9 +351,14 @@ document.getElementById("sessionForm")
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
+                    className,
+                    section,
+                    semester,
                     subject,
                     classType,
-                    classroom
+                    venueType,
+                    venueId,
+                    teacherReportedPresentCount
                 })
             }
         );
@@ -95,7 +366,7 @@ document.getElementById("sessionForm")
         const data = await response.json();
 
         if (!response.ok) {
-            throw new Error(data.message || "Session creation failed");
+            throw new Error(data.message || "Session creation failed.");
         }
 
         sessionMessage.textContent =
@@ -103,11 +374,20 @@ document.getElementById("sessionForm")
 
         document.getElementById("sessionForm").reset();
 
+        setOptions(document.getElementById("qrSection"), "Select section", []);
+        setOptions(document.getElementById("qrSemester"), "Select semester", []);
+        setOptions(document.getElementById("qrSubject"), "Select subject", []);
+        setOptions(document.getElementById("qrVenueType"), "Select venue type", []);
+        setOptions(document.getElementById("classroom"), "Select registered venue", []);
+
+        document.getElementById("qrClassStrength").textContent =
+            "Select your assigned class to view its strength.";
+
         await loadTeacherDashboard();
 
     } catch (error) {
         sessionMessage.textContent = error.message;
-        console.error(error);
+        console.error("Create attendance session error:", error);
 
     } finally {
         createBtn.disabled = false;
@@ -365,5 +645,107 @@ document.getElementById("refreshAssignmentsBtn")
 if (token) {
     loadTeacherDashboard();
     loadAssignedStudents();
+    loadSessionFormOptions();
 }
 
+
+
+// CAMPUSOS TEACHER MODULE NAVIGATION
+document.addEventListener("DOMContentLoaded", function () {
+    const home = document.getElementById("home");
+    const profile = document.getElementById("profile");
+
+    if (!home || !profile) return;
+
+    const stats = home.querySelector(".stats-grid");
+    const featureArea = home.querySelector(".feature-area");
+    const modules = home.querySelectorAll(".module-panel");
+    const navLinks = document.querySelectorAll(".nav-link");
+
+    function updateNav(active) {
+        navLinks.forEach(link => {
+            link.classList.toggle(
+                "active",
+                link.getAttribute("href") === active
+            );
+        });
+    }
+
+    function showHome() {
+        profile.hidden = true;
+        home.hidden = false;
+
+        if (stats) stats.hidden = false;
+        if (featureArea) featureArea.hidden = false;
+
+        modules.forEach(module => {
+            module.hidden = true;
+        });
+
+        updateNav("#home");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showProfile() {
+        home.hidden = true;
+        profile.hidden = false;
+
+        updateNav("#profile");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showModule(id) {
+        const selected = document.getElementById(id);
+
+        if (!selected || !selected.classList.contains("module-panel")) {
+            return;
+        }
+
+        profile.hidden = true;
+        home.hidden = false;
+
+        if (stats) stats.hidden = true;
+        if (featureArea) featureArea.hidden = true;
+
+        modules.forEach(module => {
+            module.hidden = module !== selected;
+        });
+
+        updateNav("#home");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    modules.forEach(module => {
+        if (!module.querySelector(".module-back-btn")) {
+            const back = document.createElement("button");
+            back.type = "button";
+            back.className = "module-back-btn";
+            back.textContent = "← Back to Home";
+            back.addEventListener("click", showHome);
+            module.insertBefore(back, module.firstChild);
+        }
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+        link.addEventListener("click", function (event) {
+            const id = this.getAttribute("href").slice(1);
+
+            if (id === "home") {
+                event.preventDefault();
+                showHome();
+            } else if (id === "profile") {
+                event.preventDefault();
+                showProfile();
+            } else {
+                const target = document.getElementById(id);
+
+                if (target && target.classList.contains("module-panel")) {
+                    event.preventDefault();
+                    showModule(id);
+                }
+            }
+        });
+    });
+
+    showHome();
+});

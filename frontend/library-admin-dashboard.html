@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#047857">
+    <title>Library Admin Portal | CampusOS</title>
+    <link rel="stylesheet" href="library-admin-dashboard.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <a href="index.html" class="brand">Campus<span>OS</span></a>
+            <div class="sidebar-label">LIBRARY WORKSPACE</div>
+
+            <nav class="side-nav" aria-label="Library navigation">
+                <button class="nav-item active" data-section="overview-section">🏠 Overview</button>
+                <button class="nav-item" data-section="books-section">📚 Book Catalogue</button>
+                <button class="nav-item" data-section="requests-section">📩 Borrowing Requests</button>
+                <button class="nav-item" data-section="profile-section">👤 Library Profile</button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="staff-mini">
+                    <span class="staff-avatar">📖</span>
+                    <div>
+                        <strong id="sidebarAdminName">Library Admin</strong>
+                        <small>Library Administrator</small>
+                    </div>
+                </div>
+                <button type="button" id="libraryLogoutButton" class="logout-button">
+                    ↪ Sign Out
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">CAMPUSOS / LIBRARY</p>
+                    <h1 id="pageHeading">Library Overview</h1>
+                </div>
+                <div class="topbar-right">
+                    <span class="live-indicator">● Secure Workspace</span>
+                    <span class="top-avatar">📚</span>
+                </div>
+            </header>
+
+            <section id="overview-section" class="dashboard-section">
+                <div class="welcome-banner">
+                    <div>
+                        <span class="banner-tag">KNOWLEDGE MANAGEMENT</span>
+                        <h2>Welcome, <span id="welcomeAdminName">Library Admin</span>!</h2>
+                        <p>Your library operations, organised in one place.</p>
+                    </div>
+                    <div class="banner-books" aria-hidden="true">
+                        <span>📗</span><span>📘</span><span>📙</span>
+                        <div>📚</div>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <span class="stat-icon">📚</span>
+                        <p>Total Book Titles</p>
+                        <strong id="totalBookTitles">—</strong>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-icon">📖</span>
+                        <p>Total Copies</p>
+                        <strong id="totalBookCopies">—</strong>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-icon">✅</span>
+                        <p>Available Copies</p>
+                        <strong id="availableBookCopies">—</strong>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-icon">📩</span>
+                        <p>Pending Requests</p>
+                        <strong id="pendingBookRequests">—</strong>
+                    </article>
+                </div>
+
+                <div class="content-card quick-card">
+                    <div>
+                        <span class="eyebrow">GET STARTED</span>
+                        <h2>Manage your book collection</h2>
+                        <p>Add books to the catalogue and keep track of library stock.</p>
+                    </div>
+                    <button type="button" class="primary-button" data-go-section="books-section">
+                        + Add a Book
+                    </button>
+                </div>
+            </section>
+
+            <section id="books-section" class="dashboard-section" hidden>
+                <div class="section-intro">
+                    <div>
+                        <span class="eyebrow">COLLECTION MANAGEMENT</span>
+                        <h2>Book Catalogue</h2>
+                        <p>Add books and monitor available copies and shelf locations.</p>
+                    </div>
+                </div>
+
+                <section class="content-card">
+                    <h3>＋ Add New Book</h3>
+                    <form id="libraryBookForm" class="book-form">
+                        <div class="form-grid">
+                            <div>
+                                <label for="bookTitle">Book Title *</label>
+                                <input id="bookTitle" maxlength="200" required placeholder="Enter book title">
+                            </div>
+                            <div>
+                                <label for="bookAuthor">Author *</label>
+                                <input id="bookAuthor" maxlength="150" required placeholder="Enter author name">
+                            </div>
+                            <div>
+                                <label for="bookIsbn">ISBN</label>
+                                <input id="bookIsbn" maxlength="30" placeholder="Enter ISBN">
+                            </div>
+                            <div>
+                                <label for="bookCategory">Category</label>
+                                <input id="bookCategory" maxlength="100" placeholder="e.g. Computer Science">
+                            </div>
+                            <div>
+                                <label for="bookPublisher">Publisher</label>
+                                <input id="bookPublisher" maxlength="150" placeholder="Publisher name">
+                            </div>
+                            <div>
+                                <label for="bookShelf">Shelf Location</label>
+                                <input id="bookShelf" maxlength="100" placeholder="e.g. Block A - Shelf 04">
+                            </div>
+                            <div>
+                                <label for="bookCopies">Total Copies *</label>
+                                <input id="bookCopies" type="number" min="1" max="10000" step="1" required value="1">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="bookDescription">Description</label>
+                            <textarea id="bookDescription" maxlength="3000" rows="3" placeholder="Short book description (optional)"></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" id="saveBookButton" class="primary-button">Add Book to Catalogue</button>
+                            <button type="reset" class="secondary-button">Clear Form</button>
+                        </div>
+                        <p id="bookFormMessage" role="status" aria-live="polite"></p>
+                    </form>
+                </section>
+
+                <section class="content-card catalogue-card">
+                    <div class="catalogue-heading">
+                        <div>
+                            <h3>Library Collection</h3>
+                            <p>Books registered in your library.</p>
+                        </div>
+                        <button type="button" id="refreshBooksButton" class="secondary-button">↻ Refresh</button>
+                    </div>
+                    <input id="bookSearchInput" class="search-input" type="search" placeholder="Search by title, author, ISBN or category...">
+                    <div id="libraryBooksList" class="table-wrapper" aria-live="polite">
+                        Loading library catalogue...
+                    </div>
+                </section>
+            </section>
+
+            <section id="requests-section" class="dashboard-section" hidden>
+                <div class="section-intro">
+                    <span class="eyebrow">STUDENT SERVICES</span>
+                    <h2>Borrowing Requests</h2>
+                    <p>Review student requests, issue books and record returns.</p>
+                </div>
+                <section class="content-card">
+                    <div id="libraryRequestsList">Borrowing request management will appear here.</div>
+                </section>
+            </section>
+
+            <section id="profile-section" class="dashboard-section" hidden>
+                <div class="section-intro">
+                    <span class="eyebrow">ACCOUNT INFORMATION</span>
+                    <h2>Library Profile</h2>
+                </div>
+                <section class="content-card profile-card">
+                    <div class="profile-symbol">📚</div>
+                    <h3 id="profileAdminName">Library Admin</h3>
+                    <p id="profileAdminEmail">—</p>
+                    <span class="role-label">Verified Library Administrator</span>
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <script type="module" src="library-admin-dashboard.js"></script>
+</body>
+</html>

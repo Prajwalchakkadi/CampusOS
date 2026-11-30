@@ -9,6 +9,7 @@
 </head>
 
 <body>
+<div class="campus-particles" id="campusParticles" aria-hidden="true"></div>
 
 <aside class="sidebar" id="sidebar">
 
@@ -23,14 +24,20 @@
     <a class="nav-link active" href="student-home.html"><span class="nav-icon">🏠</span> Home</a>
     <a class="nav-link" href="student-profile.html"><span class="nav-icon">👤</span> My Profile</a>
     <a class="nav-link" href="student-attendance.html"><span class="nav-icon">📅</span> Attendance</a>
+      <a class="nav-link" href="student-timetable.html"><span class="nav-icon">🗓️</span> My Timetable</a>
     <a class="nav-link" href="student-academics.html"><span class="nav-icon">📚</span> Academics</a>
     <a class="nav-link" href="student-planner.html"><span class="nav-icon">⏱️</span> Study Planner</a>
+    <a class="nav-link" href="student-focus-mode.html"><span class="nav-icon">🎯</span> Focus Mode</a>
     <a class="nav-link" href="student-ai.html"><span class="nav-icon">🤖</span> AI Assistant</a>
     <a class="nav-link" href="student-library.html"><span class="nav-icon">📖</span> Library</a>
     <a class="nav-link" href="student-bus.html"><span class="nav-icon">🚌</span> College Bus</a>
     <a class="nav-link" href="student-hostel.html"><span class="nav-icon">🏢</span> Hostel</a>
     <a class="nav-link" href="student-campus-map.html"><span class="nav-icon">🗺️</span> Campus Map</a>
     <a class="nav-link" href="student-events.html"><span class="nav-icon">🎉</span> Events & Notices</a>
+    <a class="nav-link" href="student-notifications.html">
+      <span class="nav-icon">🔔</span> Notifications
+      <span id="homeUnreadBadge" class="home-notification-badge" hidden>0</span>
+    </a>
     <a class="nav-link" href="student-improvement.html"><span class="nav-icon">📈</span> Improvement</a>
     <a class="nav-link" href="student-settings.html"><span class="nav-icon">⚙️</span> Settings</a>
   </nav>
@@ -137,6 +144,14 @@
           <p>Attendance entry, QR scanner and records.</p>
         </a>
 
+        <a href="student-timetable.html" class="module-card"
+           style="--card-color:#059669;--card-bg:#D1FAE5">
+          <span class="arrow">↗</span>
+          <div class="card-icon">🗓️</div>
+          <h3>My Timetable</h3>
+          <p>View your weekly classes, subjects, timings and classrooms.</p>
+        </a>
+
         <a href="student-academics.html" class="module-card"
            style="--card-color:#D97706;--card-bg:#FEF3C7">
           <span class="arrow">↗</span>
@@ -151,6 +166,14 @@
           <div class="card-icon">⏱️</div>
           <h3>Study Planner</h3>
           <p>Organize daily tasks and focused study sessions.</p>
+        </a>
+
+        <a href="student-focus-mode.html" class="module-card"
+           style="--card-color:#047857;--card-bg:#D1FAE5">
+          <span class="arrow">↗</span>
+          <div class="card-icon">🎯</div>
+          <h3>Focus Mode</h3>
+          <p>Pair your Android device, block distracting apps and track focused study sessions.</p>
         </a>
 
         <a href="student-ai.html" class="module-card"
@@ -250,6 +273,31 @@
 </main>
 
 <script type="module" src="student-home.js"></script>
+
+
+<script>
+(() => {
+    const container = document.getElementById("campusParticles");
+    if (!container) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const count = window.innerWidth <= 768 ? 22 : 45;
+
+    for (let i = 0; i < count; i++) {
+        const particle = document.createElement("span");
+        particle.className = "campus-particle";
+
+        const size = Math.random() * 3 + 1;
+        particle.style.width = size + "px";
+        particle.style.height = size + "px";
+        particle.style.left = Math.random() * 100 + "%";
+        particle.style.animationDuration = (25 + Math.random() * 35) + "s";
+        particle.style.animationDelay = (-Math.random() * 60) + "s";
+
+        container.appendChild(particle);
+    }
+})();
+</script>
 
 </body>
 </html>

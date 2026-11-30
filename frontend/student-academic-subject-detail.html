@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F0FDF4">
+  <title>CampusOS | Subject Workspace</title>
+  <link rel="stylesheet" href="student-academic-subject-detail.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="student-academic-subjects.html" class="back-link">← All Subjects</a>
+    <a href="student-home.html" class="brand">Campus<span>OS</span></a>
+    <div class="avatar">📚</div>
+  </header>
+
+  <main class="container">
+    <section class="subject-hero">
+      <div class="hero-copy">
+        <span class="eyebrow">YOUR ACADEMIC WORKSPACE</span>
+        <p class="subject-number" id="subjectNumber">SUBJECT 01</p>
+        <h1 id="subjectTitle">Loading Subject...</h1>
+        <p id="subjectDescription">Your learning space, organised in one place.</p>
+        <div class="hero-actions">
+          <a href="#" class="primary-button" id="practiceButton">✦ Practice This Subject</a>
+          <a href="student-academic-subjects.html" class="secondary-button">Explore Other Subjects</a>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="art-platform"></div>
+        <div class="subject-object" id="subjectObject">📚</div>
+        <span class="floating-symbol symbol-one">✦</span>
+        <span class="floating-symbol symbol-two">✧</span>
+        <span class="floating-symbol symbol-three">＋</span>
+      </div>
+    </section>
+
+    <section class="workspace-section">
+      <div class="section-heading">
+        <span class="eyebrow">LEARNING TOOLS</span>
+        <h2>Your Subject Workspace</h2>
+        <p>Continue learning using the academic tools available in CampusOS.</p>
+      </div>
+
+      <div class="workspace-grid">
+        <article class="tool-card practice-card">
+          <div class="tool-icon">🧠</div>
+          <span class="tool-label">PRACTICE & REVISION</span>
+          <h3>Test Your Knowledge</h3>
+          <p>Review flashcards, attempt quizzes and practise questions for this subject.</p>
+          <a href="#" class="tool-link" id="revisionLink">Open Practice & Revision ↗</a>
+        </article>
+
+        <article class="tool-card">
+          <div class="tool-icon">📅</div>
+          <span class="tool-label">STUDY PLANNING</span>
+          <h3>Plan Your Learning</h3>
+          <p>Organise your study sessions and manage your daily learning goals.</p>
+          <a href="student-planner.html" class="tool-link">Open Study Planner ↗</a>
+        </article>
+
+        <article class="tool-card">
+          <div class="tool-icon">📊</div>
+          <span class="tool-label">ACADEMIC PROGRESS</span>
+          <h3>Track Your Progress</h3>
+          <p>Use your existing revision workspace to review your learning activity.</p>
+          <a href="#" class="tool-link" id="progressLink">View Revision Analytics ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <footer>© 2026 CampusOS | Intelligent Campus Management System</footer>
+  </main>
+
+  <script src="student-academic-subject-detail.js"></script>
+</body>
+</html>

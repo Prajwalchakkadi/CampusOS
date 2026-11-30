@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F0FDF4">
+  <title>CampusOS | My Timetable</title>
+  <link rel="stylesheet" href="student-timetable.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a href="student-home.html" class="back-link">← Dashboard</a>
+  <div class="brand">Campus<span>OS</span></div>
+  <div class="avatar" id="avatarInitial">S</div>
+</header>
+
+<main class="container">
+
+  <section class="welcome">
+    <span class="eyebrow">STUDENT WORKSPACE</span>
+    <h1>My Timetable <span>📚</span></h1>
+    <p>Your weekly learning schedule, beautifully organised.</p>
+  </section>
+
+  <section class="overview">
+    <article class="overview-card mint">
+      <span>📅</span>
+      <h3>Weekly Schedule</h3>
+      <p>Monday – Saturday</p>
+    </article>
+    <article class="overview-card purple">
+      <span>🎓</span>
+      <h3>Lecture & Lab</h3>
+      <p>Class information</p>
+    </article>
+    <article class="overview-card peach">
+      <span>⏰</span>
+      <h3>Class Timings</h3>
+      <p>Start and end times</p>
+    </article>
+  </section>
+
+  <section class="schedule-section">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">YOUR ACADEMIC PLANNER</span>
+        <h2>Weekly Timetable</h2>
+        <p>Select a day to view your classes.</p>
+      </div>
+      <span class="preview-badge">SAMPLE PREVIEW</span>
+    </div>
+
+    <div class="day-selector" id="daySelector"></div>
+
+    <div class="schedule-info">
+      <div>
+        <h3 id="selectedDay">Monday</h3>
+        <p id="classCount">Your scheduled classes</p>
+      </div>
+      <span class="calendar-icon">🗓️</span>
+    </div>
+
+    <div class="class-grid" id="classGrid"></div>
+  </section>
+
+  <section class="legend-section">
+    <h3>Subject Colour Guide</h3>
+    <div class="legend">
+      <span><i class="dot math"></i> Mathematics</span>
+      <span><i class="dot physics"></i> Physics</span>
+      <span><i class="dot programming"></i> Programming</span>
+      <span><i class="dot electronics"></i> Electronics</span>
+      <span><i class="dot drawing"></i> Engineering Drawing</span>
+      <span><i class="dot lab"></i> Laboratory</span>
+    </div>
+  </section>
+
+  <footer>© 2026 CampusOS | Intelligent Campus Management System</footer>
+
+</main>
+
+<script src="student-timetable.js"></script>
+</body>
+</html>

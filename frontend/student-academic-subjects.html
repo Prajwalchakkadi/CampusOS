@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F0FDF4">
+  <title>CampusOS | My Subjects</title>
+  <link rel="stylesheet" href="student-academic-subjects.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="student-academics.html" class="back-link">← Academics</a>
+    <a href="student-home.html" class="brand">Campus<span>OS</span></a>
+    <div class="avatar">📚</div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">YOUR PERSONAL LEARNING LIBRARY</span>
+        <h1>Explore Your <span>Subjects</span></h1>
+        <p>All your academic subjects together in one organised learning space.</p>
+        <div class="hero-stats">
+          <div><strong id="subjectCount">04</strong><span>Subjects</span></div>
+          <div><strong>01</strong><span>Learning Library</span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-a"></div>
+        <div class="orbit orbit-b"></div>
+        <div class="book-stack">
+          <div class="book book-one">LEARN</div>
+          <div class="book book-two">EXPLORE</div>
+          <div class="book book-three">GROW</div>
+          <div class="book-cap">🎓</div>
+        </div>
+        <span class="float-symbol symbol-one">✦</span>
+        <span class="float-symbol symbol-two">✧</span>
+      </div>
+    </section>
+
+    <section class="library-section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">ACADEMIC LIBRARY</span>
+          <h2>Your Subjects</h2>
+          <p>Choose a subject to explore its academic workspace.</p>
+        </div>
+        <span class="library-badge">MY LEARNING SPACE</span>
+      </div>
+
+      <div class="search-wrap">
+        <span>⌕</span>
+        <input type="search" id="subjectSearch" placeholder="Search your subjects..." aria-label="Search subjects">
+      </div>
+
+      <div class="subject-grid" id="subjectGrid">
+        <article class="subject-card programming" data-search="programming in c programming coding computer science">
+          <div class="subject-art">
+            <span class="subject-index">01</span>
+            <div class="subject-orbit"></div>
+            <div class="subject-object">💻</div>
+            <span class="subject-spark">✦</span>
+          </div>
+          <div class="subject-info">
+            <span class="subject-category">COMPUTER SCIENCE</span>
+            <h3>Programming in C</h3>
+            <p>Explore programming concepts and your C learning resources.</p>
+            <button class="subject-open" type="button" data-subject="Programming in C">Explore Subject <span>↗</span></button>
+          </div>
+        </article>
+
+        <article class="subject-card mathematics" data-search="mathematics maths engineering mathematics">
+          <div class="subject-art">
+            <span class="subject-index">02</span>
+            <div class="subject-orbit"></div>
+            <div class="subject-object">📐</div>
+            <span class="subject-spark">✦</span>
+          </div>
+          <div class="subject-info">
+            <span class="subject-category">MATHEMATICAL SCIENCE</span>
+            <h3>Mathematics</h3>
+            <p>Organise your mathematical learning and study resources.</p>
+            <button class="subject-open" type="button" data-subject="Mathematics">Explore Subject <span>↗</span></button>
+          </div>
+        </article>
+
+        <article class="subject-card physics" data-search="physics engineering physics">
+          <div class="subject-art">
+            <span class="subject-index">03</span>
+            <div class="subject-orbit"></div>
+            <div class="subject-object">⚛️</div>
+            <span class="subject-spark">✦</span>
+          </div>
+          <div class="subject-info">
+            <span class="subject-category">PHYSICAL SCIENCE</span>
+            <h3>Physics</h3>
+            <p>Keep your physics learning resources organised in one place.</p>
+            <button class="subject-open" type="button" data-subject="Physics">Explore Subject <span>↗</span></button>
+          </div>
+        </article>
+
+        <article class="subject-card electronics" data-search="electronics basic electronics circuits">
+          <div class="subject-art">
+            <span class="subject-index">04</span>
+            <div class="subject-orbit"></div>
+            <div class="subject-object">🔌</div>
+            <span class="subject-spark">✦</span>
+          </div>
+          <div class="subject-info">
+            <span class="subject-category">ELECTRONIC SCIENCE</span>
+            <h3>Electronics</h3>
+            <p>Access your electronics learning and academic resources.</p>
+            <button class="subject-open" type="button" data-subject="Electronics">Explore Subject <span>↗</span></button>
+          </div>
+        </article>
+      </div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <span>🔎</span>
+        <h3>No subjects found</h3>
+        <p>Try another subject name.</p>
+      </div>
+    </section>
+
+    <footer>© 2026 CampusOS | Intelligent Campus Management System</footer>
+  </main>
+  <script src="student-academic-subjects.js"></script>
+</body>
+</html>
