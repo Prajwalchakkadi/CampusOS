@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10251F">
+    <title>CampusOS | Parent Dashboard</title>
+    <link rel="stylesheet" href="parent-dashboard.css">
+</head>
+<body>
+
+<div class="campus-particles" id="campusParticles" aria-hidden="true"></div>
+
+<aside class="sidebar" id="sidebar">
+    <a class="brand" href="parent-dashboard.html">
+        <span class="brand-mark">C</span>
+        <span>CampusOS</span>
+    </a>
+
+    <p class="nav-label">PARENT WORKSPACE</p>
+
+    <nav class="nav">
+        <a class="nav-link active" href="#overview"><span class="nav-icon">🏠</span> Overview</a>
+        <a class="nav-link" href="#children"><span class="nav-icon">👨‍👩‍👧</span> My Children</a>
+        <a class="nav-link" href="#attendance"><span class="nav-icon">📅</span> Attendance</a>
+        <a class="nav-link" href="#academics"><span class="nav-icon">📚</span> Academic Results</a>
+        <a class="nav-link" href="#announcements"><span class="nav-icon">📢</span> Announcements</a>
+        <a class="nav-link" href="#profile"><span class="nav-icon">👤</span> My Profile</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <div class="help-card">
+            <strong>🌟 Stay Connected</strong>
+            <p>Follow your child's campus journey and celebrate every achievement.</p>
+        </div>
+        <button class="logout-btn" id="logoutBtn" type="button">↪ Log out</button>
+    </div>
+</aside>
+
+<main class="main-area">
+    <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" type="button" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Parent Portal / Overview</div>
+        <div class="topbar-right">
+            <span class="live-dot"></span>
+            <span id="connectionLabel">Connecting</span>
+            <div class="avatar" id="avatarInitial">P</div>
+        </div>
+    </header>
+
+    <div class="page-content">
+
+        <section class="welcome-row" id="overview">
+            <p class="eyebrow">PARENT WORKSPACE</p>
+            <h1>Welcome back, <span id="welcomeName">Parent</span> 👋</h1>
+            <p class="muted">Stay informed about your child's attendance, academic progress and campus updates.</p>
+        </section>
+
+        <section class="hero-card">
+            <div class="hero-content">
+                <span class="hero-tag">✦ CAMPUSOS PARENT CONNECT</span>
+                <h2>Every Step.<br>Every Achievement.<br>Stay Connected.</h2>
+                <p>One place to follow your child's academic journey, attendance and important college announcements.</p>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <div class="hero-orbit orbit-one"></div>
+                <div class="hero-orbit orbit-two"></div>
+                <div class="hero-symbol">🎓</div>
+                <div class="hero-caption">Growing Together</div>
+            </div>
+        </section>
+
+        <section class="panel" id="children">
+            <div class="section-heading">
+                <div>
+                    <h2>👨‍👩‍👧 My Children</h2>
+                    <p>View the students linked to your Parent account.</p>
+                </div>
+                <span class="count-pill" id="childCount">0 children</span>
+            </div>
+
+            <div id="childrenLoading" class="status-message">Loading linked student accounts...</div>
+            <div id="childrenEmpty" class="status-message" hidden>No approved student accounts are linked to your Parent account yet. Please contact your college administrator.</div>
+
+            <div class="child-selector-wrap" id="childSelectorWrap" hidden>
+                <label for="childSelector">Select child</label>
+                <select id="childSelector"></select>
+            </div>
+
+            <div class="child-card" id="childCard" hidden>
+                <div class="child-avatar" id="childAvatar">S</div>
+                <div class="child-info">
+                    <h3 id="childName">Student</h3>
+                    <p id="childRegistration">Registration number</p>
+                    <div class="child-tags">
+                        <span id="childSemester">Semester —</span>
+                        <span id="childSection">Section —</span>
+                        <span id="childBranch">Branch —</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-grid" id="attendance">
+            <article class="stat-card">
+                <div class="stat-icon mint-icon">📅</div>
+                <p>Attendance</p>
+                <h3 id="attendancePercentage">—</h3>
+                <span id="attendanceDetail">Select a child to view attendance</span>
+            </article>
+            <article class="stat-card">
+                <div class="stat-icon gold-icon">✅</div>
+                <p>Present Classes</p>
+                <h3 id="presentClasses">—</h3>
+                <span>Recorded present classes</span>
+            </article>
+            <article class="stat-card">
+                <div class="stat-icon rose-icon">❌</div>
+                <p>Absent Classes</p>
+                <h3 id="absentClasses">—</h3>
+                <span>Recorded absent classes</span>
+            </article>
+        </section>
+
+        <section class="content-grid">
+            <article class="panel">
+                <div class="section-heading">
+                    <div>
+                        <h2>📋 Attendance History</h2>
+                        <p>Recent attendance records for the selected child.</p>
+                    </div>
+                </div>
+                <div id="attendanceLoading" class="status-message">Select a child to load attendance.</div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Subject</th>
+                                <th>Class</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendanceTable">
+                            <tr><td colspan="4" class="empty-cell">No attendance data loaded.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+
+            <article class="panel" id="academics">
+                <div class="section-heading">
+                    <div>
+                        <h2>🎓 Academic Results</h2>
+                        <p>Approved examination marks.</p>
+                    </div>
+                </div>
+                <div id="resultsLoading" class="status-message">Select a child to load results.</div>
+                <div id="resultsList" class="results-list">
+                    <div class="empty-cell">No academic results loaded.</div>
+                </div>
+            </article>
+        </section>
+
+        <section class="panel announcements-panel" id="announcements">
+            <div class="section-heading">
+                <div>
+                    <h2>📢 College Announcements</h2>
+                    <p>Important updates published by your college.</p>
+                </div>
+            </div>
+            <div id="announcementsLoading" class="status-message">Loading announcements...</div>
+            <div id="announcementsList" class="announcement-list"></div>
+        </section>
+
+        <section class="panel profile-panel" id="profile">
+            <div class="section-heading">
+                <div>
+                    <h2>👤 Parent Profile</h2>
+                    <p>Your CampusOS account information.</p>
+                </div>
+            </div>
+            <div class="profile-details">
+                <div><span>Full name</span><strong id="profileName">Parent</strong></div>
+                <div><span>Email address</span><strong id="profileEmail">—</strong></div>
+                <div><span>Account type</span><strong>Parent</strong></div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            © 2026 CampusOS — Intelligent Campus Management System
+        </footer>
+    </div>
+</main>
+
+<script type="module" src="parent-dashboard.js"></script>
+
+<script>
+(() => {
+    const container = document.getElementById("campusParticles");
+    if (!container || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const count = window.innerWidth <= 768 ? 22 : 45;
+
+    for (let i = 0; i < count; i++) {
+        const particle = document.createElement("span");
+        particle.className = "campus-particle";
+        const size = Math.random() * 3 + 1;
+        particle.style.width = size + "px";
+        particle.style.height = size + "px";
+        particle.style.left = Math.random() * 100 + "%";
+        particle.style.animationDuration = (25 + Math.random() * 35) + "s";
+        particle.style.animationDelay = (-Math.random() * 60) + "s";
+        container.appendChild(particle);
+    }
+})();
+</script>
+
+</body>
+</html>

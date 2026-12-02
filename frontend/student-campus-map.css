@@ -1,0 +1,533 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
+
+:root {
+    --green: #047857;
+    --green-light: #10B981;
+    --mint: #D1FAE5;
+    --dark: #10251F;
+    --muted: #718078;
+    --surface: #FFFFFF;
+    --background: #F0FDF4;
+    --border: #E1EEE6;
+    font-family: 'DM Sans', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    color: var(--dark);
+    background: var(--background);
+}
+
+button, input {
+    font: inherit;
+}
+
+.campus-page {
+    min-height: 100vh;
+}
+
+.campus-header {
+    padding: 25px max(5%, calc((100% - 1450px) / 2));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: linear-gradient(120deg, #064E3B, #047857 65%, #10B981);
+    color: white;
+}
+
+.back-link {
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.header-title {
+    flex: 1;
+    text-align: center;
+}
+
+.header-title h1 {
+    margin: 5px 0;
+    font: 800 clamp(23px, 4vw, 34px) 'Manrope', sans-serif;
+}
+
+.header-title p:last-child {
+    margin: 5px 0;
+    color: #D1FAE5;
+    font-size: 13px;
+}
+
+.eyebrow {
+    margin: 0 0 8px;
+    color: #059669;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.campus-header .eyebrow {
+    color: #A7F3D0;
+}
+
+.map-status {
+    padding: 9px 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.map-status span {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 5px;
+    border-radius: 50%;
+    background: #86EFAC;
+}
+
+.campus-content {
+    width: min(1450px, 92%);
+    margin: 28px auto;
+}
+
+.welcome-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 27px 32px;
+    border: 1px solid #D1FAE5;
+    border-radius: 20px;
+    background: linear-gradient(110deg, #FFFFFF, #ECFDF5);
+    box-shadow: 0 8px 25px rgba(16,37,31,.05);
+}
+
+.welcome-card h2 {
+    margin: 0 0 9px;
+    font: 800 clamp(20px, 3vw, 27px) 'Manrope', sans-serif;
+}
+
+.welcome-card p:not(.eyebrow) {
+    margin: 5px 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.welcome-card .campus-address {
+    color: var(--green) !important;
+    font-weight: 700;
+}
+
+.welcome-icon {
+    display: grid;
+    width: 80px;
+    height: 80px;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 24px;
+    background: var(--mint);
+    font-size: 39px;
+}
+
+.map-toolbar {
+    display: flex;
+    gap: 12px;
+    margin: 23px 0;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    gap: 10px;
+    min-width: 0;
+    padding: 0 16px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: white;
+}
+
+.search-box input {
+    width: 100%;
+    height: 48px;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--dark);
+}
+
+.primary-button,
+.secondary-button {
+    padding: 0 19px;
+    border: 0;
+    border-radius: 13px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform .2s, background .2s;
+}
+
+.primary-button {
+    color: white;
+    background: var(--green);
+}
+
+.secondary-button {
+    color: var(--green);
+    border: 1px solid #B7E4CC;
+    background: white;
+}
+
+.primary-button:hover,
+.secondary-button:hover {
+    transform: translateY(-2px);
+}
+
+.primary-button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.map-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 310px;
+    align-items: stretch;
+    gap: 20px;
+}
+
+.map-card,
+.places-card,
+.location-status-card {
+    border: 1px solid var(--border);
+    border-radius: 19px;
+    background: white;
+    box-shadow: 0 7px 24px rgba(16,37,31,.05);
+}
+
+.map-card {
+    min-width: 0;
+    padding: 19px;
+}
+
+.map-heading,
+.places-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.map-heading h2,
+.places-heading h2 {
+    margin: 0;
+    font: 800 19px 'Manrope', sans-serif;
+}
+
+.map-live-label {
+    padding: 7px 11px;
+    border-radius: 30px;
+    color: var(--green);
+    background: var(--mint);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+#campusMap {
+    width: 100%;
+    height: 510px;
+    border-radius: 16px;
+    z-index: 1;
+}
+
+.map-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 14px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.places-card {
+    padding: 19px;
+    min-width: 0;
+}
+
+.places-heading {
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+.places-heading > span {
+    display: grid;
+    width: 30px;
+    height: 30px;
+    place-items: center;
+    border-radius: 10px;
+    color: var(--green);
+    background: var(--mint);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.places-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    max-height: 510px;
+    overflow-y: auto;
+}
+
+.place-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: #F7FCF9;
+    text-align: left;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.place-item:hover,
+.place-item.active {
+    border-color: #A7F3D0;
+    background: #ECFDF5;
+}
+
+.place-icon {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--mint);
+    font-size: 19px;
+}
+
+.place-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.place-info strong {
+    font-size: 12px;
+}
+
+.place-info small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.loading-message {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.location-status-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 22px;
+    padding: 20px;
+}
+
+.location-icon {
+    display: grid;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 16px;
+    background: var(--mint);
+    font-size: 24px;
+}
+
+.location-status-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.location-status-content h3 {
+    margin: 0 0 5px;
+    font-size: 15px;
+}
+
+.location-status-content p:last-child {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.accuracy-badge {
+    padding: 8px 12px;
+    border-radius: 30px;
+    color: #64756B;
+    background: #F1F5F2;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.campus-footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 25px 0;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.campus-footer a {
+    color: var(--green);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+@media (max-width: 900px) {
+    .map-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .places-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-height: none;
+    }
+
+    #campusMap {
+        height: 430px;
+    }
+}
+
+@media (max-width: 600px) {
+    .campus-header {
+        padding: 17px 4%;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .header-title {
+        order: 3;
+        flex-basis: 100%;
+        text-align: left;
+    }
+
+    .map-status {
+        margin-left: auto;
+    }
+
+    .campus-content {
+        width: 94%;
+        margin-top: 17px;
+    }
+
+    .welcome-card {
+        padding: 20px;
+    }
+
+    .welcome-icon {
+        width: 57px;
+        height: 57px;
+        border-radius: 17px;
+        font-size: 29px;
+    }
+
+    .map-toolbar {
+        flex-wrap: wrap;
+    }
+
+    .search-box {
+        flex-basis: 100%;
+    }
+
+    .primary-button,
+    .secondary-button {
+        flex: 1;
+        min-height: 45px;
+        padding: 0 10px;
+    }
+
+    .map-card,
+    .places-card {
+        padding: 13px;
+    }
+
+    #campusMap {
+        height: 390px;
+    }
+
+    .places-list {
+        grid-template-columns: 1fr;
+    }
+
+    .location-status-card {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        padding: 15px;
+    }
+
+    .location-status-content {
+        flex-basis: calc(100% - 70px);
+    }
+
+    .accuracy-badge {
+        margin-left: 68px;
+    }
+}
+
+/* CampusOS walking directions */
+.place-info {
+    flex: 1;
+}
+
+.walking-directions-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: fit-content;
+    margin-top: 7px;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 9px;
+    background: #047857;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s ease;
+}
+
+.walking-directions-btn:hover {
+    background: #065F46;
+}
+
+.walking-directions-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .walking-directions-btn {
+        padding: 9px 11px;
+    }
+}

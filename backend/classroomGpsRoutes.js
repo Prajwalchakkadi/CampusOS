@@ -298,4 +298,236 @@ router.get(
     }
 );
 
+
+// GET ACTIVE VERIFIED CLASSROOM LOCATIONS FOR STUDENTS
+router.get(
+    "/student/classrooms",
+    async (req, res) => {
+        try {
+            const header = req.headers.authorization || "";
+
+            if (!header.startsWith("Bearer ")) {
+                return res.status(401).json({
+                    success: false,
+                    message: "Firebase access token required."
+                });
+            }
+
+            const decoded = await auth.verifyIdToken(
+                header.slice(7).trim()
+            );
+
+            if (decoded.role !== "Student" || decoded.admin === true) {
+                return res.status(403).json({
+                    success: false,
+                    message: "Student access only."
+                });
+            }
+
+            const snapshot = await db
+                .collection("classroomLocations")
+                .where("active", "==", true)
+                .get();
+
+            const venues = snapshot.docs
+                .map(doc => {
+                    const data = doc.data();
+                    const latitude = Number(data.latitude);
+                    const longitude = Number(data.longitude);
+
+                    if (
+                        !Number.isFinite(latitude) ||
+                        !Number.isFinite(longitude) ||
+                        latitude < -90 || latitude > 90 ||
+                        longitude < -180 || longitude > 180
+                    ) {
+                        return null;
+                    }
+
+                    return {
+                        id: doc.id,
+                        venueType: data.venueType || "Classroom",
+                        classroomName: data.classroomName || "",
+                        building: data.building || "",
+                        floor: data.floor || "",
+                        latitude,
+                        longitude
+                    };
+                })
+                .filter(Boolean);
+
+            venues.sort((a, b) =>
+                a.classroomName.localeCompare(b.classroomName)
+            );
+
+            return res.json({
+                success: true,
+                venues
+            });
+
+        } catch (error) {
+            console.error("Student classroom list error:", error);
+
+            return res.status(401).json({
+                success: false,
+                message: "Unable to authenticate or load classroom locations."
+            });
+        }
+    }
+);
+
+
+// EDIT CLASSROOM DETAILS OR CHANGE ACTIVE STATUS
+router.patch(
+    "/admin/classrooms/:id",
+    verifyAdmin,
+    async (req, res) => {
+        try {
+            const classroomId = String(req.params.id || "").trim();
+
+            if (!classroomId || classroomId.length > 150 ||
+                !/^[a-z0-9-]+$/i.test(classroomId)) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Invalid classroom ID."
+                });
+            }
+
+            const allowedFields = [
+                "venueType",
+                "classroomName",
+                "building",
+                "floor",
+                "active"
+            ];
+
+            const updates = {};
+            for (const field of allowedFields) {
+                if (Object.prototype.hasOwnProperty.call(req.body || {}, field)) {
+                    updates[field] = req.body[field];
+                }
+            }
+
+            if (Object.keys(updates).length === 0) {
+                return res.status(400).json({
+                    success: false,
+                    message: "No valid classroom changes were supplied."
+                });
+            }
+
+            if (updates.venueType !== undefined &&
+                !["Classroom", "Laboratory", "Auditorium"].includes(updates.venueType)) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Invalid venue type."
+                });
+            }
+
+            for (const field of ["classroomName", "building", "floor"]) {
+                if (updates[field] !== undefined) {
+                    if (typeof updates[field] !== "string" ||
+                        !updates[field].trim() ||
+                        updates[field].trim().length > 100) {
+                        return res.status(400).json({
+                            success: false,
+                            message: field + " must be a non-empty text value of at most 100 characters."
+                        });
+                    }
+                    updates[field] = updates[field].trim();
+                }
+            }
+
+            if (updates.active !== undefined &&
+                typeof updates.active !== "boolean") {
+                return res.status(400).json({
+                    success: false,
+                    message: "Active status must be true or false."
+                });
+            }
+
+            const classroomRef = db
+                .collection("classroomLocations")
+                .doc(classroomId);
+
+            const existing = await classroomRef.get();
+
+            if (!existing.exists) {
+                return res.status(404).json({
+                    success: false,
+                    message: "Classroom not found."
+                });
+            }
+
+            updates.updatedAt = new Date().toISOString();
+            updates.lastModifiedBy = req.adminUid;
+
+            await classroomRef.update(updates);
+
+            const updated = await classroomRef.get();
+
+            return res.json({
+                success: true,
+                message: "Classroom updated successfully.",
+                classroom: {
+                    id: updated.id,
+                    ...updated.data()
+                }
+            });
+        } catch (error) {
+            console.error("Classroom update error:", error);
+            return res.status(500).json({
+                success: false,
+                message: "Unable to update classroom."
+            });
+        }
+    }
+);
+
+
+// DELETE A REGISTERED CLASSROOM
+router.delete(
+    "/admin/classrooms/:id",
+    verifyAdmin,
+    async (req, res) => {
+        try {
+            const classroomId = String(req.params.id || "").trim();
+
+            if (!classroomId || classroomId.length > 150 ||
+                !/^[a-z0-9-]+$/i.test(classroomId)) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Invalid classroom ID."
+                });
+            }
+
+            const classroomRef = db
+                .collection("classroomLocations")
+                .doc(classroomId);
+
+            const existing = await classroomRef.get();
+
+            if (!existing.exists) {
+                return res.status(404).json({
+                    success: false,
+                    message: "Classroom not found."
+                });
+            }
+
+            await classroomRef.delete();
+
+            return res.json({
+                success: true,
+                message: "Classroom deleted successfully.",
+                deletedId: classroomId
+            });
+        } catch (error) {
+            console.error("Classroom deletion error:", error);
+            return res.status(500).json({
+                success: false,
+                message: "Unable to delete classroom."
+            });
+        }
+    }
+);
+
 module.exports = router;

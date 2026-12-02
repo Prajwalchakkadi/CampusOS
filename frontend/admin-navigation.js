@@ -26,6 +26,15 @@ document.addEventListener("DOMContentLoaded", () => {
             panel.hidden = panel !== selectedPanel;
         });
 
+        if (panelId === "campus-panel") {
+            const mapCard = selectedPanel.querySelector(".campus-admin-map-card");
+            if (mapCard) {
+                mapCard.style.animation = "none";
+                void mapCard.offsetWidth;
+                mapCard.style.animation = "";
+            }
+        }
+
         window.scrollTo({ top: 0, behavior: "smooth" });
     }
 

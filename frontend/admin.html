@@ -6,6 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CampusOS | Admin Dashboard</title>
     <link rel="stylesheet" href="admin.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="campus-map-theme.css">
+<link rel="stylesheet" href="campus-location-admin.css">
 <link rel="stylesheet" href="exam-marks-admin.css">
 </head>
 
@@ -343,6 +346,18 @@
     <h2>🏛️ Campus Management</h2>
     <p>Register and manage classroom GPS locations for attendance verification.</p>
 
+    <div class="gps-admin-card campus-admin-map-card">
+        <h3>🗺️ Interactive Campus Location Map</h3>
+        <p>View registered classrooms, laboratories and auditoriums.</p>
+        <div id="campusAdminMap" role="application"
+             aria-label="Interactive map of registered campus venues">
+            Loading campus map...
+        </div>
+        <p id="campusAdminMapStatus" role="status" aria-live="polite">
+            Waiting for campus locations...
+        </p>
+    </div>
+
     <div class="gps-admin-card">
         <h3>📍 Classroom GPS Registration</h3>
         <p>Stand inside the classroom before capturing its GPS coordinates.</p>
@@ -392,7 +407,24 @@
     <div class="gps-admin-card">
         <h3>Registered Classrooms</h3>
         <button type="button" id="refreshClassroomsGps">↻ Refresh Locations</button>
-        <div id="registeredClassroomsGps">Loading registered classrooms...</div>
+        <div id="classroomGpsFilters" class="classroom-gps-filters">
+    <input id="classroomGpsSearch" type="search" placeholder="Search classroom or building..." aria-label="Search classrooms">
+    <select id="classroomGpsTypeFilter" aria-label="Filter by venue type">
+        <option value="">All venue types</option>
+        <option value="Classroom">Classrooms</option>
+        <option value="Laboratory">Laboratories</option>
+        <option value="Auditorium">Auditoriums</option>
+    </select>
+    <input id="classroomGpsBuildingFilter" type="search" placeholder="Filter by building..." aria-label="Filter by building">
+    <input id="classroomGpsFloorFilter" type="search" placeholder="Filter by floor..." aria-label="Filter by floor">
+    <select id="classroomGpsStatusFilter" aria-label="Filter by status">
+        <option value="">All statuses</option>
+        <option value="active">Active</option>
+        <option value="inactive">Inactive</option>
+    </select>
+</div>
+
+<div id="registeredClassroomsGps">Loading registered classrooms...</div>
     </div>
 </section>
 
@@ -606,7 +638,8 @@
 <script type="module" src="timetable-admin.js"></script>
 <script type="module" src="exam-marks-admin.js"></script>
 <script type="module" src="admin-navigation.js"></script>
-    <script type="module" src="classroom-gps-admin.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="module" src="classroom-gps-admin.js"></script>
 <script type="module" src="library-admin-management.js"></script>
 <script type="module" src="bus-admin-management.js"></script>
 </body>

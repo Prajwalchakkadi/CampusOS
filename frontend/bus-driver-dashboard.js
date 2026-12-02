@@ -1,4 +1,9 @@
 import { auth } from "./firebase.js";
+import {
+    createCampusBusIcon,
+    animateCampusBusMarker
+} from "./bus-live-marker.js";
+import { getRoadRoute } from "./bus-road-routing.js";
 import { signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 const API = "/api/bus";
@@ -15,6 +20,7 @@ let locationRequestBusy = false;
 // CAMPUSOS DRIVER MAP
 let driverMap = null;
 let driverRouteLine = null;
+let driverRouteRenderRequestId = 0;
 let driverBusMarker = null;
 let driverRouteMarkers = [];
 
@@ -38,11 +44,19 @@ function updateBusMapMarker(location) {
     const position = [latitude, longitude];
 
     if (driverBusMarker) {
-        driverBusMarker.setLatLng(position);
+        animateCampusBusMarker(
+            driverBusMarker,
+            position,
+            "driver-live-bus",
+            1800
+        );
     } else {
-        driverBusMarker = L.marker(position)
-            .addTo(driverMap)
-            .bindPopup("🚌 Your bus — latest GPS location");
+        driverBusMarker = L.marker(position, {
+            icon: createCampusBusIcon(L),
+            zIndexOffset: 1000
+        }).addTo(driverMap);
+
+        driverBusMarker.bindPopup("🚌 Your bus — latest GPS location");
     }
 
     updateDriverMapStatus(
@@ -92,51 +106,122 @@ function renderDriverMap() {
 
     if (driverRouteLine) {
         driverRouteLine.remove();
+        driverRouteLine._campusOutline?.remove();
     }
 
     driverRouteMarkers.forEach(marker => marker.remove());
     driverRouteMarkers = [];
+
+    const renderRequestId = ++driverRouteRenderRequestId;
 
     const coordinates = points.map(point => [
         Number(point.latitude),
         Number(point.longitude)
     ]);
 
-    driverRouteLine = L.polyline(coordinates, {
-        color: "#047857",
-        weight: 5,
-        opacity: 0.9
+    // Draw a temporary route while the road geometry is loading.
+    const temporaryOutline = L.polyline(coordinates, {
+        color: "#ffffff",
+        weight: 12,
+        opacity: 0.95,
+        lineCap: "round",
+        lineJoin: "round"
     }).addTo(driverMap);
 
-    points.forEach((point, index) => {
-        const type = String(point.type || "").toLowerCase();
-        const isStart = type === "start";
-        const isDestination = type === "destination";
+    driverRouteLine = L.polyline(coordinates, {
+        color: "#047857",
+        weight: 7,
+        opacity: 0.75,
+        dashArray: "8 7",
+        lineCap: "round",
+        lineJoin: "round"
+    }).addTo(driverMap);
 
-        const marker = L.circleMarker(coordinates[index], {
-            radius: 9,
-            color: isStart ? "#047857" : isDestination ? "#DC2626" : "#B45309",
-            fillColor: isStart ? "#10B981" : isDestination ? "#EF4444" : "#FACC15",
-            fillOpacity: 1,
-            weight: 2
+    driverRouteLine._campusOutline = temporaryOutline;
+
+    getRoadRoute(points.map(point => ({
+        latitude: Number(point.latitude),
+        longitude: Number(point.longitude)
+    }))).then(roadRoute => {
+        if (renderRequestId !== driverRouteRenderRequestId ||
+            !driverMap) return;
+
+        driverRouteLine?.remove();
+        driverRouteLine?._campusOutline?.remove();
+
+        const roadOutline = L.polyline(roadRoute.coordinates, {
+            color: "#ffffff",
+            weight: 12,
+            opacity: 0.95,
+            lineCap: "round",
+            lineJoin: "round"
         }).addTo(driverMap);
 
-        const label = isStart
-            ? "Start"
-            : isDestination
-                ? "Destination"
-                : "Stop";
+        driverRouteLine = L.polyline(roadRoute.coordinates, {
+            color: "#047857",
+            weight: 7,
+            opacity: 1,
+            lineCap: "round",
+            lineJoin: "round"
+        }).addTo(driverMap);
+
+        driverRouteLine._campusOutline = roadOutline;
+        driverMap.fitBounds(driverRouteLine.getBounds(), {
+            padding: [45, 45],
+            maxZoom: 16
+        });
+
+        updateDriverMapStatus(
+            "Road route loaded: " +
+            (roadRoute.distance / 1000).toFixed(2) +
+            " km · approximately " +
+            Math.round(roadRoute.duration / 60) +
+            " minutes."
+        );
+    }).catch(error => {
+        if (renderRequestId !== driverRouteRenderRequestId) return;
+        console.warn("Driver road routing failed:", error);
+        updateDriverMapStatus(
+            "Road routing unavailable. Showing the temporary route."
+        );
+    });
+
+    points.forEach((point, index) => {
+        const type = String(point.type || "stop").toLowerCase();
+        const colors = {
+            start: "#059669",
+            stop: "#f59e0b",
+            destination: "#dc2626"
+        };
+        const labels = {
+            start: "Starting point",
+            stop: "Intermediate stop",
+            destination: "Destination"
+        };
+        const color = colors[type] || colors.stop;
+        const symbol = type === "start"
+            ? "S"
+            : type === "destination"
+                ? "D"
+                : String(index + 1);
+
+        const icon = L.divIcon({
+            className: "campus-driver-route-pin",
+            html: `<div style="width:34px;height:34px;border:3px solid #fff;border-radius:50% 50% 50% 8px;transform:rotate(-45deg);background:${color};box-shadow:0 3px 10px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;"><span style="transform:rotate(45deg);color:#fff;font-size:12px;font-weight:800;">${symbol}</span></div>`,
+            iconSize: [34, 42],
+            iconAnchor: [17, 42]
+        });
+
+        const marker = L.marker(coordinates[index], { icon })
+            .addTo(driverMap);
 
         marker.bindPopup(
-            `${index + 1}. ${String(point.name || "Route point")} (${label})`
+            `<strong>${index + 1}. ${String(point.name || "Route point")}</strong><br>${labels[type] || labels.stop}`
         );
 
         driverRouteMarkers.push(marker);
     });
 
-    driverMap.fitBounds(driverRouteLine.getBounds(), {
-        padding: [30, 30]
-    });
 
     if (activeTrip?.latestLocation) {
         updateBusMapMarker(activeTrip.latestLocation);
@@ -151,7 +236,6 @@ function renderDriverMap() {
         if (driverMap) driverMap.invalidateSize();
     }, 200);
 }
-
 
 const sections = {
     overview: "Driver Overview",

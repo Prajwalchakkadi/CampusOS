@@ -1,0 +1,458 @@
+73-
+74-    liveTripsLayer = window.L.layerGroup().addTo(liveTripsMap);
+75-    liveBusMarkerLayer = window.L.layerGroup().addTo(liveTripsMap);
+76-    liveHistoryLayer = window.L.layerGroup().addTo(liveTripsMap);
+77-}
+78-
+79-function animateLiveBus(marker, target, key) {
+80-    animateCampusBusMarker(marker, target, key, 2200);
+81-}
+82-
+83:function updateLiveBusMarker(trip, position) {
+84-    if (!liveBusMarkerLayer) return;
+85-
+86-    const key = trip.tripId || trip.busId ||
+87-        trip.busRegistrationNumber || trip.routeName || "campus-bus";
+88-
+89-    let marker = liveBusMarkers.get(key);
+90-
+91-    const popup = document.createElement("div");
+92-    popup.className = "live-bus-popup";
+93-
+94-    const busName = document.createElement("strong");
+95-    busName.textContent = trip.busRegistrationNumber || "Campus Bus";
+96-    popup.appendChild(busName);
+97-
+98-    const location = trip.latestLocation || null;
+99-
+100-    const popupDetails = [
+101-        `Driver: ${trip.driverName || "Not available"}`,
+102-        `Route: ${trip.routeName || "Not available"}`,
+103-        `Status: ${trip.status || "Unknown"}`
+104-    ];
+105-
+106-    if (
+107-        location &&
+108-        Number.isFinite(Number(location.latitude)) &&
+109-        Number.isFinite(Number(location.longitude))
+110-    ) {
+111-        popupDetails.push(
+112-            `Latitude: ${Number(location.latitude).toFixed(6)}`,
+113-            `Longitude: ${Number(location.longitude).toFixed(6)}`
+114-        );
+115-
+116-        if (
+117-            location.accuracy != null &&
+118-            Number.isFinite(Number(location.accuracy))
+119-        ) {
+120-            popupDetails.push(
+121-                `GPS accuracy: ${Math.round(Number(location.accuracy))} m`
+122-            );
+123-        }
+124-
+125-        const recordedAt = location.recordedAt;
+126-        const updatedAt = recordedAt
+127-            ? (typeof recordedAt.toDate === "function"
+128-                ? recordedAt.toDate()
+129-                : recordedAt._seconds != null
+130-                    ? new Date(recordedAt._seconds * 1000)
+131-                    : new Date(recordedAt))
+132-            : null;
+133-
+134-        if (updatedAt && !Number.isNaN(updatedAt.getTime())) {
+135-            popupDetails.push(
+136-                `Last GPS update: ${updatedAt.toLocaleString()}`
+137-            );
+138-        } else {
+139-            popupDetails.push("Last GPS update: Not available");
+140-        }
+141-    } else {
+142-        popupDetails.push("GPS: Waiting for location");
+143-    }
+144-
+145-    popupDetails.forEach(value => {
+146-        const line = document.createElement("p");
+147-        line.textContent = value;
+148-        popup.appendChild(line);
+149-    });
+150-
+151-    if (!marker) {
+152-        const icon = createCampusBusIcon(window.L);
+153-
+154-        marker = window.L.marker(position, {
+155-            icon,
+156-            zIndexOffset: 1000
+157-        }).addTo(liveBusMarkerLayer);
+158-
+159-        marker.bindPopup(popup);
+160-        liveBusMarkers.set(key, marker);
+161-    } else {
+162-        marker.setPopupContent(popup);
+163-        animateLiveBus(marker, position, key);
+164-    }
+165-}
+166-
+167-async function loadTripJourneyHistory(trip, button) {
+168-    if (!trip.tripId || !liveHistoryLayer || !liveTripsMap) return;
+169-
+170-    button.disabled = true;
+171-    button.textContent = "Loading journey...";
+172-
+173-    try {
+--
+188-            document.getElementById("liveTripsMapMessage").textContent =
+189-                "No saved GPS history is available for this trip yet. Wait for another 30-second sample.";
+190-            return;
+191-        }
+192-
+193-        const coordinates = locations.map(point => [
+194-            Number(point.latitude),
+195-            Number(point.longitude)
+196-        ]);
+197-
+198:        window.L.polyline(coordinates, {
+199-            color: "#047857",
+200-            weight: 5,
+201-            opacity: 0.9
+202-        }).addTo(liveHistoryLayer);
+203-
+204-        locations.forEach((point, index) => {
+205-            const position = coordinates[index];
+206-
+207-            const sample = window.L.circleMarker(position, {
+208-                radius: 5,
+209-                color: "#047857",
+210-                fillColor: "#FACC15",
+211-                fillOpacity: 1,
+212-                weight: 2
+213-            });
+214-
+215-            sample.bindTooltip(`Journey sample ${index + 1}`);
+216-            sample.addTo(liveHistoryLayer);
+217-        });
+218-
+219-        liveTripsMap.fitBounds(coordinates, {
+220-            padding: [35, 35],
+221-            maxZoom: 16
+222-        });
+223-
+224-        button.textContent = "Journey displayed";
+225-        document.getElementById("liveTripsMapMessage").textContent =
+226-            `Showing ${locations.length} saved GPS points for ${trip.busRegistrationNumber || "this bus"}.`;
+227-    } catch (error) {
+228-        console.error("Journey history loading error:", error);
+229-        button.textContent = "Retry journey";
+230-        document.getElementById("liveTripsMapMessage").textContent =
+231-            error.message || "Unable to load journey history.";
+232-    } finally {
+233-        button.disabled = false;
+234-    }
+235-}
+236-
+237-function addLiveTripCard(trip, container) {
+238-    const card = document.createElement("article");
+239-    card.className = "live-trip-card";
+240-
+241-    const heading = document.createElement("h4");
+242-    heading.textContent = trip.busRegistrationNumber || "Bus";
+243-    card.appendChild(heading);
+244-
+245-    const details = [
+246-        `Driver: ${trip.driverName || "Not available"}`,
+247-        `Route: ${trip.routeName || "Not available"}`,
+248-        `Status: ${trip.status || "Unknown"}`
+249-    ];
+250-
+251-    const location = trip.latestLocation;
+252-    if (location &&
+253-        Number.isFinite(Number(location.latitude)) &&
+254-        Number.isFinite(Number(location.longitude))) {
+255-        details.push(
+256-            `GPS: ${Number(location.latitude).toFixed(5)}, ${Number(location.longitude).toFixed(5)}`
+257-        );
+258-        if (location.accuracy != null) {
+259-            details.push(`GPS accuracy: ${Math.round(Number(location.accuracy))} m`);
+260-        }
+261-    } else {
+262-        details.push("Waiting for GPS signal");
+263-    }
+264-
+265-    if (trip.updatedAt) {
+266-        const updated = trip.updatedAt.toDate
+267-            ? trip.updatedAt.toDate()
+268-            : trip.updatedAt._seconds != null
+269-                ? new Date(trip.updatedAt._seconds * 1000)
+270-                : new Date(trip.updatedAt);
+271-
+272-        if (!Number.isNaN(updated.getTime())) {
+273-            details.push(`Last GPS update: ${updated.toLocaleTimeString()}`);
+274-        }
+275-    }
+276-
+277-    details.forEach(value => {
+278-        const line = document.createElement("p");
+279-        line.textContent = value;
+280-        card.appendChild(line);
+281-    });
+282-
+283-    const actions = document.createElement("div");
+284-    actions.className = "live-trip-actions";
+285-
+286-    const journeyButton = document.createElement("button");
+287-    journeyButton.type = "button";
+288-    journeyButton.className = "live-journey-button";
+--
+300-        document.getElementById("liveTripsMapMessage").textContent =
+301-            "Journey trail hidden. Saved GPS history has not been deleted.";
+302-    });
+303-
+304-    actions.append(journeyButton, hideButton);
+305-    card.appendChild(actions);
+306-
+307-    container.appendChild(card);
+308-}
+309-
+310:async function loadLiveTrips() {
+311-    const list = document.getElementById("liveTripsList");
+312-    const message = document.getElementById("liveTripsMapMessage");
+313-    const status = document.getElementById("liveMapStatus");
+314-
+315-    if (!list || !message || !status) return;
+316-
+317-    try {
+318-        const data = await apiRequest("/admin/trips/active");
+319-        const trips = Array.isArray(data.trips) ? data.trips : [];
+320-
+321-        if (liveTripsLayer) liveTripsLayer.clearLayers();
+322-
+323-        const visibleBusKeys = new Set();
+324-        list.replaceChildren();
+325-
+326-        let gpsCount = 0;
+327-        const allCoordinates = [];
+328-
+329-        trips.forEach(trip => {
+330-            const points = Array.isArray(trip.routePoints)
+331-                ? trip.routePoints
+332-                : [];
+333-
+334-            const routeCoordinates = points
+335-                .filter(point =>
+336-                    Number.isFinite(Number(point.latitude)) &&
+337-                    Number.isFinite(Number(point.longitude))
+338-                )
+339-                .map(point => [
+340-                    Number(point.latitude),
+341-                    Number(point.longitude)
+342-                ]);
+343-
+344-            if (routeCoordinates.length && liveTripsLayer) {
+345:                window.L.polyline(routeCoordinates, {
+346-                    color: "#ffffff",
+347-                    weight: 10,
+348-                    opacity: 0.95,
+349-                    lineCap: "round",
+350-                    lineJoin: "round"
+351-                }).addTo(liveTripsLayer);
+352-
+353:                window.L.polyline(routeCoordinates, {
+354-                    color: "#047857",
+355-                    weight: 6,
+356-                    opacity: 0.95,
+357-                    lineCap: "round",
+358-                    lineJoin: "round"
+359-                }).addTo(liveTripsLayer);
+360-
+361-                points.forEach(point => {
+362-                    if (!Number.isFinite(Number(point.latitude)) ||
+363-                        !Number.isFinite(Number(point.longitude))) return;
+364-
+365-                    const position = [
+366-                        Number(point.latitude),
+367-                        Number(point.longitude)
+368-                    ];
+369-
+370-                    allCoordinates.push(position);
+371-
+372-                    const pointColors = {
+373-                        start: "#059669",
+374-                        stop: "#f59e0b",
+375-                        destination: "#dc2626"
+376-                    };
+377-                    const pointColor = pointColors[point.type] || "#047857";
+378-
+379-                    window.L.circleMarker(position, {
+380-                        radius: point.type === "start" || point.type === "destination" ? 8 : 6,
+381-                        color: "#ffffff",
+382-                        fillColor: pointColor,
+383-                        fillOpacity: 1,
+384-                        weight: 3
+385-                    }).bindTooltip(
+386-                        `${point.type || "Stop"}: ${point.name || "Route point"}`
+387-                    ).addTo(liveTripsLayer);
+388-                });
+389-            }
+390-
+391-            const location = trip.latestLocation;
+392-
+393-            if (location &&
+394-                Number.isFinite(Number(location.latitude)) &&
+395-                Number.isFinite(Number(location.longitude))) {
+396-                gpsCount++;
+397-
+398-                const position = [
+399-                    Number(location.latitude),
+400-                    Number(location.longitude)
+401-                ];
+402-
+403-                allCoordinates.push(position);
+404-
+405-                const busKey = trip.tripId || trip.busId ||
+406-                    trip.busRegistrationNumber || trip.routeName || "campus-bus";
+407-
+408-                visibleBusKeys.add(busKey);
+409-                updateLiveBusMarker(trip, position);
+410-            }
+411-
+412-            addLiveTripCard(trip, list);
+413-        });
+414-
+415-        for (const [key, marker] of liveBusMarkers) {
+416-            if (!visibleBusKeys.has(key)) {
+417-                const frame = liveBusAnimationFrames.get(key);
+418-                if (frame) cancelAnimationFrame(frame);
+419-                liveBusAnimationFrames.delete(key);
+420-                liveBusMarkerLayer?.removeLayer(marker);
+421-                liveBusMarkers.delete(key);
+422-            }
+423-        }
+424-
+425-        document.getElementById("activeTripCount").textContent = trips.length;
+426-        document.getElementById("gpsSharingCount").textContent = gpsCount;
+427-        document.getElementById("liveTripsUpdated").textContent =
+428-            new Date().toLocaleTimeString();
+429-
+430-        if (!trips.length) {
+431-            const empty = document.createElement("p");
+432-            empty.className = "live-trip-empty";
+433-            empty.textContent = "No active bus trips at the moment.";
+434-            list.appendChild(empty);
+435-            message.textContent = "No active trips to display.";
+436-        } else {
+437-            message.textContent =
+438-                `${gpsCount} of ${trips.length} active buses currently have GPS coordinates.`;
+439-        }
+440-
+441-        status.textContent = "Connected";
+442-
+443-        if (liveTripsMap && allCoordinates.length) {
+--
+1338-        routeMapInstance.removeLayer(routePolyline);
+1339-    }
+1340-    routePolyline = null;
+1341-
+1342-    const locatedPoints = points.map(point => [
+1343-        point.latitude,
+1344-        point.longitude
+1345-    ]);
+1346-
+1347-    if (locatedPoints.length >= 2) {
+1348:        const routeOutline = window.L.polyline(locatedPoints, {
+1349-            color: "#ffffff",
+1350-            weight: 12,
+1351-            opacity: 0.95,
+1352-            lineCap: "round",
+1353-            lineJoin: "round"
+1354-        }).addTo(routeMapInstance);
+1355-
+1356:        routePolyline = window.L.polyline(locatedPoints, {
+1357-            color: "#047857",
+1358-            weight: 7,
+1359-            opacity: 1,
+1360-            lineCap: "round",
+1361-            lineJoin: "round"
+1362-        }).addTo(routeMapInstance);
+1363-
+1364-        routePolyline.bringToFront();
+1365-        routeMapMarkers = points;
+1366-
+1367-        const bounds = window.L.latLngBounds(locatedPoints);
+1368-        routeMapInstance.fitBounds(bounds, {
+1369-            padding: [45, 45],
+1370-            maxZoom: 16
+1371-        });
+1372-
+1373-        routePolyline._campusOutline = routeOutline;
+1374-    } else {
+1375-        routeMapMarkers = points;
+1376-    }
+1377-
+1378-    points.forEach((point, index) => {
+1379-        const colors = {
+1380-            start: "#059669",
+1381-            stop: "#f59e0b",
+1382-            destination: "#dc2626"
+1383-        };
+1384-        const symbols = {
+1385-            start: "S",
+1386-            stop: String(index + 1),
+1387-            destination: "D"
+1388-        };
+1389-        const color = colors[point.type] || "#047857";
+1390-
+1391-        const icon = window.L.divIcon({
+1392-            className: "campus-route-pin",
+1393-            html: `<div style="width:34px;height:34px;border:3px solid #fff;border-radius:50% 50% 50% 8px;transform:rotate(-45deg);background:${color};box-shadow:0 3px 10px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;"><span style="transform:rotate(45deg);color:#fff;font-size:12px;font-weight:800;">${symbols[point.type] || index + 1}</span></div>`,
+1394-            iconSize: [34, 42],
+1395-            iconAnchor: [17, 42]
+1396-        });
+1397-
+1398-        point.marker.setIcon(icon);
+1399-        point.marker.bindPopup(
+1400-            `<strong>${index + 1}. ${point.name}</strong><br>${point.type === "start" ? "Starting point" : point.type === "destination" ? "Destination" : "Intermediate stop"}`
+1401-        );
+1402-    });
+1403-}
+1404-
+1405-// AUTOMATIC ROUTE LOCATION SEARCH
+1406-let routeSearchTimer = null;
+1407-let routeSearchController = null;
+1408-
+1409-function addRoutePointAtLocation(name, type, latitude, longitude) {
+1410-    const hint = document.getElementById("routeMapHint");
+1411-
+1412-    if (!routeMapInstance || !window.L) return;
+1413-
+1414-    if ((type === "start" || type === "destination") &&
+1415-        routePoints.some(point => point.type === type)) {
+1416-        if (hint) hint.textContent =
+1417-            `A ${type === "start" ? "starting point" : "destination"} already exists. Remove it before adding another.`;
+1418-        return;
+1419-    }
+1420-
+1421-    if (routePoints.length >= 100) {
+1422-        if (hint) hint.textContent = "Maximum of 100 route points reached.";
+1423-        return;
+1424-    }
+1425-
+1426-    const point = {
+1427-        name,
+1428-        type,
+1429-        latitude,
+1430-        longitude,
+1431-        sequence: ++routePointSequence,
+1432-        marker: null
+1433-    };
+1434-
+1435-    point.marker = window.L.marker([latitude, longitude], {
+1436-        draggable: true
+1437-    }).addTo(routeMapInstance);
+1438-
+1439-    point.marker.on("dragend", () => {
+1440-        const position = point.marker.getLatLng();
+1441-        point.latitude = position.lat;
+1442-        point.longitude = position.lng;
+1443-        updateRouteMapDisplay();
+1444-    });
+1445-
+1446-    routePoints.push(point);

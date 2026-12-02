@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#047857">
+    <title>Campus Location | CampusOS</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="campus-map-theme.css">
+    <link rel="stylesheet" href="student-campus-map.css">
+</head>
+<body>
+    <div class="campus-page">
+        <header class="campus-header">
+            <a href="student-home.html" class="back-link">← Dashboard</a>
+            <div class="header-title">
+                <p class="eyebrow">CAMPUSOS STUDENT SERVICES</p>
+                <h1>Campus Location <span>📍</span></h1>
+                <p>Explore your campus. Find your destination.</p>
+            </div>
+            <span class="map-status"><span></span> INTERACTIVE MAP</span>
+        </header>
+
+        <main class="campus-content">
+            <section class="welcome-card">
+                <div>
+                    <p class="eyebrow">YOUR CAMPUS GUIDE</p>
+                    <h2>Welcome to DBIT Bengaluru</h2>
+                    <p>Explore classrooms and campus locations from one place.</p>
+                    <p class="campus-address">📍 Kumbalagodu, Mysore Road, Bengaluru – 560074</p>
+                </div>
+                <div class="welcome-icon">🏫</div>
+            </section>
+
+            <section class="map-toolbar">
+                <div class="search-box">
+                    <span>🔎</span>
+                    <input id="placeSearch" type="search"
+                        placeholder="Search classroom, e.g. A-201">
+                </div>
+                <button id="locateMeBtn" class="primary-button">
+                    <span>◎</span> Locate Me
+                </button>
+                <button id="liveTrackingBtn" class="secondary-button" aria-pressed="false">
+                    ▶ Start Live Tracking
+                </button>
+                <button id="resetMapBtn" class="secondary-button">
+                    ↺ Reset Map
+                </button>
+            </section>
+
+            <section class="map-layout">
+                <div class="map-card">
+                    <div class="map-heading">
+                        <div>
+                            <p class="eyebrow">LIVE CAMPUS VIEW</p>
+                            <h2>Explore Campus Map</h2>
+                        </div>
+                        <span class="map-live-label">OPEN MAP</span>
+                    </div>
+
+                    <div id="campusMap" aria-label="Interactive DBIT campus map"></div>
+
+                    <div class="map-footer">
+                        <span>🟢 Campus classroom locations</span>
+                        <span>🔵 Your GPS location</span>
+                    </div>
+                </div>
+
+                <aside class="places-card">
+                    <div class="places-heading">
+                        <div>
+                            <p class="eyebrow">CAMPUS DIRECTORY</p>
+                            <h2>Campus Places</h2>
+                        </div>
+                        <span id="placeCount">0</span>
+                    </div>
+
+                    <div id="placesList" class="places-list">
+                        <p class="loading-message">Loading campus places...</p>
+                    </div>
+                </aside>
+            </section>
+
+            <section class="location-status-card">
+                <div class="location-icon">📡</div>
+                <div class="location-status-content">
+                    <p class="eyebrow">YOUR LOCATION</p>
+                    <h3 id="locationStatus">Location not requested</h3>
+                    <p id="locationDetails">
+                        Select Locate Me and allow location permission to find your position.
+                    </p>
+                </div>
+                <span id="accuracyBadge" class="accuracy-badge">GPS: OFF</span>
+            </section>
+
+            <footer class="campus-footer">
+                <p>CampusOS · Intelligent Campus Location Platform</p>
+                <a href="student-home.html">Back to Student Dashboard</a>
+            </footer>
+        </main>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script type="module" src="student-campus-map.js"></script>
+</body>
+</html>

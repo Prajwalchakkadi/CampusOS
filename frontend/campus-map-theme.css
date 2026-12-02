@@ -1,0 +1,116 @@
+/* CampusOS — Shared Emerald Light Map Theme */
+
+:root {
+    --campus-map-green: #047857;
+    --campus-map-green-light: #D1FAE5;
+    --campus-map-text: #10251F;
+    --campus-map-surface: #FFFFFF;
+}
+
+.leaflet-container {
+    font-family: Inter, system-ui, sans-serif;
+    background: #EEF4F1;
+    color: var(--campus-map-text);
+    border-radius: 20px;
+    box-shadow: 0 8px 26px rgba(16, 37, 31, 0.10);
+    isolation: isolate;
+}
+
+.leaflet-control-zoom {
+    border: 1px solid #E2EDE7 !important;
+    border-radius: 13px !important;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(16, 37, 31, 0.13) !important;
+}
+
+.leaflet-control-zoom a {
+    width: 38px !important;
+    height: 38px !important;
+    line-height: 38px !important;
+    color: var(--campus-map-green) !important;
+    background: var(--campus-map-surface) !important;
+    border: 0 !important;
+    font-weight: 700;
+    transition: background .2s ease, color .2s ease;
+}
+
+.leaflet-control-zoom a:hover {
+    color: #065F46 !important;
+    background: var(--campus-map-green-light) !important;
+}
+
+.leaflet-control-attribution {
+    color: #52665D !important;
+    background: rgba(255,255,255,.92) !important;
+    border-radius: 9px 0 0 0;
+    font-size: 10px !important;
+    padding: 3px 7px !important;
+}
+
+.leaflet-control-attribution a {
+    color: var(--campus-map-green) !important;
+}
+
+.leaflet-popup-content-wrapper {
+    color: var(--campus-map-text);
+    background: #FFFFFF;
+    border: 1px solid #E2EDE7;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(16,37,31,.16);
+}
+
+.leaflet-popup-content {
+    margin: 13px 16px;
+    line-height: 1.55;
+    font-size: 13px;
+}
+
+.leaflet-popup-tip {
+    background: #FFFFFF;
+}
+
+.leaflet-popup-close-button {
+    color: var(--campus-map-green) !important;
+}
+
+.leaflet-tooltip {
+    color: var(--campus-map-text);
+    background: #FFFFFF;
+    border: 1px solid #DCEAE2;
+    border-radius: 9px;
+    box-shadow: 0 3px 12px rgba(16,37,31,.10);
+    font-weight: 600;
+}
+
+.leaflet-tooltip-top:before {
+    border-top-color: #FFFFFF;
+}
+
+.leaflet-bar {
+    border: 0 !important;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(16,37,31,.12) !important;
+}
+
+.leaflet-control-scale-line {
+    color: #52665D;
+    background: rgba(255,255,255,.9);
+    border-color: #82968B;
+}
+
+@media (max-width: 600px) {
+    .leaflet-container {
+        border-radius: 15px;
+    }
+
+    .leaflet-control-zoom a {
+        width: 35px !important;
+        height: 35px !important;
+        line-height: 35px !important;
+    }
+
+    .leaflet-popup-content {
+        margin: 11px 13px;
+    }
+}

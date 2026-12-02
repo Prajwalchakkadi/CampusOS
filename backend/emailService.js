@@ -23,6 +23,23 @@ If you did not expect this email, please contact your college administrator.`
     });
 }
 
+// Separate Parent account activation email.
+async function sendParentSetupEmail(email, link) {
+    return transporter.sendMail({
+        from: `"CampusOS Parents" <${process.env.GMAIL_USER}>`,
+        to: email,
+        subject: "Activate your CampusOS Parent account",
+        text: `Your CampusOS Parent account has been created by your college administrator.
+
+Open this secure link to set your password:
+${link}
+
+After setting your password, select Parent on the CampusOS login page.
+
+If you did not expect this email, please contact your college administrator.`
+    });
+}
+
 // Separate Library Admin activation email.
 async function sendLibraryAdminSetupEmail(email, link) {
     return transporter.sendMail({
@@ -73,6 +90,7 @@ If you did not expect this email, please contact your Bus Admin.`
 module.exports = {
     transporter,
     sendPasswordSetupEmail,
+    sendParentSetupEmail,
     sendLibraryAdminSetupEmail,
     sendBusAdminSetupEmail,
     sendBusDriverSetupEmail

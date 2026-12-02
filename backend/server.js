@@ -10,6 +10,9 @@ const { db, auth } = require("./firebaseAdmin");
 
 const app = express();
 
+// PARENT DASHBOARD ROUTES
+app.use("/api/parent", require("./parentRoutes"));
+
 app.use(cors());
 app.use(express.json({ limit: "2mb" }));
 
@@ -813,6 +816,9 @@ app.use("/api", require("./classroomGpsRoutes"));
 
 // STUDENT NOTIFICATIONS ROUTES
 app.use("/api/notifications", require("./notificationRoutes"));
+
+// PARENT DASHBOARD AND CHILD ACADEMIC ACCESS
+
 
 // ADMIN ANNOUNCEMENTS AND STUDENT NOTIFICATION DELIVERY
 app.use("/api/announcements", require("./announcementRoutes"));

@@ -1174,4 +1174,314 @@ router.get("/admin/trips/:tripId/history", verifyBusAdmin, async (req, res) => {
     }
 });
 
+
+
+// BUS ADMIN: LIST APPROVED STUDENTS WITH CREATED ACCOUNTS.
+router.get("/students/approved", verifyBusAdmin, async (req, res) => {
+    try {
+        const snapshot = await db.collection("pendingRegistrations")
+            .where("status", "==", "approved")
+            .limit(500)
+            .get();
+
+        const students = snapshot.docs
+            .map(document => {
+                const data = document.data();
+
+                if (!data.studentUid) return null;
+
+                const assignment = data.busAssignment || {};
+
+                return {
+                    applicationId: document.id,
+                    name: data.studentName || "",
+                    registrationNumber: data.registrationNumber || "",
+                    assignedBusId: assignment.busId || "",
+                    assignedRouteId: assignment.routeId || ""
+                };
+            })
+            .filter(Boolean)
+            .sort((a, b) =>
+                a.name.localeCompare(b.name)
+            );
+
+        return res.json({
+            success: true,
+            students
+        });
+    } catch (error) {
+        console.error("Bus Admin student list error:", error);
+        return res.status(500).json({
+            success: false,
+            message: "Unable to load approved students."
+        });
+    }
+});
+
+
+// BUS ADMIN: ASSIGN AN APPROVED STUDENT TO A BUS AND ROUTE.
+router.patch(
+    "/students/:applicationId/assignment",
+    verifyBusAdmin,
+    async (req, res) => {
+        try {
+            const applicationId =
+                String(req.params.applicationId || "").trim();
+
+            const busId = String(req.body?.busId || "").trim();
+            const routeId = String(req.body?.routeId || "").trim();
+
+            if (!applicationId || !busId || !routeId) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Student, bus and route are required."
+                });
+            }
+
+            const studentRef = db.collection("pendingRegistrations")
+                .doc(applicationId);
+            const busRef = db.collection("buses").doc(busId);
+            const routeRef = db.collection("busRoutes").doc(routeId);
+
+            await db.runTransaction(async transaction => {
+                const studentSnap = await transaction.get(studentRef);
+                const busSnap = await transaction.get(busRef);
+                const routeSnap = await transaction.get(routeRef);
+
+                if (
+                    !studentSnap.exists ||
+                    studentSnap.data().status !== "approved" ||
+                    !studentSnap.data().studentUid
+                ) {
+                    throw new Error("STUDENT_NOT_AVAILABLE");
+                }
+
+                if (
+                    !busSnap.exists ||
+                    busSnap.data().createdBy !== req.busAdmin.uid ||
+                    busSnap.data().accountStatus !== "active"
+                ) {
+                    throw new Error("BUS_NOT_AVAILABLE");
+                }
+
+                if (
+                    !routeSnap.exists ||
+                    routeSnap.data().createdBy !== req.busAdmin.uid ||
+                    routeSnap.data().accountStatus !== "active"
+                ) {
+                    throw new Error("ROUTE_NOT_AVAILABLE");
+                }
+
+                if (busSnap.data().assignedRouteId !== routeId) {
+                    throw new Error("BUS_ROUTE_MISMATCH");
+                }
+
+                transaction.update(studentRef, {
+                    busAssignment: {
+                        busId,
+                        routeId,
+                        assignedAt: FieldValue.serverTimestamp(),
+                        assignedBy: req.busAdmin.uid
+                    },
+                    updatedAt: FieldValue.serverTimestamp()
+                });
+            });
+
+            return res.json({
+                success: true,
+                message: "Student assigned to the bus and route successfully."
+            });
+        } catch (error) {
+            const messages = {
+                STUDENT_NOT_AVAILABLE: [
+                    404,
+                    "Approved student account not found."
+                ],
+                BUS_NOT_AVAILABLE: [
+                    404,
+                    "Bus not found or not active under your Bus Admin account."
+                ],
+                ROUTE_NOT_AVAILABLE: [
+                    404,
+                    "Route not found or not active under your Bus Admin account."
+                ],
+                BUS_ROUTE_MISMATCH: [
+                    409,
+                    "The selected bus is not assigned to the selected route. Assign the driver and route first."
+                ]
+            };
+
+            if (messages[error.message]) {
+                const [status, message] = messages[error.message];
+
+                return res.status(status).json({
+                    success: false,
+                    message
+                });
+            }
+
+            console.error("Student bus assignment error:", error);
+            return res.status(500).json({
+                success: false,
+                message: "Unable to assign the student to the bus."
+            });
+        }
+    }
+);
+
+// STUDENT: VIEW ONLY THE BUS ASSIGNED TO THE LOGGED-IN STUDENT.
+router.get("/student/me", async (req, res) => {
+    try {
+        const header = req.headers.authorization || "";
+        const token = header.startsWith("Bearer ")
+            ? header.slice(7).trim()
+            : "";
+
+        if (!token) {
+            return res.status(401).json({
+                success: false,
+                message: "Student authentication required."
+            });
+        }
+
+        const decoded = await auth.verifyIdToken(token);
+
+        if (decoded.role !== "Student" || !decoded.applicationId) {
+            return res.status(403).json({
+                success: false,
+                message: "Student access required."
+            });
+        }
+
+        const applicationRef = db.collection("pendingRegistrations")
+            .doc(decoded.applicationId);
+
+        const applicationSnap = await applicationRef.get();
+
+        if (
+            !applicationSnap.exists ||
+            applicationSnap.data().studentUid !== decoded.uid ||
+            applicationSnap.data().status !== "approved"
+        ) {
+            return res.status(403).json({
+                success: false,
+                message: "Approved student registration not found."
+            });
+        }
+
+        const student = applicationSnap.data();
+        const studentAssignment = student.busAssignment || {};
+
+        const busId = studentAssignment.busId || "";
+        const routeId = studentAssignment.routeId || "";
+
+        if (!busId || !routeId) {
+            return res.json({
+                success: true,
+                assigned: false,
+                message: "No bus has been assigned to your student account yet."
+            });
+        }
+
+        const [busSnap, routeSnap] = await Promise.all([
+            db.collection("buses").doc(busId).get(),
+            db.collection("busRoutes").doc(routeId).get()
+        ]);
+
+        if (!busSnap.exists || !routeSnap.exists) {
+            return res.status(404).json({
+                success: false,
+                message: "Your assigned bus or route could not be found."
+            });
+        }
+
+        const bus = busSnap.data();
+        const route = routeSnap.data();
+
+        if (
+            bus.accountStatus !== "active" ||
+            route.accountStatus !== "active" ||
+            bus.assignedRouteId !== routeId
+        ) {
+            return res.status(409).json({
+                success: false,
+                message: "Your bus assignment is currently unavailable."
+            });
+        }
+
+        const driverUid = bus.assignedDriverId || "";
+        let driver = null;
+        let trip = null;
+
+        if (driverUid) {
+            const driverSnap = await db.collection("busDrivers")
+                .doc(driverUid).get();
+
+            if (driverSnap.exists) {
+                const driverData = driverSnap.data();
+
+                driver = {
+                    name: driverData.name || "",
+                    phone: driverData.phone || "",
+                    accountStatus: driverData.accountStatus || ""
+                };
+
+                if (driverData.activeTripId) {
+                    const tripSnap = await db.collection("busTrips")
+                        .doc(driverData.activeTripId).get();
+
+                    if (
+                        tripSnap.exists &&
+                        tripSnap.data().driverUid === driverUid &&
+                        tripSnap.data().busId === busId &&
+                        tripSnap.data().routeId === routeId &&
+                        tripSnap.data().status === "active"
+                    ) {
+                        const tripData = tripSnap.data();
+
+                        trip = {
+                            tripId: tripSnap.id,
+                            status: tripData.status,
+                            latestLocation: tripData.latestLocation || null,
+                            startedAt: tripData.startedAt || null,
+                            updatedAt: tripData.updatedAt || null
+                        };
+                    }
+                }
+            }
+        }
+
+        return res.json({
+            success: true,
+            assigned: true,
+            student: {
+                name: student.studentName || "",
+                registrationNumber: student.registrationNumber || ""
+            },
+            bus: {
+                busId,
+                busName: bus.busName || "",
+                registrationNumber: bus.registrationNumber || ""
+            },
+            route: {
+                routeId,
+                routeName: route.routeName || "",
+                startPoint: route.startPoint || "",
+                endPoint: route.endPoint || "",
+                stops: route.stops || [],
+                routePoints: route.routePoints || []
+            },
+            driver,
+            trip
+        });
+
+    } catch (error) {
+        console.error("Student Bus API error:", error);
+        return res.status(401).json({
+            success: false,
+            message: "Unable to verify student or load bus information."
+        });
+    }
+});
+
 module.exports = router;

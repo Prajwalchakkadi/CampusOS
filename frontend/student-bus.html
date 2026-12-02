@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#047857">
+    <title>College Bus | CampusOS</title>
+
+    <link rel="stylesheet" href="student-bus.css">
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="campus-map-theme.css">
+</head>
+
+<body>
+<div class="bus-page">
+
+    <header class="bus-header">
+        <a href="student-home.html" class="back-link">← Dashboard</a>
+        <div>
+            <p class="eyebrow">CAMPUSOS TRANSPORT</p>
+            <h1>College Bus 🚌</h1>
+            <p class="header-subtitle">Your journey, connected.</p>
+        </div>
+        <span class="live-indicator">
+            <span></span> LIVE TRACKING
+        </span>
+    </header>
+
+    <main class="bus-content">
+
+        <section class="welcome-card">
+            <div>
+                <p class="eyebrow">STUDENT TRANSPORT PORTAL</p>
+                <h2 id="studentName">Welcome, Student!</h2>
+                <p id="studentRegistration">Loading your transport details...</p>
+            </div>
+            <div class="bus-illustration">🚌</div>
+        </section>
+
+        <section id="messageCard" class="message-card">
+            <span>⏳</span>
+            <p id="busMessage">Loading your bus information...</p>
+        </section>
+
+        <section id="assignmentSection" hidden>
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR TRANSPORT</p>
+                    <h2>Assigned Bus</h2>
+                </div>
+                <span id="tripStatus" class="status-badge">Checking...</span>
+            </div>
+
+            <div class="info-grid">
+
+                <article class="info-card bus-card">
+                    <span class="info-icon">🚌</span>
+                    <p class="card-label">BUS NAME</p>
+                    <h3 id="busName">--</h3>
+                    <p class="muted">Registration number</p>
+                    <strong id="busNumber">--</strong>
+                </article>
+
+                <article class="info-card">
+                    <span class="info-icon">👨‍✈️</span>
+                    <p class="card-label">BUS DRIVER</p>
+                    <h3 id="driverName">--</h3>
+                    <p class="muted">Contact number</p>
+                    <a id="driverPhone" href="#" class="phone-link">Not available</a>
+                </article>
+
+            </div>
+
+            <section class="content-card">
+                <p class="eyebrow">YOUR JOURNEY</p>
+                <h2 id="routeName">Assigned Route</h2>
+
+                <div class="route-endpoints">
+                    <div>
+                        <span class="endpoint-dot start-dot"></span>
+                        <div>
+                            <small>STARTING POINT</small>
+                            <strong id="routeStart">--</strong>
+                        </div>
+                    </div>
+
+                    <div class="route-line"></div>
+
+                    <div>
+                        <span class="endpoint-dot end-dot"></span>
+                        <div>
+                            <small>DESTINATION</small>
+                            <strong id="routeEnd">--</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="stops-heading">Route Stops</h3>
+                <div id="routeStops" class="stops-list">
+                    <p>Loading stops...</p>
+                </div>
+            </section>
+
+            <section class="content-card">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">REAL-TIME TRANSPORT</p>
+                        <h2>Live Bus Location</h2>
+                    </div>
+                    <span id="gpsStatus" class="gps-badge">Waiting for GPS</span>
+                </div>
+
+                <div id="busMap" class="bus-map"></div>
+
+                <div class="gps-details">
+                    <div>
+                        <small>GPS ACCURACY</small>
+                        <strong id="gpsAccuracy">--</strong>
+                    </div>
+                    <div>
+                        <small>LAST UPDATED</small>
+                        <strong id="gpsUpdated">--</strong>
+                    </div>
+                </div>
+
+                <p id="gpsMessage" class="muted">
+                    Waiting for the driver to start a trip.
+                </p>
+            </section>
+
+        </section>
+
+        <footer class="bus-footer">
+            <p>CampusOS · College Transport Management</p>
+            <a href="student-home.html">Back to Student Dashboard</a>
+        </footer>
+
+    </main>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+function showStudentBusDiagnostic(message) {
+    const card = document.getElementById("messageCard");
+    const output = document.getElementById("busMessage");
+    const section = document.getElementById("assignmentSection");
+    if (card) card.hidden = false;
+    if (section) section.hidden = true;
+    if (output) output.textContent = "Diagnostic: " + message;
+}
+window.addEventListener("error", function(event) {
+    showStudentBusDiagnostic(
+        event.message + " at " + event.filename + ":" + event.lineno + ":" + event.colno
+    );
+});
+window.addEventListener("unhandledrejection", function(event) {
+    showStudentBusDiagnostic(
+        event.reason?.message || String(event.reason)
+    );
+});
+</script>
+<script type="module" src="student-bus.js"></script>
+
+</body>
+</html>

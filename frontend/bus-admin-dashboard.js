@@ -1,4 +1,9 @@
 import { auth } from "./firebase.js";
+import {
+    createCampusBusIcon,
+    animateCampusBusMarker
+} from "./bus-live-marker.js";
+import { getRoadRoute } from "./bus-road-routing.js";
 
 import {
     signOut
@@ -6,6 +11,7 @@ import {
 
 const API = "/api/bus";
 let routeMapInstance = null;
+let routeRenderRequestId = 0;
 const token = sessionStorage.getItem("token");
 
 const logoutButton = document.getElementById("busAdminLogout");
@@ -48,6 +54,7 @@ let liveHistoryLayer = null;
 let liveBusMarkers = new Map();
 let liveBusAnimationFrames = new Map();
 let liveTripsRefreshTimer = null;
+let liveTripsRenderRequestId = 0;
 
 function initializeLiveTripsMap() {
     const element = document.getElementById("liveTripsMap");
@@ -72,64 +79,8 @@ function initializeLiveTripsMap() {
     liveHistoryLayer = window.L.layerGroup().addTo(liveTripsMap);
 }
 
-function getBusBearing(from, to) {
-    const toRadians = value => value * Math.PI / 180;
-    const toDegrees = value => value * 180 / Math.PI;
-
-    const lat1 = toRadians(from[0]);
-    const lat2 = toRadians(to[0]);
-    const longitudeDifference = toRadians(to[1] - from[1]);
-
-    const y = Math.sin(longitudeDifference) * Math.cos(lat2);
-    const x = Math.cos(lat1) * Math.sin(lat2) -
-        Math.sin(lat1) * Math.cos(lat2) * Math.cos(longitudeDifference);
-
-    return (toDegrees(Math.atan2(y, x)) + 360) % 360;
-}
-
 function animateLiveBus(marker, target, key) {
-    const current = marker.getLatLng();
-    const start = [current.lat, current.lng];
-    const destination = target;
-
-    const distance = Math.hypot(
-        destination[0] - start[0],
-        destination[1] - start[1]
-    );
-
-    if (distance < 0.000001) return;
-
-    const bearing = getBusBearing(start, destination);
-    const element = marker.getElement();
-    const busIcon = element?.querySelector(".live-bus-icon");
-
-    if (busIcon) {
-        busIcon.style.transform = `rotate(${bearing}deg)`;
-    }
-
-    const previousFrame = liveBusAnimationFrames.get(key);
-    if (previousFrame) cancelAnimationFrame(previousFrame);
-
-    const duration = 2200;
-    const started = performance.now();
-
-    function step(now) {
-        const progress = Math.min((now - started) / duration, 1);
-        const eased = progress * progress * (3 - 2 * progress);
-
-        marker.setLatLng([
-            start[0] + (destination[0] - start[0]) * eased,
-            start[1] + (destination[1] - start[1]) * eased
-        ]);
-
-        if (progress < 1) {
-            liveBusAnimationFrames.set(key, requestAnimationFrame(step));
-        } else {
-            liveBusAnimationFrames.delete(key);
-        }
-    }
-
-    liveBusAnimationFrames.set(key, requestAnimationFrame(step));
+    animateCampusBusMarker(marker, target, key, 2200);
 }
 
 function updateLiveBusMarker(trip, position) {
@@ -201,13 +152,7 @@ function updateLiveBusMarker(trip, position) {
     });
 
     if (!marker) {
-        const icon = window.L.divIcon({
-            className: "live-bus-marker",
-            html: '<div class="live-bus-marker-shell"><span class="live-bus-icon">🚌</span><span class="live-bus-pulse"></span></div>',
-            iconSize: [48, 48],
-            iconAnchor: [24, 24],
-            popupAnchor: [0, -22]
-        });
+        const icon = createCampusBusIcon(window.L);
 
         marker = window.L.marker(position, {
             icon,
@@ -365,7 +310,62 @@ function addLiveTripCard(trip, container) {
     container.appendChild(card);
 }
 
+async function renderLiveTripRoad(routeCoordinates, renderRequestId) {
+    if (!liveTripsLayer || routeCoordinates.length < 2) return;
+
+    const drawRoadLines = coordinates => {
+        const outline = window.L.polyline(coordinates, {
+            color: "#ffffff",
+            weight: 10,
+            opacity: 0.95,
+            lineCap: "round",
+            lineJoin: "round"
+        }).addTo(liveTripsLayer);
+
+        const line = window.L.polyline(coordinates, {
+            color: "#047857",
+            weight: 6,
+            opacity: 0.95,
+            lineCap: "round",
+            lineJoin: "round"
+        }).addTo(liveTripsLayer);
+
+        return { outline, line };
+    };
+
+    // Keep a temporary route visible while OSRM calculates road geometry.
+    const temporaryLines = drawRoadLines(routeCoordinates);
+
+    try {
+        const roadRoute = await getRoadRoute(
+            routeCoordinates.map(([latitude, longitude]) => ({
+                latitude,
+                longitude
+            }))
+        );
+
+        // Ignore results belonging to an older 10-second refresh.
+        if (renderRequestId !== liveTripsRenderRequestId ||
+            !liveTripsLayer) return;
+
+        if (liveTripsLayer.hasLayer(temporaryLines.outline)) {
+            liveTripsLayer.removeLayer(temporaryLines.outline);
+        }
+        if (liveTripsLayer.hasLayer(temporaryLines.line)) {
+            liveTripsLayer.removeLayer(temporaryLines.line);
+        }
+
+        drawRoadLines(roadRoute.coordinates);
+    } catch (error) {
+        if (renderRequestId === liveTripsRenderRequestId) {
+            console.warn("Live Trips road routing failed:", error);
+        }
+        // The temporary route remains visible if routing fails.
+    }
+}
+
 async function loadLiveTrips() {
+    const renderRequestId = ++liveTripsRenderRequestId;
     const list = document.getElementById("liveTripsList");
     const message = document.getElementById("liveTripsMapMessage");
     const status = document.getElementById("liveMapStatus");
@@ -374,6 +374,7 @@ async function loadLiveTrips() {
 
     try {
         const data = await apiRequest("/admin/trips/active");
+        if (renderRequestId !== liveTripsRenderRequestId) return;
         const trips = Array.isArray(data.trips) ? data.trips : [];
 
         if (liveTripsLayer) liveTripsLayer.clearLayers();
@@ -400,11 +401,8 @@ async function loadLiveTrips() {
                 ]);
 
             if (routeCoordinates.length && liveTripsLayer) {
-                window.L.polyline(routeCoordinates, {
-                    color: "#10B981",
-                    weight: 4,
-                    opacity: 0.75
-                }).addTo(liveTripsLayer);
+                // Calculate road geometry without blocking live GPS updates.
+                void renderLiveTripRoad(routeCoordinates, renderRequestId);
 
                 points.forEach(point => {
                     if (!Number.isFinite(Number(point.latitude)) ||
@@ -417,12 +415,19 @@ async function loadLiveTrips() {
 
                     allCoordinates.push(position);
 
+                    const pointColors = {
+                        start: "#059669",
+                        stop: "#f59e0b",
+                        destination: "#dc2626"
+                    };
+                    const pointColor = pointColors[point.type] || "#047857";
+
                     window.L.circleMarker(position, {
-                        radius: point.type === "start" || point.type === "destination" ? 7 : 5,
-                        color: "#047857",
-                        fillColor: "#D1FAE5",
+                        radius: point.type === "start" || point.type === "destination" ? 8 : 6,
+                        color: "#ffffff",
+                        fillColor: pointColor,
                         fillOpacity: 1,
-                        weight: 2
+                        weight: 3
                     }).bindTooltip(
                         `${point.type || "Stop"}: ${point.name || "Route point"}`
                     ).addTo(liveTripsLayer);
@@ -545,8 +550,11 @@ function showSection(sectionName) {
     const titles = {
         overview: "Transport Overview",
         buses: "Manage Buses",
-        drivers: "Manage Drivers",
+        "driver-create": "Create Driver Account",
+        "registered-drivers": "Registered Drivers",
+        "driver-assignment": "Driver Bus Assignment",
         routes: "Routes & Stops",
+        "student-assignment": "Student Bus Assignment",
         schedules: "Bus Schedules",
         "live-trips": "Live Trip Monitoring"
     };
@@ -778,6 +786,12 @@ const assignDriverForm = document.getElementById("assignDriverForm");
 const assignmentMessage = document.getElementById("assignmentMessage");
 const assignDriverButton = document.getElementById("assignDriverButton");
 
+const assignStudentForm = document.getElementById("assignStudentForm");
+const assignStudentButton = document.getElementById("assignStudentButton");
+const studentAssignmentMessage = document.getElementById("studentAssignmentMessage");
+let fleetStudents = [];
+
+
 let fleetBuses = [];
 let fleetRoutes = [];
 let fleetDrivers = [];
@@ -957,6 +971,199 @@ function updateAssignmentOptions() {
     }
 }
 
+
+function updateStudentAssignmentOptions() {
+    const studentSelect = document.getElementById("assignmentStudent");
+    const busSelect = document.getElementById("studentAssignmentBus");
+    const routeSelect = document.getElementById("studentAssignmentRoute");
+
+    if (studentSelect) {
+        const selectedValue = studentSelect.value;
+        studentSelect.replaceChildren();
+        addOption(studentSelect, "", "Select an approved student");
+
+        fleetStudents.forEach(student => {
+            const label = `${student.name} (${student.registrationNumber || "No USN"})`;
+            addOption(studentSelect, student.applicationId, label);
+        });
+
+        if (fleetStudents.some(student => student.applicationId === selectedValue)) {
+            studentSelect.value = selectedValue;
+        }
+    }
+
+    if (busSelect) {
+        const selectedValue = busSelect.value;
+        busSelect.replaceChildren();
+        addOption(busSelect, "", "Select a bus");
+
+        fleetBuses.filter(bus => bus.accountStatus === "active").forEach(bus => {
+            addOption(busSelect, bus.busId, `${bus.busName} - ${bus.registrationNumber}`);
+        });
+
+        if (fleetBuses.some(bus => bus.busId === selectedValue && bus.accountStatus === "active")) {
+            busSelect.value = selectedValue;
+        }
+    }
+
+    if (routeSelect) {
+        const selectedValue = routeSelect.value;
+        routeSelect.replaceChildren();
+        addOption(routeSelect, "", "Select a route");
+
+        fleetRoutes.filter(route => route.accountStatus === "active").forEach(route => {
+            addOption(routeSelect, route.routeId, route.routeName);
+        });
+
+        if (fleetRoutes.some(route => route.routeId === selectedValue && route.accountStatus === "active")) {
+            routeSelect.value = selectedValue;
+        }
+    }
+}
+
+function updateStudentAssignmentPreview() {
+    const studentSelect = document.getElementById("assignmentStudent");
+    const busSelect = document.getElementById("studentAssignmentBus");
+    const routeSelect = document.getElementById("studentAssignmentRoute");
+    const preview = document.getElementById("studentAssignmentPreview");
+
+    if (!studentSelect || !preview) return;
+
+    const student = fleetStudents.find(
+        item => item.applicationId === studentSelect.value
+    );
+
+    preview.replaceChildren();
+
+    if (!student) {
+        preview.textContent = "Select a student to view their current assignment.";
+        if (busSelect) busSelect.value = "";
+        if (routeSelect) routeSelect.value = "";
+        return;
+    }
+
+    const bus = fleetBuses.find(item => item.busId === student.assignedBusId);
+    const route = fleetRoutes.find(item => item.routeId === student.assignedRouteId);
+
+    if (busSelect) busSelect.value = bus ? bus.busId : "";
+    if (routeSelect) routeSelect.value = route ? route.routeId : "";
+
+    const heading = document.createElement("strong");
+    heading.textContent = "Current Student Assignment";
+
+    const details = document.createElement("p");
+    details.textContent = [
+        `Student: ${student.name}`,
+        `USN: ${student.registrationNumber || "Not available"}`,
+        `Bus: ${bus ? bus.registrationNumber : "Not assigned"}`,
+        `Route: ${route ? route.routeName : "Not assigned"}`
+    ].join(" | ");
+
+    preview.append(heading, details);
+}
+
+async function loadApprovedStudents() {
+    const studentSelect = document.getElementById("assignmentStudent");
+
+    if (studentSelect) {
+        studentSelect.replaceChildren();
+        addOption(studentSelect, "", "Loading approved students...");
+    }
+
+    try {
+        const data = await fleetApiRequest("/students/approved");
+        fleetStudents = data.students || [];
+
+        updateStudentAssignmentOptions();
+        updateStudentAssignmentPreview();
+
+        if (!fleetStudents.length && studentSelect) {
+            studentSelect.replaceChildren();
+            addOption(studentSelect, "", "No approved students available");
+        }
+    } catch (error) {
+        console.error("Approved student list error:", error);
+
+        if (studentSelect) {
+            studentSelect.replaceChildren();
+            addOption(studentSelect, "", "Unable to load students");
+        }
+
+        showFleetMessage(studentAssignmentMessage, error.message);
+    }
+}
+
+const studentAssignmentStudentSelect = document.getElementById("assignmentStudent");
+
+if (studentAssignmentStudentSelect) {
+    studentAssignmentStudentSelect.addEventListener(
+        "change",
+        updateStudentAssignmentPreview
+    );
+}
+
+const studentAssignmentRouteSelect = document.getElementById("studentAssignmentRoute");
+
+if (studentAssignmentRouteSelect) {
+    studentAssignmentRouteSelect.addEventListener(
+        "change",
+        updateStudentAssignmentOptions
+    );
+}
+
+if (assignStudentForm) {
+    assignStudentForm.addEventListener("submit", async event => {
+        event.preventDefault();
+
+        const formData = new FormData(assignStudentForm);
+        const applicationId = formData.get("applicationId");
+        const busId = formData.get("busId");
+        const routeId = formData.get("routeId");
+
+        if (!applicationId || !busId || !routeId) {
+            showFleetMessage(
+                studentAssignmentMessage,
+                "Please select a student, bus and route."
+            );
+            return;
+        }
+
+        if (assignStudentButton) {
+            assignStudentButton.disabled = true;
+            assignStudentButton.textContent = "Assigning...";
+        }
+
+        try {
+            const data = await fleetApiRequest(
+                `/students/${encodeURIComponent(applicationId)}/assignment`,
+                {
+                    method: "PATCH",
+                    body: JSON.stringify({ busId, routeId })
+                }
+            );
+
+            const student = fleetStudents.find(
+                item => item.applicationId === applicationId
+            );
+
+            if (student) {
+                student.assignedBusId = busId;
+                student.assignedRouteId = routeId;
+            }
+
+            updateStudentAssignmentPreview();
+            showFleetMessage(studentAssignmentMessage, data.message, true);
+        } catch (error) {
+            showFleetMessage(studentAssignmentMessage, error.message);
+        } finally {
+            if (assignStudentButton) {
+                assignStudentButton.disabled = false;
+                assignStudentButton.textContent = "Assign Bus to Student";
+            }
+        }
+    });
+}
+
 function updateDriverAssignmentPreview() {
     const driverSelect = document.getElementById("assignmentDriver");
     const busSelect = document.getElementById("assignmentBus");
@@ -1123,7 +1330,9 @@ function updateRouteMapDisplay() {
         remove.type = "button";
         remove.textContent = "Remove";
         remove.addEventListener("click", () => {
-            routeMapInstance.removeLayer(point.marker);
+            if (point.marker && routeMapInstance.hasLayer(point.marker)) {
+                routeMapInstance.removeLayer(point.marker);
+            }
             routePoints.splice(routePoints.indexOf(point), 1);
             updateRouteMapDisplay();
         });
@@ -1167,36 +1376,136 @@ function updateRouteMapDisplay() {
         );
     }
 
-    if (routePolyline) {
-        routeMapInstance.removeLayer(routePolyline);
-        routePolyline = null;
+    if (routePolyline?._campusOutline &&
+        routeMapInstance.hasLayer(routePolyline._campusOutline)) {
+        routeMapInstance.removeLayer(routePolyline._campusOutline);
     }
+    if (routePolyline && routeMapInstance.hasLayer(routePolyline)) {
+        routeMapInstance.removeLayer(routePolyline);
+    }
+    routePolyline = null;
+
+    const renderRequestId = ++routeRenderRequestId;
 
     const locatedPoints = points.map(point => [
         point.latitude,
         point.longitude
     ]);
 
+    routeMapMarkers = points;
+
     if (locatedPoints.length >= 2) {
+        // Draw a temporary direct line while road routing is loading.
+        const routeOutline = window.L.polyline(locatedPoints, {
+            color: "#ffffff",
+            weight: 12,
+            opacity: 0.95,
+            lineCap: "round",
+            lineJoin: "round"
+        }).addTo(routeMapInstance);
+
         routePolyline = window.L.polyline(locatedPoints, {
             color: "#047857",
-            weight: 5,
-            opacity: 0.85
+            weight: 7,
+            opacity: 0.75,
+            dashArray: "8 7",
+            lineCap: "round",
+            lineJoin: "round"
         }).addTo(routeMapInstance);
+
+        routePolyline._campusOutline = routeOutline;
+
+        routeMapInstance.fitBounds(
+            window.L.latLngBounds(locatedPoints),
+            { padding: [45, 45], maxZoom: 16 }
+        );
+
+        const hint = document.getElementById("routeMapHint");
+        if (hint) hint.textContent = "Finding the road-following route...";
+
+        getRoadRoute(points).then(roadRoute => {
+            if (renderRequestId !== routeRenderRequestId ||
+                !routeMapInstance) return;
+
+            if (routePolyline?._campusOutline &&
+                routeMapInstance.hasLayer(routePolyline._campusOutline)) {
+                routeMapInstance.removeLayer(routePolyline._campusOutline);
+            }
+
+            if (routePolyline && routeMapInstance.hasLayer(routePolyline)) {
+                routeMapInstance.removeLayer(routePolyline);
+            }
+
+            const roadCoordinates = roadRoute.coordinates;
+
+            const roadOutline = window.L.polyline(roadCoordinates, {
+                color: "#ffffff",
+                weight: 12,
+                opacity: 0.95,
+                lineCap: "round",
+                lineJoin: "round"
+            }).addTo(routeMapInstance);
+
+            routePolyline = window.L.polyline(roadCoordinates, {
+                color: "#047857",
+                weight: 7,
+                opacity: 1,
+                lineCap: "round",
+                lineJoin: "round"
+            }).addTo(routeMapInstance);
+
+            routePolyline._campusOutline = roadOutline;
+            routePolyline.bringToFront();
+
+            routeMapInstance.fitBounds(
+                routePolyline.getBounds(),
+                { padding: [45, 45], maxZoom: 16 }
+            );
+
+            if (hint) {
+                const km = (roadRoute.distance / 1000).toFixed(2);
+                const minutes = Math.round(roadRoute.duration / 60);
+                hint.textContent =
+                    `Road route loaded: ${km} km · approximately ${minutes} minutes.`;
+            }
+        }).catch(error => {
+            if (renderRequestId !== routeRenderRequestId) return;
+
+            console.warn("CampusOS road routing failed:", error);
+
+            if (hint) {
+                hint.textContent =
+                    "Road routing unavailable. Showing the temporary direct route.";
+            }
+        });
     }
 
-    routeMapMarkers = points;
     points.forEach((point, index) => {
+        const colors = {
+            start: "#059669",
+            stop: "#f59e0b",
+            destination: "#dc2626"
+        };
+        const symbols = {
+            start: "S",
+            stop: String(index + 1),
+            destination: "D"
+        };
+        const color = colors[point.type] || "#047857";
+
         const icon = window.L.divIcon({
-            className: "",
-            html: `<div class="route-map-marker"><span>${index + 1}</span></div>`,
-            iconSize: [30, 30],
-            iconAnchor: [15, 30]
+            className: "campus-route-pin",
+            html: `<div style="width:34px;height:34px;border:3px solid #fff;border-radius:50% 50% 50% 8px;transform:rotate(-45deg);background:${color};box-shadow:0 3px 10px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;"><span style="transform:rotate(45deg);color:#fff;font-size:12px;font-weight:800;">${symbols[point.type] || index + 1}</span></div>`,
+            iconSize: [34, 42],
+            iconAnchor: [17, 42]
         });
+
         point.marker.setIcon(icon);
+        point.marker.bindPopup(
+            `<strong>${index + 1}. ${point.name}</strong><br>${point.type === "start" ? "Starting point" : point.type === "destination" ? "Destination" : "Intermediate stop"}`
+        );
     });
 }
-
 
 // AUTOMATIC ROUTE LOCATION SEARCH
 let routeSearchTimer = null;
@@ -1604,4 +1913,5 @@ if (refreshRoutesButton) {
         loadBuses(),
         loadRoutes()
     ]);
+    await loadApprovedStudents();
 })();

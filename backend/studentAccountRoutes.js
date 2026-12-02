@@ -3,7 +3,7 @@ const express = require("express");
 const crypto = require("crypto");
 const { db, auth } = require("./firebaseAdmin");
 const { FieldValue } = require("firebase-admin/firestore");
-const { sendPasswordSetupEmail } = require("./emailService");
+const { sendPasswordSetupEmail, sendParentSetupEmail } = require("./emailService");
 
 const router = express.Router();
 
@@ -296,6 +296,170 @@ router.post(
             return res.status(500).json({
                 success: false,
                 message: "Unable to create teacher account."
+            });
+        }
+    }
+);
+
+
+// ==========================================
+// CREATE OR LINK PARENT ACCOUNT
+// ==========================================
+router.post(
+    "/applications/:applicationId/create-parent-account",
+    verifyAdmin,
+    async (req, res) => {
+        try {
+            const applicationId = req.params.applicationId;
+
+            const applicationRef = db
+                .collection("pendingRegistrations")
+                .doc(applicationId);
+
+            const snapshot = await applicationRef.get();
+
+            if (!snapshot.exists) {
+                return res.status(404).json({
+                    success: false,
+                    message: "Student application not found."
+                });
+            }
+
+            const student = snapshot.data();
+
+            if (String(student.status || "").toLowerCase() !== "approved") {
+                return res.status(400).json({
+                    success: false,
+                    message: "Approve the student application first."
+                });
+            }
+
+            const email = String(student.parentEmail || "")
+                .trim()
+                .toLowerCase();
+
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                return res.status(400).json({
+                    success: false,
+                    message: "A valid parent email is required."
+                });
+            }
+
+            const studentName = String(student.studentName || "Student").trim();
+            const studentUid = String(student.studentUid || "").trim();
+
+            if (!studentUid) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Create the student account before creating the parent account."
+                });
+            }
+
+            let parentUser;
+            let isNewAccount = false;
+
+            try {
+                parentUser = await auth.getUserByEmail(email);
+
+                if (parentUser.customClaims?.role !== "Parent") {
+                    return res.status(409).json({
+                        success: false,
+                        message: "This email already belongs to an account with a different role."
+                    });
+                }
+
+                const existingParent = await db
+                    .collection("parents")
+                    .doc(parentUser.uid)
+                    .get();
+
+                if (!existingParent.exists) {
+                    return res.status(409).json({
+                        success: false,
+                        message: "Parent account profile is missing. Contact the system administrator."
+                    });
+                }
+            } catch (error) {
+                if (error.code !== "auth/user-not-found") {
+                    throw error;
+                }
+
+                parentUser = await auth.createUser({
+                    email,
+                    password: crypto.randomBytes(32).toString("hex"),
+                    displayName: "CampusOS Parent",
+                    emailVerified: false,
+                    disabled: false
+                });
+
+                await auth.setCustomUserClaims(parentUser.uid, {
+                    ...(parentUser.customClaims || {}),
+                    role: "Parent"
+                });
+
+                isNewAccount = true;
+            }
+
+            const parentRef = db.collection("parents").doc(parentUser.uid);
+            const linkRef = db.collection("parentStudentLinks")
+                .doc(`${parentUser.uid}_${applicationId}`);
+
+            const batch = db.batch();
+
+            batch.set(parentRef, {
+                uid: parentUser.uid,
+                email,
+                name: parentUser.displayName || "CampusOS Parent",
+                role: "Parent",
+                accountStatus: "active",
+                updatedAt: FieldValue.serverTimestamp(),
+                ...(isNewAccount ? {
+                    credentialStatus: "issued",
+                    createdAt: FieldValue.serverTimestamp(),
+                    createdBy: req.adminUser.uid
+                } : {})
+            }, { merge: true });
+
+            batch.set(linkRef, {
+                parentUid: parentUser.uid,
+                parentEmail: email,
+                studentUid,
+                applicationId,
+                studentName,
+                registrationNumber: student.registrationNumber || "",
+                status: "active",
+                linkedAt: FieldValue.serverTimestamp(),
+                linkedBy: req.adminUser.uid
+            }, { merge: true });
+
+            await batch.commit();
+
+            await applicationRef.update({
+                parentUid: parentUser.uid,
+                parentCredentialStatus: "issued",
+                parentAccountLinkedAt: FieldValue.serverTimestamp()
+            });
+
+            if (isNewAccount) {
+                const setupLink = await auth.generatePasswordResetLink(email);
+                await sendParentSetupEmail(email, setupLink);
+            }
+
+            return res.status(isNewAccount ? 201 : 200).json({
+                success: true,
+                message: isNewAccount
+                    ? "Parent account created, linked and setup email sent."
+                    : "Student linked to the existing Parent account.",
+                email,
+                linkedStudent: studentName,
+                accountCreated: isNewAccount
+            });
+        } catch (error) {
+            console.error("Parent account creation error:", error);
+
+            return res.status(500).json({
+                success: false,
+                message: "Unable to create or link Parent account."
             });
         }
     }

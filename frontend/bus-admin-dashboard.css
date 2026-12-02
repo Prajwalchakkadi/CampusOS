@@ -1322,3 +1322,65 @@ footer { padding: 28px 0 8px; color: var(--muted); text-align: center; font-size
     opacity: 0.6;
     cursor: wait;
 }
+
+
+/* CAMPUSOS UNIFIED MAP DESIGN */
+#routeMap, #liveTripsMap {
+    width: 100%;
+    border: 1px solid #a7f3d0;
+    border-radius: 22px;
+    overflow: hidden;
+    background: #e8f5ee;
+    box-shadow: 0 14px 34px rgba(6, 78, 59, 0.13);
+    isolation: isolate;
+}
+#routeMap {
+    height: 420px;
+    min-height: 320px;
+}
+#liveTripsMap {
+    height: 470px;
+    min-height: 340px;
+}
+#routeMapHint {
+    margin-top: 12px;
+    padding: 13px 16px;
+    border: 1px solid #d1fae5;
+    border-radius: 14px;
+    background: linear-gradient(120deg, #ecfdf5, #ffffff);
+}
+.leaflet-container {
+    font-family: inherit;
+    background: #e8f5ee;
+}
+.leaflet-control-zoom {
+    border: 0 !important;
+    border-radius: 13px !important;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(16, 37, 31, .18) !important;
+}
+.leaflet-control-zoom a {
+    width: 36px !important;
+    height: 36px !important;
+    line-height: 36px !important;
+    color: #047857 !important;
+    border-color: #d1fae5 !important;
+}
+.leaflet-control-attribution {
+    border-radius: 8px 0 0 0;
+    font-size: 9px !important;
+}
+.leaflet-popup-content-wrapper {
+    border: 1px solid #d1fae5;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(16, 37, 31, .16);
+}
+.leaflet-popup-content {
+    margin: 12px 15px;
+    font-family: inherit;
+    line-height: 1.5;
+}
+@media (max-width: 650px) {
+    #routeMap { height: 350px; min-height: 300px; border-radius: 16px; }
+    #liveTripsMap { height: 370px; min-height: 300px; border-radius: 16px; }
+}

@@ -232,6 +232,31 @@ function createApplicationCard(student, applicationId) {
 
     }
 
+    if (
+        currentStatus === "approved" &&
+        student.studentUid &&
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(
+            String(student.parentEmail || "").trim()
+        )
+    ) {
+        if (student.parentCredentialStatus === "issued") {
+            const parentIssued = document.createElement("p");
+            parentIssued.textContent = "Parent account: Created and linked";
+            card.appendChild(parentIssued);
+        } else {
+            const parentButton = createButton(
+                "Create Parent Account",
+                "#047857"
+            );
+
+            parentButton.addEventListener("click", () => {
+                createParentAccount(applicationId, parentButton);
+            });
+
+            card.appendChild(parentButton);
+        }
+    }
+
     return card;
 
 }
@@ -301,6 +326,67 @@ async function updateApplication(applicationId, newStatus) {
 }
 
 // ==========================================
+// ==========================================
+// CREATE OR LINK PARENT FIREBASE ACCOUNT
+// ==========================================
+async function createParentAccount(applicationId, button) {
+    if (!adminAuthorized) {
+        alert("Administrator access required.");
+        return;
+    }
+
+    if (!confirm(
+        "Create or link the Parent account and send a setup email if it is new?"
+    )) {
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Creating Parent account...";
+
+    try {
+        const user = auth.currentUser;
+
+        if (!user) {
+            throw new Error("Please log in again.");
+        }
+
+        const idToken = await user.getIdToken(true);
+
+        const response = await fetch(
+            `${API_URL}/api/admin/applications/${encodeURIComponent(applicationId)}/create-parent-account`,
+            {
+                method: "POST",
+                headers: {
+                    "Authorization": "Bearer " + idToken,
+                    "Content-Type": "application/json"
+                }
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message || "Parent account creation failed."
+            );
+        }
+
+        alert(result.message + "\nParent email: " + result.email);
+        await loadApplications();
+
+    } catch (error) {
+        console.error("Parent account error:", error);
+
+        alert(
+            "Unable to create Parent account: " + error.message
+        );
+
+        button.disabled = false;
+        button.textContent = "Create Parent Account";
+    }
+}
+
 // CREATE STUDENT FIREBASE ACCOUNT
 // ==========================================
 
