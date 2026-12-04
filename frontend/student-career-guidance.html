@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#075b43">
+<title>CampusOS | Career & Placement Guidance Centre</title>
+<link rel="stylesheet" href="student-career-guidance.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+    <div class="brand">
+        <div class="brand-icon">C</div>
+        <div><h2>CampusOS</h2><span>STUDENT INTELLIGENCE</span></div>
+    </div>
+    <a class="back-link" href="student-home.html">← Back to Student Home</a>
+    <div class="side-heading">CAREER DEVELOPMENT</div>
+    <div class="side-info"><span class="online-dot"></span> Nexus AI Career & Placement Centre</div>
+    <a class="mode-side active" href="student-career-guidance.html">🚀 Career Guidance</a>
+    <a class="mode-side" href="student-placement-preparation.html">🎓 Placement Preparation</a>
+    <a class="mode-side" href="student-ai.html">✦ AI Assistant</a>
+    <div class="sidebar-bottom"><a href="student-home.html">⌂ Student Dashboard</a></div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open navigation">☰</button>
+    <div>
+        <h3>Career & Placement Centre</h3>
+        <span class="status"><span class="online-dot"></span> Your personal career development workspace</span>
+    </div>
+    <div class="top-avatar">CG</div>
+</header>
+
+<section class="smart-planner-view career-guidance-view">
+    <div class="planner-heading">
+        <span class="eyebrow">CAMPUSOS · NEXUS AI CAREER CENTRE</span>
+        <h1>Build Your <span>Future Career</span></h1>
+        <p>Explore career paths, develop industry skills, prepare for interviews and track your placement journey in one place.</p>
+    </div>
+
+    <nav class="career-tabs" id="careerTabs" aria-label="Career development sections">
+        <button class="career-tab active" type="button" data-tab="career" aria-pressed="true"><span>🧭</span><b>Career Roadmap</b></button>
+        <button class="career-tab" type="button" data-tab="skills" aria-pressed="false"><span>🛠️</span><b>Skill Development</b></button>
+        <button class="career-tab" type="button" data-tab="resume" aria-pressed="false"><span>📄</span><b>Resume Builder</b></button>
+        <button class="career-tab" type="button" data-tab="interviews" aria-pressed="false"><span>🎤</span><b>Interview Prep</b></button>
+        <button class="career-tab" type="button" data-tab="companies" aria-pressed="false"><span>🏢</span><b>Company Prep</b></button>
+        <button class="career-tab" type="button" data-tab="tracker" aria-pressed="false"><span>📈</span><b>Placement Tracker</b></button>
+    </nav>
+
+    <div class="career-section active" id="section-career" data-section="career">
+        <div class="section-heading">
+            <span class="section-kicker">01 · PERSONAL CAREER PLANNING</span>
+            <h2>🧭 Your Career Roadmap</h2>
+            <p>Tell Nexus AI about your goals and receive a practical learning and placement roadmap.</p>
+        </div>
+        <div class="planner-input-card career-input-card">
+            <h3>🎯 Your career profile</h3>
+            <label for="careerTarget">Target career path</label>
+            <select id="careerTarget">
+                <option value="Cloud Computing and DevOps">Cloud Computing & DevOps</option>
+                <option value="Artificial Intelligence and Machine Learning">AI & Machine Learning</option>
+                <option value="Full Stack Development">Full Stack Development</option>
+                <option value="Cybersecurity">Cybersecurity</option>
+                <option value="Data Science and Analytics">Data Science & Analytics</option>
+                <option value="Other or undecided">Explore careers / Not decided</option>
+            </select>
+            <label for="careerYear">Current engineering year</label>
+            <select id="careerYear">
+                <option value="1st year">1st Year</option>
+                <option value="2nd year">2nd Year</option>
+                <option value="3rd year">3rd Year</option>
+                <option value="4th year">4th Year</option>
+            </select>
+            <label for="careerSkills">Your current skills (optional)</label>
+            <textarea id="careerSkills" rows="3" maxlength="1000" placeholder="Example: C programming, Python basics, HTML, CSS, Git..."></textarea>
+            <label for="careerWeeklyHours">Hours available for career preparation per week</label>
+            <input type="number" id="careerWeeklyHours" min="1" max="60" value="10">
+            <label for="careerGoal">Career goal or interests (optional)</label>
+            <textarea id="careerGoal" rows="3" maxlength="1000" placeholder="Example: Explore internships, improve technical skills, build projects..."></textarea>
+            <button type="button" id="generateCareerPlanBtn">✦ Generate my career roadmap</button>
+            <p id="careerGuidanceStatus" role="status" aria-live="polite"></p>
+        </div>
+        <div class="planner-result-card" id="careerGuidanceResult" hidden>
+            <h3>🚀 Your personalised career roadmap</h3>
+            <div id="careerGuidanceAnswer"></div>
+        </div>
+    </div>
+
+    <div class="career-section" id="section-skills" data-section="skills" hidden>
+        <div class="section-heading">
+            <span class="section-kicker">02 · LEARN AND BUILD</span>
+            <h2>🛠️ Skill Development Centre</h2>
+            <p>Build strong foundations first, then choose a specialisation and practise through projects.</p>
+        </div>
+        <div class="career-card-grid">
+            <article class="career-info-card">
+                <div class="career-card-icon">💻</div>
+                <h3>Programming & DSA</h3>
+                <p>Develop coding fundamentals and problem-solving skills for technical assessments.</p>
+                <ul><li>C, C++ and Python fundamentals</li><li>Variables, loops, functions and recursion</li><li>Arrays, strings, stacks and queues</li><li>Linked lists, trees and algorithms</li></ul>
+                <span class="career-level">FOUNDATION PATH</span>
+            </article>
+            <article class="career-info-card">
+                <div class="career-card-icon">☁️</div>
+                <h3>Cloud Computing & DevOps</h3>
+                <p>Learn how applications are built, deployed, operated and monitored.</p>
+                <ul><li>Linux and command-line basics</li><li>Git and GitHub workflows</li><li>Networking and cloud fundamentals</li><li>Docker and CI/CD concepts</li><li>Cloud deployment and monitoring</li></ul>
+                <span class="career-level">SPECIALISATION PATH</span>
+            </article>
+            <article class="career-info-card">
+                <div class="career-card-icon">🤖</div>
+                <h3>AI & Machine Learning</h3>
+                <p>Build the mathematics, programming and data skills needed to explore AI.</p>
+                <ul><li>Python programming</li><li>Statistics and linear algebra basics</li><li>Data handling and visualisation</li><li>Machine learning fundamentals</li><li>Model evaluation and responsible AI</li></ul>
+                <span class="career-level">SPECIALISATION PATH</span>
+            </article>
+            <article class="career-info-card">
+                <div class="career-card-icon">🌐</div>
+                <h3>Full Stack Development</h3>
+                <p>Learn to create complete web applications from interface to database.</p>
+                <ul><li>HTML, CSS and JavaScript</li><li>Frontend frameworks</li><li>Backend APIs and authentication</li><li>Databases and SQL</li><li>Testing and deployment</li></ul>
+                <span class="career-level">DEVELOPMENT PATH</span>
+            </article>
+        </div>
+        <div class="career-panel">
+            <h3>🚀 Practical project ladder</h3>
+            <div class="career-project-list">
+                <div><b>Beginner</b><span>Personal portfolio website or command-line utility</span></div>
+                <div><b>Intermediate</b><span>Task manager with database and authentication</span></div>
+                <div><b>Advanced</b><span>Deploy a full-stack application with CI/CD and monitoring</span></div>
+            </div>
+            <p class="career-note">Choose one learning path at a time. Complete small projects and document your work on GitHub.</p>
+        </div>
+    </div>
+
+    <div class="career-section" id="section-resume" data-section="resume" hidden>
+        <div class="section-heading">
+            <span class="section-kicker">03 · PROFESSIONAL PROFILE</span>
+            <h2>📄 Student Resume Builder</h2>
+            <p>Enter your details to create a simple resume preview. Your entries stay in this page while you switch tabs.</p>
+        </div>
+        <div class="resume-layout">
+            <div class="planner-input-card resume-form">
+                <h3>✍️ Resume details</h3>
+                <label for="resumeName">Full name</label><input id="resumeName" type="text" maxlength="100" placeholder="Your full name">
+                <label for="resumeEmail">Email address</label><input id="resumeEmail" type="email" maxlength="150" placeholder="you@example.com">
+                <label for="resumePhone">Phone number</label><input id="resumePhone" type="tel" maxlength="25" placeholder="Your contact number">
+                <label for="resumeLocation">Location</label><input id="resumeLocation" type="text" maxlength="100" placeholder="City, State">
+                <label for="resumeSummary">Career objective / summary</label><textarea id="resumeSummary" rows="3" maxlength="800" placeholder="Write a short professional introduction..."></textarea>
+                <label for="resumeEducation">Education</label><textarea id="resumeEducation" rows="3" maxlength="800" placeholder="Degree, college, year, CGPA..."></textarea>
+                <label for="resumeSkills">Technical skills</label><textarea id="resumeSkills" rows="3" maxlength="800" placeholder="Programming languages, tools and technologies..."></textarea>
+                <label for="resumeProjects">Projects</label><textarea id="resumeProjects" rows="4" maxlength="1200" placeholder="Project name, what you built and technologies used..."></textarea>
+                <label for="resumeLinks">GitHub / LinkedIn / Portfolio links</label><textarea id="resumeLinks" rows="2" maxlength="500" placeholder="Add your profile links..."></textarea>
+                <button type="button" id="updateResumePreview" class="career-primary-btn">Update resume preview</button>
+                <button type="button" id="printResumeBtn" class="career-secondary-btn">Print / Save as PDF</button>
+                <p id="resumeStatus" role="status" aria-live="polite"></p>
+            </div>
+            <div class="resume-preview-wrap">
+                <div class="resume-preview" id="resumePreview">
+                    <h2 id="previewName">Your Name</h2>
+                    <p id="previewContact">Email · Phone · Location</p>
+                    <hr>
+                    <h3>PROFILE</h3><p id="previewSummary">Your career summary will appear here.</p>
+                    <h3>EDUCATION</h3><p id="previewEducation">Your education details will appear here.</p>
+                    <h3>TECHNICAL SKILLS</h3><p id="previewSkills">Your skills will appear here.</p>
+                    <h3>PROJECTS</h3><p id="previewProjects">Your projects will appear here.</p>
+                    <h3>PROFILES</h3><p id="previewLinks">Your professional links will appear here.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="career-section" id="section-interviews" data-section="interviews" hidden>
+        <div class="section-heading">
+            <span class="section-kicker">04 · COMMUNICATION AND CONFIDENCE</span>
+            <h2>🎤 Interview Preparation Centre</h2>
+            <p>Prepare for technical and HR interviews with structured topics and practice questions.</p>
+        </div>
+        <div class="career-card-grid">
+            <article class="career-info-card">
+                <div class="career-card-icon">⚙️</div><h3>Technical Interview Roadmap</h3>
+                <ul><li>Object-oriented programming</li><li>DBMS, database design and SQL</li><li>Operating systems</li><li>Computer networks</li><li>Programming and problem-solving</li><li>Project explanation and mock interviews</li></ul>
+                <span class="career-level">TECHNICAL ROUND</span>
+            </article>
+            <article class="career-info-card">
+                <div class="career-card-icon">🤝</div><h3>HR Interview Roadmap</h3>
+                <ul><li>Prepare a clear self-introduction</li><li>Strengths, weaknesses and career goals</li><li>Why should we hire you?</li><li>Teamwork and problem-solving examples</li><li>Situational and behavioural questions</li><li>Mock HR interviews and communication</li></ul>
+                <span class="career-level">HR ROUND</span>
+            </article>
+        </div>
+        <div class="career-panel">
+            <h3>💬 Practice questions</h3>
+            <div class="interview-question"><b>Technical:</b> Explain the four main principles of object-oriented programming.</div>
+            <div class="interview-question"><b>Technical:</b> What is the difference between a process and a thread?</div>
+            <div class="interview-question"><b>Technical:</b> Explain your most challenging project and your contribution.</div>
+            <div class="interview-question"><b>HR:</b> Tell me about yourself.</div>
+            <div class="interview-question"><b>HR:</b> Describe a time you solved a difficult problem with a team.</div>
+            <div class="interview-question"><b>HR:</b> What skills would you like to improve?</div>
+            <label for="interviewPractice">Your practice answer</label>
+            <textarea id="interviewPractice" rows="5" maxlength="3000" placeholder="Write your answer here and practise explaining it aloud..."></textarea>
+            <p class="career-note">Tip: Use clear examples, explain your reasoning and practise speaking naturally. Do not memorise answers word for word.</p>
+        </div>
+    </div>
+
+    <div class="career-section" id="section-companies" data-section="companies" hidden>
+        <div class="section-heading">
+            <span class="section-kicker">05 · INDUSTRY AND RECRUITMENT READINESS</span>
+            <h2>🏢 Company Preparation Centre</h2>
+            <p>Research employers, understand job descriptions and organise your preparation before applying.</p>
+        </div>
+        <div class="career-card-grid">
+            <article class="career-info-card"><div class="career-card-icon">🔍</div><h3>Company Research</h3><ul><li>Understand the company's products and services</li><li>Read its official careers page</li><li>Explore teams and entry-level roles</li><li>Review recent company announcements</li></ul></article>
+            <article class="career-info-card"><div class="career-card-icon">📋</div><h3>Role Analysis</h3><ul><li>Read the job description carefully</li><li>Identify required and preferred skills</li><li>Compare requirements with your skills</li><li>Prepare relevant project examples</li></ul></article>
+            <article class="career-info-card"><div class="career-card-icon">🧩</div><h3>Selection Preparation</h3><ul><li>Practise aptitude and reasoning</li><li>Strengthen coding fundamentals</li><li>Revise relevant CS subjects</li><li>Prepare technical and HR answers</li></ul></article>
+            <article class="career-info-card"><div class="career-card-icon">📁</div><h3>Application Readiness</h3><ul><li>Keep your resume updated</li><li>Organise GitHub repositories</li><li>Prepare a project demonstration</li><li>Track applications and follow-ups</li></ul></article>
+        </div>
+        <div class="career-panel">
+            <h3>✅ Company research checklist</h3>
+            <label class="career-check"><input type="checkbox"> I have read the official company website.</label>
+            <label class="career-check"><input type="checkbox"> I understand the role and its responsibilities.</label>
+            <label class="career-check"><input type="checkbox"> I have identified the skills mentioned in the job description.</label>
+            <label class="career-check"><input type="checkbox"> I have selected relevant projects to discuss.</label>
+            <label class="career-check"><input type="checkbox"> I have revised topics relevant to the role.</label>
+            <label class="career-check"><input type="checkbox"> I have checked the official application instructions.</label>
+            <p class="career-note">Recruitment stages and eligibility vary by employer, role and hiring cycle. Always verify details through the company's official careers page or placement office.</p>
+        </div>
+    </div>
+
+    <div class="career-section" id="section-tracker" data-section="tracker" hidden>
+        <div class="section-heading">
+            <span class="section-kicker">06 · YOUR CONSISTENCY DASHBOARD</span>
+            <h2>📈 Placement Progress Tracker</h2>
+            <p>Track your learning across aptitude, coding, technical interviews, HR and resume preparation.</p>
+        </div>
+        <div class="placement-overview career-placement-overview">
+            <div class="placement-stat"><span>OVERALL PLACEMENT PROGRESS</span><strong id="careerTrackerPercentage">0%</strong></div>
+            <div class="placement-progress-track"><div id="careerTrackerProgressBar"></div></div>
+            <p id="careerTrackerCompleted">0 / 20 completed</p>
+        </div>
+        <div id="careerTrackerContent" class="career-tracker-grid"></div>
+        <div class="career-panel">
+            <h3>🎯 Keep moving forward</h3>
+            <p>Your progress uses the existing CampusOS placement tracker storage on this device.</p>
+            <button type="button" id="careerResetProgress" class="career-secondary-btn">Reset all placement progress</button>
+            <p id="careerTrackerStatus" role="status" aria-live="polite"></p>
+        </div>
+    </div>
+</section>
+</main>
+</div>
+<script src="student-career-guidance.js"></script>
+</body>
+</html>
