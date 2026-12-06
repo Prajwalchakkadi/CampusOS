@@ -1,0 +1,54 @@
+name: CampusOS Cloud Health Monitor
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  health-check:
+    name: Check Live CampusOS Backend
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Verify backend health
+        env:
+          HEALTH_URL: https://campusos-backend-be2r.onrender.com/api/health
+        shell: bash
+        run: |
+          set -u
+
+          for attempt in 1 2 3; do
+            echo "Health check attempt $attempt of 3"
+
+            status=$(curl --silent --show-error --location \
+              --max-time 120 \
+              --output /tmp/campusos-health.json \
+              --write-out '%{http_code}' \
+              "$HEALTH_URL" || true)
+
+            if [ "$status" = "200" ] && node -e '
+              const fs = require("fs");
+              const data = JSON.parse(fs.readFileSync("/tmp/campusos-health.json", "utf8"));
+              if (data.success !== true || data.message !== "CampusOS Backend is running!") {
+                process.exit(1);
+              }
+            ' 2>/dev/null; then
+              echo "SUCCESS: CampusOS backend is healthy."
+              cat /tmp/campusos-health.json
+              exit 0
+            fi
+
+            echo "Health check failed. HTTP status: ${status:-unknown}"
+
+            if [ "$attempt" -lt 3 ]; then
+              sleep 15
+            fi
+          done
+
+          echo "::error::CampusOS backend health check failed after 3 attempts."
+          exit 1
