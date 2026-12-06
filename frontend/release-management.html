@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusOS | Release Management</title>
+    <link rel="stylesheet" href="release-management.css">
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <p class="eyebrow">CAMPUSOS DEPLOYHUB</p>
+            <h1>Release Management</h1>
+            <p class="subtitle">Docker builds, CI validation and software releases</p>
+        </div>
+        <a class="back-link" href="admin.html">← Admin Dashboard</a>
+    </header>
+
+    <main class="dashboard">
+        <section id="accessMessage" class="notice" role="status">
+            Verifying administrator access...
+        </section>
+
+        <div id="dashboardContent" hidden>
+            <section class="toolbar">
+                <div>
+                    <h2>Release Overview</h2>
+                    <p>Live information from CampusOS GitHub workflows and repository</p>
+                </div>
+                <button id="refreshButton" type="button">↻ Refresh</button>
+            </section>
+
+            <section class="metrics">
+                <article class="metric-card">
+                    <span class="metric-label">Docker Workflow Runs</span>
+                    <strong id="dockerCount" class="metric-value">—</strong>
+                    <span class="metric-detail">Recent build and publish runs</span>
+                </article>
+                <article class="metric-card">
+                    <span class="metric-label">Backend CI Runs</span>
+                    <strong id="backendCount" class="metric-value">—</strong>
+                    <span class="metric-detail">Recent backend validation runs</span>
+                </article>
+                <article class="metric-card">
+                    <span class="metric-label">Published Releases</span>
+                    <strong id="releaseCount" class="metric-value">—</strong>
+                    <span class="metric-detail">GitHub published releases</span>
+                </article>
+                <article class="metric-card">
+                    <span class="metric-label">Repository Tags</span>
+                    <strong id="tagCount" class="metric-value">—</strong>
+                    <span class="metric-detail">Git version tags</span>
+                </article>
+            </section>
+
+            <section class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Latest Successful Docker Image Publish</h2>
+                        <p>Most recent successful container workflow run</p>
+                    </div>
+                    <a href="https://github.com/Prajwalchakkadi/CampusOS/actions/workflows/campusos-container-ci.yml"
+                       target="_blank" rel="noopener noreferrer">Open workflow ↗</a>
+                </div>
+                <p id="latestDocker" class="result-message" aria-live="polite">
+                    Loading latest Docker build...
+                </p>
+                <p class="footnote">
+                    A successful workflow confirms image publishing completed.
+                    It does not independently confirm which image is currently running on Render.
+                </p>
+            </section>
+
+            <section class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Docker Build & Publish History</h2>
+                        <p>Recent container build and registry publishing workflow runs</p>
+                    </div>
+                </div>
+                <p id="dockerMessage" class="result-message" aria-live="polite">Loading...</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Run</th><th>Status</th><th>Branch</th><th>Commit</th><th>Started</th><th>Details</th></tr>
+                        </thead>
+                        <tbody id="dockerRows"><tr><td colspan="6">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Backend CI Validation History</h2>
+                        <p>Dependency installation and JavaScript syntax validation</p>
+                    </div>
+                </div>
+                <p id="backendMessage" class="result-message" aria-live="polite">Loading...</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Run</th><th>Status</th><th>Branch</th><th>Commit</th><th>Started</th><th>Details</th></tr>
+                        </thead>
+                        <tbody id="backendRows"><tr><td colspan="6">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Published Releases</h2>
+                        <p>Versioned GitHub releases for CampusOS</p>
+                    </div>
+                    <a href="https://github.com/Prajwalchakkadi/CampusOS/releases/new"
+                       target="_blank" rel="noopener noreferrer">Create GitHub release ↗</a>
+                </div>
+                <p id="releaseMessage" class="result-message" aria-live="polite">Loading releases...</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Version / Tag</th><th>Release Name</th><th>Published</th><th>Type</th><th>Details</th></tr></thead>
+                        <tbody id="releaseRows"><tr><td colspan="5">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Git Repository Tags</h2>
+                        <p>Tags can exist independently of published GitHub releases</p>
+                    </div>
+                    <a href="https://github.com/Prajwalchakkadi/CampusOS/tags"
+                       target="_blank" rel="noopener noreferrer">Open tags ↗</a>
+                </div>
+                <p id="tagMessage" class="result-message" aria-live="polite">Loading tags...</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Tag</th><th>Commit</th><th>Details</th></tr></thead>
+                        <tbody id="tagRows"><tr><td colspan="3">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <footer>
+                CampusOS DeployHub · Data is retrieved from the public GitHub repository API.
+            </footer>
+        </div>
+    </main>
+
+    <script type="module" src="release-management.js"></script>
+</body>
+</html>
