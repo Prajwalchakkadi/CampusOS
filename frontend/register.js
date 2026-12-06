@@ -1,31 +1,53 @@
-
 import { db } from "./firebase.js";
-
 import {
-  collection,
-  doc,
-  setDoc,
-  serverTimestamp
+  collection, doc, setDoc, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-const form = document.querySelector("form");
+const form = document.getElementById("registrationForm");
 const message = document.getElementById("message");
+const courseSelect = document.getElementById("courseName");
+const semesterSelect = document.getElementById("semester");
+const classInput = document.getElementById("className");
 
-if (!form) {
-  console.error("Registration form not found.");
+function getValue(data, name) {
+  return String(data.get(name) || "").trim();
 }
 
-function getValue(data, ...names) {
-  for (const name of names) {
-    const value = data.get(name);
-    if (value !== null && String(value).trim() !== "") {
-      return String(value).trim();
-    }
+function updateAcademicFields() {
+  const isMBA = courseSelect.value === "MBA";
+  const totalSemesters = isMBA ? 4 : 8;
+
+  semesterSelect.innerHTML =
+    '<option value="">Select semester</option>';
+
+  for (let i = 1; i <= totalSemesters; i++) {
+    const option = document.createElement("option");
+    option.value = String(i);
+    option.textContent = "Semester " + i;
+    semesterSelect.appendChild(option);
   }
-  return "";
+
+  classInput.value = "";
 }
 
-form?.addEventListener("submit", async (event) => {
+function updateClassYear() {
+  const semester = Number(semesterSelect.value);
+
+  if (!semester) {
+    classInput.value = "";
+    return;
+  }
+
+  const yearNumber = Math.ceil(semester / 2);
+  const yearNames = ["", "1st Year", "2nd Year", "3rd Year", "4th Year"];
+
+  classInput.value = yearNames[yearNumber] || "";
+}
+
+courseSelect.addEventListener("change", updateAcademicFields);
+semesterSelect.addEventListener("change", updateClassYear);
+
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   if (!form.checkValidity()) {
@@ -36,10 +58,9 @@ form?.addEventListener("submit", async (event) => {
   const button = form.querySelector('button[type="submit"]');
   const data = new FormData(form);
 
-  const studentPhone = getValue(data, "phone", "studentPhone");
+  const studentPhone = getValue(data, "phone");
   const fatherPhone = getValue(data, "fatherPhone");
   const motherPhone = getValue(data, "motherPhone");
-
   const phonePattern = /^[0-9]{10}$/;
 
   if (
@@ -51,63 +72,85 @@ form?.addEventListener("submit", async (event) => {
     return;
   }
 
-  const dob = getValue(data, "dob", "dateOfBirth");
+  const dob = getValue(data, "dob");
+  const dateOfJoining = getValue(data, "dateOfJoining");
+  const today = new Date().toISOString().slice(0, 10);
 
-  if (dob && new Date(dob) > new Date()) {
+  if (dob > today) {
     message.textContent = "Date of birth cannot be in the future.";
     return;
   }
 
-  const studentEmail = getValue(data, "email", "studentEmail").toLowerCase();
+  if (dateOfJoining > today) {
+    message.textContent = "Date of joining cannot be in the future.";
+    return;
+  }
 
-  if (!studentEmail) {
-    message.textContent = "Please enter the student email address.";
+  if (dateOfJoining < dob) {
+    message.textContent = "Date of joining cannot be before date of birth.";
+    return;
+  }
+
+  if (!getValue(data, "courseName") || !getValue(data, "semester")) {
+    message.textContent = "Select your course and semester.";
     return;
   }
 
   const application = {
-    studentName: getValue(data, "studentName", "fullName"),
+    studentName: getValue(data, "studentName"),
     fatherName: getValue(data, "fatherName"),
     motherName: getValue(data, "motherName"),
-    dob: dob,
+    dob,
     gender: getValue(data, "gender"),
     caste: getValue(data, "caste"),
+
+    collegeName: getValue(data, "collegeName"),
+    courseName: getValue(data, "courseName"),
+    semester: getValue(data, "semester"),
+    className: getValue(data, "className"),
+    section: getValue(data, "section"),
+    dateOfJoining,
+
     registrationNumber: getValue(data, "registrationNumber"),
-    email: studentEmail,
+    email: getValue(data, "email").toLowerCase(),
     phone: studentPhone,
-    fatherPhone: fatherPhone,
-    motherPhone: motherPhone,
+
+    fatherPhone,
+    motherPhone,
+    fatherOccupation: getValue(data, "fatherOccupation"),
+    motherOccupation: getValue(data, "motherOccupation"),
     parentEmail: getValue(data, "parentEmail").toLowerCase(),
-    village: getValue(data, "village", "nativeVillage"),
-    accommodation: getValue(data, "accommodation", "accommodationType"),
+
+    village: getValue(data, "village"),
+    accommodation: getValue(data, "accommodation"),
+
     status: "pending",
     credentialStatus: "not_issued",
     createdAt: serverTimestamp()
   };
 
   try {
-    if (button) button.disabled = true;
-
+    button.disabled = true;
     message.textContent = "Submitting your application...";
 
     const applicationRef = doc(collection(db, "pendingRegistrations"));
-
     await setDoc(applicationRef, application);
 
     message.textContent =
-      "Application submitted successfully! Your application ID is: " +
+      "Application submitted successfully! Application ID: " +
       applicationRef.id +
-      ". Wait for college admin approval.";
+      ". Wait for college administrator approval.";
 
     form.reset();
+    semesterSelect.innerHTML =
+      '<option value="">Select course first</option>';
+    classInput.value = "";
 
   } catch (error) {
     console.error("Registration error:", error);
-
     message.textContent =
       "Registration failed: " + (error.code || error.message);
   } finally {
-    if (button) button.disabled = false;
+    button.disabled = false;
   }
 });
-

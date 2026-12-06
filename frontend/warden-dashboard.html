@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#047857">
+    <title>Main Hostel Warden | CampusOS</title>
+    <link rel="stylesheet" href="warden-dashboard.css">
+</head>
+<body>
+<div class="dashboard-layout">
+    <aside class="sidebar">
+        <a href="index.html" class="brand">Campus<span>OS</span></a>
+        <div class="sidebar-label">HOSTEL MANAGEMENT</div>
+
+        <nav class="side-nav" aria-label="Hostel navigation">
+            <button class="nav-item active" data-section="overview-section">🏠 Overview</button>
+            <button class="nav-item" data-section="rooms-section">🏢 Hostel Rooms</button>
+            <button class="nav-item" data-section="applications-section">📩 Student Applications</button>
+            <button class="nav-item" data-section="allocations-section">🛏️ Room Allocations</button>
+            <button class="nav-item" data-section="complaints-section">📝 Complaints</button>
+            <button class="nav-item" data-section="leaves-section">🎫 Outing Register</button>
+            <button class="nav-item" data-section="notices-section">📢 Hostel Notices</button>
+            <button class="nav-item" data-section="profile-section">👤 My Profile</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="staff-mini">
+                <span class="staff-avatar">🏨</span>
+                <div>
+                    <strong id="sidebarWardenName">Main Hostel Warden</strong>
+                    <small>Main Hostel Warden</small>
+                </div>
+            </div>
+            <button type="button" id="wardenLogoutButton" class="logout-button">↪ Sign Out</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">CAMPUSOS / HOSTEL MANAGEMENT</p>
+                <h1 id="pageHeading">Hostel Overview</h1>
+            </div>
+            <div class="topbar-right">
+                <span class="live-indicator">● Secure Workspace</span>
+                <span class="top-avatar">🏨</span>
+            </div>
+        </header>
+
+        <section id="overview-section" class="dashboard-section">
+            <div class="welcome-banner">
+                <div>
+                    <span class="banner-tag">HOSTEL OPERATIONS</span>
+                    <h2>Welcome, <span id="welcomeWardenName">Warden</span>!</h2>
+                    <p>Manage hostel operations and student accommodation from one workspace.</p>
+                </div>
+                <div class="banner-icon" aria-hidden="true">🏨</div>
+            </div>
+
+            <div class="stats-grid">
+                <article class="stat-card"><span>🏢</span><p>Total Rooms</p><strong id="totalHostelRooms">—</strong></article>
+                <article class="stat-card"><span>🛏️</span><p>Available Beds</p><strong id="availableHostelBeds">—</strong></article>
+                <article class="stat-card"><span>📩</span><p>Pending Applications</p><strong id="pendingHostelApplications">—</strong></article>
+                <article class="stat-card"><span>📝</span><p>Open Complaints</p><strong id="openHostelComplaints">—</strong></article>
+            </div>
+
+            <section class="content-card">
+                <span class="eyebrow">MANAGEMENT WORKSPACE</span>
+                <h2>Main Hostel Warden Portal</h2>
+                <p id="dashboardStatus" role="status">Verifying your Warden account...</p>
+                <p class="notice">Hostel management operations will become available as their secure backend services are connected.</p>
+            </section>
+        </section>
+
+        <section id="rooms-section" class="dashboard-section" hidden>
+            <div class="section-intro">
+                <h2>Hostel Rooms</h2>
+                <p>Create rooms, manage bed capacity and monitor hostel availability.</p>
+            </div>
+
+            <section class="content-card room-form-card">
+                <h2>➕ Add New Room</h2>
+                <form id="addHostelRoomForm" class="room-form">
+                    <div class="room-form-grid">
+                        <label>Hostel Block
+                            <input type="text" id="roomBlock" maxlength="60" placeholder="Example: Block A" required>
+                        </label>
+                        <label>Room Number
+                            <input type="text" id="roomNumber" maxlength="30" placeholder="Example: A-101" required>
+                        </label>
+                        <label>Floor
+                            <input type="number" id="roomFloor" min="0" max="100" value="0" required>
+                        </label>
+                        <label>Bed Capacity
+                            <input type="number" id="roomCapacity" min="1" max="100" placeholder="Example: 4" required>
+                        </label>
+                    </div>
+                    <button type="submit" id="addRoomButton" class="room-primary-button">Create Room</button>
+                    <p id="roomFormMessage" class="room-message" role="status"></p>
+                </form>
+            </section>
+
+            <section class="content-card room-inventory-card">
+                <div class="room-inventory-heading">
+                    <div>
+                        <h2>Room Inventory</h2>
+                        <p>Live room records from the hostel database.</p>
+                    </div>
+                    <button type="button" id="refreshRoomsButton" class="room-secondary-button">↻ Refresh</button>
+                </div>
+                <p id="roomsLoadingMessage" class="room-message" role="status">Loading room inventory...</p>
+                <div class="room-table-wrap">
+                    <table class="room-table">
+                        <thead>
+                            <tr>
+                                <th>Block</th><th>Room</th><th>Floor</th><th>Capacity</th>
+                                <th>Occupied</th><th>Available</th><th>Status</th><th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="hostelRoomsTableBody">
+                            <tr><td colspan="8">Loading rooms...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </section>
+        </section>
+
+        <section id="applications-section" class="dashboard-section" hidden>
+            <div class="section-intro">
+                <h2>Student Applications</h2>
+                <p>Review hostel accommodation requests and record your decisions.</p>
+            </div>
+
+            <section class="content-card">
+                <div class="application-toolbar">
+                    <div>
+                        <h3>Hostel Accommodation Requests</h3>
+                        <p id="applicationsSummary">Loading applications...</p>
+                    </div>
+                    <button type="button" class="room-secondary-button" id="refreshApplicationsButton">
+                        ↻ Refresh
+                    </button>
+                </div>
+
+                <div class="application-filters">
+                    <label for="applicationStatusFilter">Filter applications</label>
+                    <select id="applicationStatusFilter">
+                        <option value="all">All applications</option>
+                        <option value="pending" selected>Pending</option>
+                        <option value="approved">Approved</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+                </div>
+
+                <p class="room-message" id="applicationsLoadingMessage" aria-live="polite">
+                    Loading applications...
+                </p>
+
+                <div class="room-table-wrap">
+                    <table class="room-table application-table">
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Registration No.</th>
+                                <th>Contact</th>
+                                <th>Reason</th>
+                                <th>Preferred Block</th>
+                                <th>Submitted</th>
+                                <th>Status</th>
+                                <th>Decision</th>
+                            </tr>
+                        </thead>
+                        <tbody id="hostelApplicationsTableBody">
+                            <tr><td colspan="8">Loading applications...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </section>
+
+        <section id="allocations-section" class="dashboard-section" hidden>
+            <div class="section-intro">
+                <h2>Room Allocations</h2>
+                <p>Assign approved students to available hostel rooms and manage their room assignments.</p>
+            </div>
+
+            <section class="content-card allocation-form-card">
+                <div class="application-toolbar">
+                    <div>
+                        <h3>Assign a Hostel Room</h3>
+                        <p>Only approved students and active rooms with available beds are eligible.</p>
+                    </div>
+                </div>
+
+                <form id="hostelAllocationForm" class="room-form">
+                    <div class="room-form-grid">
+                        <label>
+                            Approved Student
+                            <select id="allocationApplicationSelect" required>
+                                <option value="">Loading approved students...</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Available Hostel Room
+                            <select id="allocationRoomSelect" required>
+                                <option value="">Loading available rooms...</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <button type="submit" id="allocateRoomButton" class="room-primary-button">
+                        Allocate Room
+                    </button>
+                    <p id="allocationFormMessage" class="room-message" role="status"></p>
+                </form>
+            </section>
+
+            <section class="content-card allocation-history-card">
+                <div class="application-toolbar">
+                    <div>
+                        <h3>Room Allocation History</h3>
+                        <p id="allocationsSummary">Loading allocation records...</p>
+                    </div>
+                    <button type="button" class="room-secondary-button" id="refreshAllocationsButton">
+                        ↻ Refresh
+                    </button>
+                </div>
+
+                <p id="allocationsLoadingMessage" class="room-message" aria-live="polite">
+                    Loading room allocations...
+                </p>
+
+                <div class="room-table-wrap">
+                    <table class="room-table allocation-table">
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Registration No.</th>
+                                <th>Block</th>
+                                <th>Room</th>
+                                <th>Allocated On</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="hostelAllocationsTableBody">
+                            <tr><td colspan="7">Loading allocations...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </section>
+
+        <section id="complaints-section" class="dashboard-section" hidden>
+            <div class="section-intro">
+                <h2>Hostel Complaints</h2>
+                <p>Review student complaints, track progress and record resolutions.</p>
+            </div>
+
+            <div class="room-stats-grid" id="complaintsSummary">
+                <article class="room-stat-card">
+                    <span>Total Complaints</span>
+                    <strong id="totalHostelComplaints">0</strong>
+                </article>
+                <article class="room-stat-card">
+                    <span>Pending</span>
+                    <strong id="pendingHostelComplaints">0</strong>
+                </article>
+                <article class="room-stat-card">
+                    <span>In Progress</span>
+                    <strong id="progressHostelComplaints">0</strong>
+                </article>
+                <article class="room-stat-card">
+                    <span>Resolved</span>
+                    <strong id="resolvedHostelComplaints">0</strong>
+                </article>
+            </div>
+
+            <section class="content-card application-history-card">
+                <div class="application-toolbar">
+                    <div>
+                        <h3>Student Complaint Records</h3>
+                        <p>View complaint details and update their status.</p>
+                    </div>
+                    <div class="application-toolbar-actions">
+                        <select id="complaintStatusFilter" aria-label="Filter complaints by status">
+                            <option value="all">All Complaints</option>
+                            <option value="pending" selected>Pending</option>
+                            <option value="in_progress">In Progress</option>
+                            <option value="resolved">Resolved</option>
+                        </select>
+                        <button type="button" id="refreshComplaintsButton" class="room-primary-button">Refresh</button>
+                    </div>
+                </div>
+
+                <p id="complaintsLoadingMessage">Loading hostel complaints...</p>
+
+                <div class="room-table-wrapper">
+                    <table class="room-table allocation-table">
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Registration No.</th>
+                                <th>Category</th>
+                                <th>Subject</th>
+                                <th>Submitted On</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="hostelComplaintsTableBody">
+                            <tr><td colspan="7">Loading complaints...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </section>
+
+        <section id="leaves-section" class="dashboard-section" hidden>
+            <div class="section-intro">
+                <h2>Hostel Outing Register</h2>
+                <p>Monitor student departures and GPS-verified hostel returns. This register is read-only.</p>
+            </div>
+
+            <div class="room-stats-grid" id="outingSummary">
+                <article class="room-stat-card">
+                    <span>Total Outings</span>
+                    <strong id="totalHostelOutings">0</strong>
+                </article>
+                <article class="room-stat-card">
+                    <span>Currently Outside</span>
+                    <strong id="outsideHostelOutings">0</strong>
+                </article>
+                <article class="room-stat-card">
+                    <span>Returned</span>
+                    <strong id="returnedHostelOutings">0</strong>
+                </article>
+            </div>
+
+            <section class="content-card application-history-card">
+                <div class="application-toolbar">
+                    <div>
+                        <h3>Student Outing Records</h3>
+                        <p>View pass details, departure information and actual GPS-verified return time.</p>
+                    </div>
+                    <div class="application-toolbar-actions">
+                        <select id="outingStatusFilter" aria-label="Filter outing records">
+                            <option value="all">All Outings</option>
+                            <option value="outside">Currently Outside</option>
+                            <option value="returned">Returned</option>
+                        </select>
+                        <button type="button" id="refreshOutingsButton" class="room-primary-button">Refresh</button>
+                    </div>
+                </div>
+
+                <p id="outingsLoadingMessage">Loading hostel outing records...</p>
+
+                <div class="room-table-wrapper">
+                    <table class="room-table allocation-table">
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Registration No.</th>
+                                <th>Room</th>
+                                <th>Outing Date</th>
+                                <th>Departure</th>
+                                <th>Destination / Reason</th>
+                                <th>Actual Return Date</th>
+                                <th>Actual Return Time</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="hostelOutingsTableBody">
+                            <tr><td colspan="9">Loading outing records...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </section>
+
+<section id="notices-section" class="dashboard-section" hidden>
+  <div class="section-intro">
+    <h2>Hostel Notices</h2>
+    <p>Create and publish announcements for hostel students.</p>
+  </div>
+
+  <section class="content-card">
+    <h3>Create Hostel Notice</h3>
+    <p>Save a draft first, then publish it when ready.</p>
+
+    <form id="hostelNoticeForm">
+      <div class="room-form-grid">
+        <label>
+          Notice title
+          <input id="hostelNoticeTitle" type="text" minlength="3"
+            maxlength="150" placeholder="Enter notice title" required>
+        </label>
+        <label>
+          Notice category
+          <select id="hostelNoticeCategory" required>
+            <option value="General">General</option>
+            <option value="Important">Important</option>
+            <option value="Emergency">Emergency</option>
+            <option value="Maintenance">Maintenance</option>
+            <option value="Rules">Rules</option>
+          </select>
+        </label>
+      </div>
+
+      <label for="hostelNoticeMessage">Notice message</label>
+      <textarea id="hostelNoticeMessage" rows="6" minlength="10"
+        maxlength="5000" placeholder="Write the hostel announcement..."
+        required></textarea>
+
+      <button id="saveHostelNoticeButton" type="submit"
+        class="room-primary-button">Save Draft</button>
+      <p id="hostelNoticeFormMessage" class="room-message" role="status"></p>
+    </form>
+  </section>
+
+  <section class="content-card">
+    <div class="application-toolbar">
+      <div>
+        <h3>Notice Management</h3>
+        <p id="hostelNoticesSummary">Your hostel notice records.</p>
+      </div>
+      <button type="button" id="refreshHostelNoticesButton"
+        class="room-secondary-button">↻ Refresh</button>
+    </div>
+
+    <p id="hostelNoticesLoadingMessage" class="room-message" role="status">
+      Loading hostel notices...
+    </p>
+    <div id="hostelNoticesList">
+      <p class="room-message">Loading notices...</p>
+    </div>
+  </section>
+</section>
+
+<section id="profile-section" class="dashboard-section" hidden>
+            <div class="section-intro"><h2>Warden Profile</h2></div>
+            <section class="content-card profile-card">
+                <div class="profile-symbol">🏨</div>
+                <h3 id="profileWardenName">Main Hostel Warden</h3>
+                <p id="profileWardenEmail">—</p>
+                <span class="role-label">Verified Main Hostel Warden</span>
+            </section>
+        </section>
+    </main>
+</div>
+<script type="module" src="warden-dashboard.js"></script>
+</body>
+</html>

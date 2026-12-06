@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hostel Complaints | CampusOS</title>
+  <link rel="stylesheet" href="student-hostel-complaints.css">
+</head>
+<body>
+  <header class="page-header">
+    <a href="student-home.html" class="back-link">← Student Dashboard</a>
+    <div>
+      <h1>Hostel Complaints</h1>
+      <p>Submit an issue and track updates from the Main Hostel Warden.</p>
+    </div>
+    <button id="logoutButton" class="logout-button" type="button">Logout</button>
+  </header>
+
+  <main class="page-container">
+    <div id="pageMessage" class="page-message" role="status" hidden></div>
+
+    <section class="content-card">
+      <div class="section-heading">
+        <div>
+          <h2>Submit a Complaint</h2>
+          <p>Provide accurate details so the Warden can review your concern.</p>
+        </div>
+      </div>
+
+      <form id="complaintForm">
+        <label for="complaintCategory">Complaint Category</label>
+        <select id="complaintCategory" required>
+          <option value="">Select a category</option>
+          <option value="Room Maintenance">Room Maintenance</option>
+          <option value="Cleanliness">Cleanliness</option>
+          <option value="Water Supply">Water Supply</option>
+          <option value="Electricity">Electricity</option>
+          <option value="Food and Mess">Food and Mess</option>
+          <option value="Safety and Security">Safety and Security</option>
+          <option value="Internet and Wi-Fi">Internet and Wi-Fi</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <label for="complaintSubject">Subject</label>
+        <input id="complaintSubject" type="text" minlength="5" maxlength="120"
+          placeholder="Briefly describe the issue" required>
+
+        <label for="complaintDescription">Complaint Description</label>
+        <textarea id="complaintDescription" rows="6" minlength="10" maxlength="2000"
+          placeholder="Explain the issue and where it occurred..." required></textarea>
+
+        <div class="form-footer">
+          <span id="formMessage" aria-live="polite"></span>
+          <button id="submitComplaintButton" type="submit">Submit Complaint</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="content-card">
+      <div class="section-heading history-heading">
+        <div>
+          <h2>My Complaint History</h2>
+          <p>View the latest status and remarks for your complaints.</p>
+        </div>
+        <button id="refreshComplaintsButton" class="secondary-button" type="button">Refresh</button>
+      </div>
+      <div id="complaintHistory" class="complaint-history">
+        <p class="loading-text">Loading your complaints...</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="student-hostel-complaints.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+private_samples/
+reports/
+__pycache__/
+*.pyc
+
+sample_manifest.json
+
+liveness/captures/
+liveness/*.jpg
+liveness/*.jpeg
+liveness/*.png

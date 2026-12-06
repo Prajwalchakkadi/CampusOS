@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#047857">
+    <title>Campus Location Sharing | CampusOS</title>
+    <link rel="stylesheet" href="campus-map-theme.css">
+    <link rel="stylesheet" href="student-campus-location-sharing.css">
+</head>
+<body>
+    <div class="sharing-page">
+        <header class="sharing-header">
+            <a href="student-home.html" class="back-link">← Student Dashboard</a>
+            <div>
+                <p class="eyebrow">CAMPUSOS STUDENT SERVICES</p>
+                <h1>Campus Location Sharing 📍</h1>
+                <p>Choose when to share your campus location.</p>
+            </div>
+        </header>
+
+        <main class="sharing-content">
+            <section class="sharing-hero">
+                <div>
+                    <p class="eyebrow">YOUR PRIVACY MATTERS</p>
+                    <h2>You control your location.</h2>
+                    <p>
+                        Location sharing is optional and disabled until you
+                        explicitly give permission.
+                    </p>
+                </div>
+                <div class="hero-icon">🛡️</div>
+            </section>
+
+            <section class="sharing-card">
+                <div class="status-heading">
+                    <div>
+                        <p class="eyebrow">SHARING STATUS</p>
+                        <h2 id="sharingStatus">Checking your status...</h2>
+                    </div>
+                    <span id="sharingBadge" class="status-badge">CHECKING</span>
+                </div>
+
+                <p id="statusDescription" class="muted">
+                    Loading your location-sharing settings.
+                </p>
+
+                <div class="privacy-details">
+                    <div class="privacy-item">
+                        <span>👨‍🏫</span>
+                        <div>
+                            <strong>Who can see your location?</strong>
+                            <p>Only teachers who have an active assignment with you.</p>
+                        </div>
+                    </div>
+
+                    <div class="privacy-item">
+                        <span>📡</span>
+                        <div>
+                            <strong>When is location shared?</strong>
+                            <p>Only while sharing is enabled and this page is open and visible.</p>
+                        </div>
+                    </div>
+
+                    <div class="privacy-item">
+                        <span>🗑️</span>
+                        <div>
+                            <strong>What happens when you revoke?</strong>
+                            <p>Your saved location is deleted from the sharing system.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <label class="consent-control">
+                    <input type="checkbox" id="locationConsent">
+                    <span>
+                        I voluntarily agree to share my latest GPS location
+                        with my assigned teachers. I understand that I can
+                        revoke this permission at any time.
+                    </span>
+                </label>
+
+                <div class="sharing-actions">
+                    <button id="enableSharingBtn" class="primary-button" disabled>
+                        Enable Location Sharing
+                    </button>
+                    <button id="revokeSharingBtn" class="danger-button" hidden>
+                        Revoke Permission
+                    </button>
+                </div>
+
+                <p id="actionMessage" class="action-message" role="status">
+                    Location sharing is optional.
+                </p>
+            </section>
+
+            <section class="gps-card">
+                <div class="gps-icon">📍</div>
+                <div>
+                    <p class="eyebrow">GPS CONNECTION</p>
+                    <h3 id="gpsStatus">GPS not started</h3>
+                    <p id="gpsDetails">
+                        GPS will be requested only after you enable sharing.
+                    </p>
+                </div>
+            </section>
+
+            <p class="privacy-note">
+                CampusOS does not use this feature for hidden background
+                tracking. Keep this page open to share updates. Closing or
+                hiding the page stops GPS updates.
+            </p>
+        </main>
+    </div>
+
+    <script src="student-campus-location-sharing.js"></script>
+</body>
+</html>

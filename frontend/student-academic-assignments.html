@@ -102,17 +102,21 @@
             <div class="instructions-box">
                 <h3>Teacher Instructions</h3>
                 <p id="submissionInstructions"></p>
+                <button type="button" id="downloadQuestionPdf">Download Question PDF</button>
             </div>
 
             <form id="submissionForm">
-                <label for="submissionText">Your answer / submission details</label>
+                <label for="submissionAnswerPdf">Your Answer PDF (required, maximum 10 MB)</label>
+                <input id="submissionAnswerPdf" type="file" accept=".pdf,application/pdf" required>
+
+                <label for="submissionText">Your answer / submission details (optional)</label>
                 <textarea id="submissionText" rows="7" maxlength="20000"
-                    placeholder="Write your answers or describe your completed work..." required></textarea>
+                    placeholder="Write your answers or describe your completed work..."></textarea>
 
                 <label for="attachmentUrl">Attachment link (optional)</label>
                 <input id="attachmentUrl" type="url" placeholder="https://...">
 
-                <p class="form-hint">If your work is stored online, paste its HTTPS sharing link here.</p>
+                <p class="form-hint">Upload your completed work as a PDF. You may also add written notes or an HTTPS sharing link.</p>
                 <button type="submit" id="submitAssignmentBtn">Submit Assignment</button>
                 <p id="submissionStatus" role="status"></p>
             </form>

@@ -105,6 +105,13 @@ function getActualRole(claims, selectedRole) {
         return "BusDriver";
     }
 
+    if (
+        selectedRole === "Warden" &&
+        claims.hostelWarden === true
+    ) {
+        return "Warden";
+    }
+
     const allowedRoles = [
         "Student",
         "Teacher",

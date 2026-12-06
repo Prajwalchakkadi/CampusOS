@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CampusOS MediaPipe Test</title>
+</head>
+<body>
+<h2>CampusOS Face Landmarker Test</h2>
+<p id="status">Initializing MediaPipe...</p>
+<script type="module">
+import { FaceLandmarker, FilesetResolver }
+from "./mediapipe/vision_bundle.mjs";
+
+const status = document.getElementById("status");
+
+async function initialize() {
+  try {
+    const vision = await FilesetResolver.forVisionTasks("./mediapipe/wasm");
+
+    const landmarker = await FaceLandmarker.createFromOptions(vision, {
+      baseOptions: {
+        modelAssetPath: "./mediapipe/face_landmarker.task",
+        delegate: "CPU"
+      },
+      runningMode: "VIDEO",
+      numFaces: 1,
+      outputFaceBlendshapes: true
+    });
+
+    status.textContent = "MEDIAPIPE INITIALIZATION: SUCCESS";
+    console.log("Face Landmarker initialized:", !!landmarker);
+  } catch (error) {
+    status.textContent = "INITIALIZATION FAILED: " + error.message;
+    console.error(error);
+  }
+}
+
+initialize();
+</script>
+</body>
+</html>

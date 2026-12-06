@@ -72,6 +72,23 @@ If you did not expect this email, please contact your college administrator.`
     });
 }
 
+// Separate Main Hostel Warden activation email.
+async function sendHostelWardenSetupEmail(email, link) {
+    return transporter.sendMail({
+        from: `"CampusOS Hostel Management" <${process.env.GMAIL_USER}>`,
+        to: email,
+        subject: "Activate your CampusOS Main Hostel Warden account",
+        text: `Your CampusOS Main Hostel Warden account has been created by the Main CampusOS Administrator.
+
+Open this secure link to set your password:
+${link}
+
+The Main Hostel Warden manages the entire CampusOS Hostel Management system.
+
+If you did not expect this email, please contact your college administrator.`
+    });
+}
+
 // Separate Bus Driver activation email.
 async function sendBusDriverSetupEmail(email, link) {
     return transporter.sendMail({
@@ -93,5 +110,6 @@ module.exports = {
     sendParentSetupEmail,
     sendLibraryAdminSetupEmail,
     sendBusAdminSetupEmail,
+    sendHostelWardenSetupEmail,
     sendBusDriverSetupEmail
 };

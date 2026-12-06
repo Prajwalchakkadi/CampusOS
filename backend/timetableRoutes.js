@@ -405,6 +405,148 @@ router.delete(
 );
 
 // ==========================================
+
+// ==========================================
+// TEACHER: VIEW OWN PUBLISHED TIMETABLE
+// ==========================================
+
+router.get(
+    "/teacher/timetable",
+    authenticate,
+    async (req, res) => {
+        try {
+            if (req.account.role !== "Teacher") {
+                return res.status(403).json({
+                    success: false,
+                    message: "Teacher access only."
+                });
+            }
+
+            const snapshot = await db
+                .collection(COLLECTION)
+                .where("published", "==", true)
+                .get();
+
+            const entries = snapshot.docs
+                .map(doc => ({
+                    id: doc.id,
+                    ...doc.data()
+                }))
+                .filter(entry =>
+                    entry.teacherUid === req.account.uid
+                );
+
+            entries.sort((a, b) => {
+                const dayDifference =
+                    VALID_DAYS.indexOf(a.day) -
+                    VALID_DAYS.indexOf(b.day);
+
+                return dayDifference ||
+                    a.startTime.localeCompare(b.startTime);
+            });
+
+            return res.json({
+                success: true,
+                entries
+            });
+
+        } catch (error) {
+            console.error("Teacher timetable error:", error);
+
+            return res.status(500).json({
+                success: false,
+                message: "Unable to load teacher timetable."
+            });
+        }
+    }
+);
+
+// ==========================================
+// TEACHER: VIEW ASSIGNED CLASS TIMETABLES
+// ==========================================
+
+router.get(
+    "/teacher/class-timetable",
+    authenticate,
+    async (req, res) => {
+        try {
+            if (req.account.role !== "Teacher") {
+                return res.status(403).json({
+                    success: false,
+                    message: "Teacher access only."
+                });
+            }
+
+            const assignmentSnapshot = await db
+                .collection("studentAssignments")
+                .where("teacherUid", "==", req.account.uid)
+                .where("status", "==", "active")
+                .get();
+
+            if (assignmentSnapshot.empty) {
+                return res.json({
+                    success: true,
+                    entries: [],
+                    message: "No active class assignments found."
+                });
+            }
+
+            const assignments = assignmentSnapshot.docs.map(doc => {
+                const data = doc.data();
+
+                return {
+                    className: String(data.className || "").toLowerCase(),
+                    section: String(data.section || "").toLowerCase(),
+                    semester: String(data.semester || "").toLowerCase()
+                };
+            });
+
+            const timetableSnapshot = await db
+                .collection(COLLECTION)
+                .where("published", "==", true)
+                .get();
+
+            const entries = timetableSnapshot.docs
+                .map(doc => ({
+                    id: doc.id,
+                    ...doc.data()
+                }))
+                .filter(entry =>
+                    assignments.some(assignment =>
+                        assignment.className ===
+                            String(entry.className || "").toLowerCase() &&
+                        assignment.section ===
+                            String(entry.section || "").toLowerCase() &&
+                        assignment.semester ===
+                            String(entry.semester || "").toLowerCase()
+                    )
+                );
+
+            entries.sort((a, b) => {
+                const dayDifference =
+                    VALID_DAYS.indexOf(a.day) -
+                    VALID_DAYS.indexOf(b.day);
+
+                return dayDifference ||
+                    a.startTime.localeCompare(b.startTime);
+            });
+
+            return res.json({
+                success: true,
+                entries
+            });
+
+        } catch (error) {
+            console.error("Teacher class timetable error:", error);
+
+            return res.status(500).json({
+                success: false,
+                message: "Unable to load assigned class timetables."
+            });
+        }
+    }
+);
+
 // STUDENT: VIEW OWN PUBLISHED TIMETABLE
 // ==========================================
 

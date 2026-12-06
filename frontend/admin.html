@@ -93,6 +93,45 @@
             <span>🚌</span><h3>Bus Admin Accounts</h3>
             <p>Create and manage separate Bus Admin logins.</p>
         </button>
+
+<button class="admin-module-card" data-panel="hostel-panel">
+    <span>🏢</span><h3>Hostel Management</h3>
+    <p>Create and manage the single Main Hostel Warden account.</p>
+</button>
+<button class="admin-module-card" data-panel="nexus-documents-panel">
+    <span>🧠</span><h3>Nexus AI Documents</h3>
+    <p>Upload and manage official campus knowledge documents.</p>
+</button>
+
+    </section>
+</section>
+
+
+<section id="nexus-documents-panel" class="admin-panel" hidden>
+    <button type="button" class="back-home">← Back to Home</button>
+
+    <section class="admin-section">
+        <h2>🧠 CAMPUSOS NEXUS AI – Document Management</h2>
+        <p>Upload campus documents for Main Admin review. New documents remain Pending until reviewed. Only Verified Official documents can support official campus-policy answers. Sample / Test documents are clearly labelled and never treated as official policy.</p>
+
+        <form id="nexusDocumentForm">
+            <label for="nexusDocumentFile">Select Campus Document</label>
+            <input type="file" id="nexusDocumentFile"
+                accept=".pdf,.txt,.md,application/pdf,text/plain,text/markdown"
+                required>
+            <p>Supported formats: PDF, TXT and Markdown. Maximum size: 1 MB.</p>
+            <button type="submit" id="nexusUploadButton">Upload and Index Document</button>
+        </form>
+
+        <p id="nexusUploadMessage" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="admin-section">
+        <h2>Campus Knowledge Documents</h2>
+        <button type="button" id="nexusRefreshDocuments">↻ Refresh Documents</button>
+        <div id="nexusDocumentList" aria-live="polite">
+            Select Refresh to load documents.
+        </div>
     </section>
 </section>
 
@@ -359,7 +398,27 @@
     </div>
 
     <div class="gps-admin-card">
-        <h3>📍 Classroom GPS Registration</h3>
+        <div class="gps-admin-card">
+<h3>🏢 College Office GPS Registration</h3>
+<p>Stand physically at the College Office before capturing its GPS location.</p>
+<div class="gps-capture-box">
+<h4>College Office GPS Reading</h4>
+<p id="staffOfficeGpsStatus" role="status" aria-live="polite">GPS has not been captured yet.</p>
+<p id="staffOfficeGpsCoordinates">Coordinates: Not available</p>
+<p id="staffOfficeGpsAccuracy">Accuracy: Not available</p>
+<button type="button" id="captureStaffOfficeGps">📍 Capture College Office GPS</button>
+</div>
+<div class="gps-radius-info">
+<strong>Teacher attendance radius: 50 metres</strong>
+<p>GPS accuracy must be 30 metres or better.</p>
+</div>
+<button type="button" id="saveStaffOfficeGps" disabled>Save College Office Location</button>
+<button type="button" id="refreshStaffOfficeGps">↻ Refresh Registered Location</button>
+<p id="staffOfficeGpsMessage" role="status" aria-live="polite"></p>
+<div id="staffOfficeGpsDetails" aria-live="polite">Loading registered College Office location...</div>
+</div>
+
+<h3>📍 Classroom GPS Registration</h3>
         <p>Stand inside the classroom before capturing its GPS coordinates.</p>
 
         <form id="classroomGpsForm">
@@ -629,6 +688,61 @@
     </section>
 </section>
 
+
+<section id="hostel-panel" class="admin-panel" hidden>
+    <button type="button" class="back-home">← Back to Home</button>
+    <section class="admin-section">
+        <h2>🏢 CampusOS Hostel Management</h2>
+        <p>Create the single Main Hostel Warden account. This Warden manages every hostel, block, room, application, allocation, complaint, leave request and hostel notice.</p>
+        <p><strong>Account rule:</strong> Only one Main Hostel Warden account is allowed. The Warden receives an email to set a password.</p>
+
+        <form id="hostelWardenCreateForm">
+            <label for="hostelWardenName">Main Hostel Warden Full Name</label>
+            <input type="text" id="hostelWardenName" maxlength="100"
+                placeholder="Enter full name" autocomplete="name" required>
+
+            <label for="hostelWardenEmail">Official Email Address</label>
+            <input type="email" id="hostelWardenEmail" maxlength="254"
+                placeholder="Enter email address" autocomplete="email" required>
+
+            <button type="submit" id="hostelWardenCreateButton">
+                Create Main Hostel Warden Account
+            </button>
+        </form>
+
+        <p id="hostelWardenMessage" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="admin-section">
+        <h2>Main Hostel Warden Account</h2>
+        <button type="button" id="hostelWardenRefresh">↻ Refresh Warden Status</button>
+        <div id="hostelWardenDetails" aria-live="polite">
+            Select Refresh to check the Main Hostel Warden account.
+        </div>
+        <button type="button" id="hostelWardenRevokeButton" hidden>
+            Revoke Main Hostel Warden Access
+        </button>
+    </section>
+
+        <section class="admin-section" id="hostelGpsSettings">
+            <h2>📍 Hostel GPS Location</h2>
+            <p>Stand at the actual hostel entrance before capturing the location. This location is used to verify student return check-ins.</p>
+
+            <button type="button" id="captureHostelGps">Capture Hostel GPS Location</button>
+            <p id="hostelGpsStatus" role="status" aria-live="polite">No new GPS location captured.</p>
+            <p id="hostelGpsCoordinates">Coordinates: Not captured</p>
+            <p id="hostelGpsAccuracy">Accuracy: Not available</p>
+
+            <label for="hostelGpsRadius">Return check-in radius (metres)</label>
+            <input type="number" id="hostelGpsRadius" min="10" max="200" value="50" required>
+
+            <button type="button" id="saveHostelGps" disabled>Save Hostel GPS Location</button>
+            <button type="button" id="refreshHostelGps">↻ Refresh Registered Hostel Location</button>
+            <div id="hostelGpsDetails" aria-live="polite">Select Refresh to check the registered hostel location.</div>
+            <p id="hostelGpsMessage" role="status" aria-live="polite"></p>
+        </section>
+        </section>
+
 </main>
 
 <script type="module" src="admin-events.js"></script>
@@ -640,8 +754,11 @@
 <script type="module" src="admin-navigation.js"></script>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script type="module" src="classroom-gps-admin.js"></script>
+<script type="module" src="staff-attendance-location-admin.js"></script>
 <script type="module" src="library-admin-management.js"></script>
 <script type="module" src="bus-admin-management.js"></script>
+<script type="module" src="nexus-document-admin.js"></script>
+<script type="module" src="hostel-admin-management.js"></script>
 </body>
 </html>
 

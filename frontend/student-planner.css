@@ -2308,3 +2308,71 @@ select:focus {
     font-size: .65rem;
   }
 }
+
+/* NEXUS AI PRACTICE CONTROLS */
+
+/* NEXUS AI PRACTICE CONTROLS */
+.revision-ai-practice{
+  margin:0 0 22px;
+  padding:22px;
+  border:1px solid #a7f3d0;
+  border-radius:18px;
+  background:linear-gradient(135deg,#f0fdf4,#ecfdf5);
+}
+.revision-ai-practice h3{
+  margin:7px 0;
+  color:#064e3b;
+}
+.revision-ai-practice p{
+  color:#426b58;
+  line-height:1.5;
+}
+.revision-ai-practice label{
+  display:block;
+  margin:13px 0 7px;
+  color:#315a48;
+  font-size:13px;
+  font-weight:750;
+}
+.revision-ai-practice input,
+.revision-ai-practice select{
+  width:100%;
+  min-height:44px;
+  padding:11px 12px;
+  border:1px solid #a7f3d0;
+  border-radius:11px;
+  background:#fff;
+  color:#12372b;
+  font:inherit;
+}
+.revision-ai-settings{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+#revisionAiGenerate{
+  width:100%;
+  min-height:46px;
+  margin-top:17px;
+  padding:12px 16px;
+  border:0;
+  border-radius:12px;
+  background:#047857;
+  color:#fff;
+  font:inherit;
+  font-weight:750;
+  cursor:pointer;
+}
+#revisionAiGenerate:disabled{
+  opacity:.65;
+  cursor:wait;
+}
+#revisionAiStatus{
+  min-height:20px;
+  margin:10px 0 0;
+  font-size:13px;
+}
+@media(max-width:520px){
+  .revision-ai-practice{padding:16px}
+  .revision-ai-settings{grid-template-columns:1fr}
+}

@@ -28,7 +28,7 @@
             ...options,
             headers: {
                 Authorization: `Bearer ${token}`,
-                ...(options.body ? { "Content-Type": "application/json" } : {}),
+                ...(options.body && !(options.body instanceof FormData) ? { "Content-Type": "application/json" } : {}),
                 ...options.headers
             }
         });
@@ -40,6 +40,20 @@
         }
 
         return data;
+    }
+
+    function openProtectedPdf(path) {
+        const tab = window.open("about:blank", "_blank");
+        api(path)
+            .then(data => {
+                if (!data.url) throw new Error("PDF link was not returned.");
+                if (tab) tab.location.replace(data.url);
+                else window.location.href = data.url;
+            })
+            .catch(error => {
+                if (tab) tab.close();
+                alert(error.message);
+            });
     }
 
     function formatDate(value) {
@@ -97,6 +111,10 @@
         $("submissionSubject").textContent =
             `${item.subject} · Deadline: ${formatDate(item.dueAt)}`;
         $("submissionInstructions").textContent = item.instructions;
+        const questionButton = $("downloadQuestionPdf");
+        questionButton.hidden = !item.questionPdfAvailable;
+        questionButton.onclick = () =>
+            openProtectedPdf(`/api/homework/${encodeURIComponent(item.id)}/question-pdf`);
 
         $("submissionText").value = "";
         $("attachmentUrl").value = "";
@@ -168,6 +186,15 @@
 
             const actions = makeElement("div", "assignment-actions");
 
+            if (item.questionPdfAvailable) {
+                const questionPdfButton = makeElement("button", "", "Download Question PDF");
+                questionPdfButton.type = "button";
+                questionPdfButton.addEventListener("click", () =>
+                    openProtectedPdf(`/api/homework/${encodeURIComponent(item.id)}/question-pdf`)
+                );
+                actions.appendChild(questionPdfButton);
+            }
+
             if (!item.submission) {
                 const submit = makeElement(
                     "button",
@@ -227,9 +254,15 @@
 
         const text = $("submissionText").value.trim();
         const attachmentUrl = $("attachmentUrl").value.trim();
+        const answerPdf = $("submissionAnswerPdf").files[0];
 
-        if (!text) {
-            $("submissionStatus").textContent = "Please enter your submission.";
+        if (
+            !answerPdf ||
+            !/\.pdf$/i.test(answerPdf.name) ||
+            answerPdf.size > 10 * 1024 * 1024 ||
+            (answerPdf.type && !["application/pdf", "application/octet-stream"].includes(answerPdf.type))
+        ) {
+            $("submissionStatus").textContent = "Choose a valid answer PDF (maximum 10 MB).";
             return;
         }
 
@@ -248,11 +281,16 @@
         $("submissionStatus").textContent = "Submitting your assignment...";
 
         try {
+            const formData = new FormData();
+            formData.append("answerPdf", answerPdf);
+            formData.append("text", text);
+            formData.append("attachmentUrl", attachmentUrl);
+
             const result = await api(
-                `/api/homework/${encodeURIComponent(selectedAssignment.id)}/submit`,
+                `/api/homework/${encodeURIComponent(selectedAssignment.id)}/submit-pdf`,
                 {
                     method: "POST",
-                    body: JSON.stringify({ text, attachmentUrl })
+                    body: formData
                 }
             );
 

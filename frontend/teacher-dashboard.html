@@ -124,8 +124,8 @@
                     <a class="feature-card" href="#qr-attendance">
                         <span class="feature-icon">▦</span>
                         <span class="feature-number">04</span>
-                        <h3>QR Attendance</h3>
-                        <p>Generate temporary QR codes for class sections.</p>
+                        <h3>GPS Attendance</h3>
+                        <p>Start and manage GPS classroom attendance sessions.</p>
                         <span class="feature-open">OPEN MODULE ↗</span>
                     </a>
 
@@ -169,7 +169,15 @@
                         <span class="feature-open">OPEN MODULE ↗</span>
                     </a>
 
-                    <a class="feature-card" href="#student-location">
+                    <a class="feature-card" href="#attendance-correction">
+                <span class="feature-icon">📝</span>
+                <span class="feature-number">11</span>
+                <h3>Attendance Correction</h3>
+                <p>Record late entries and review or correct assigned student attendance.</p>
+                <span class="feature-open">OPEN MODULE ↗</span>
+            </a>
+
+            <a class="feature-card" href="#student-location">
                         <span class="feature-icon">⌖</span>
                         <span class="feature-number">10</span>
                         <h3>Student Campus Location</h3>
@@ -275,20 +283,57 @@
                     </div>
                     <span class="panel-symbol">◷</span>
                 </div>
-                <div class="module-placeholder">
-                    <span>03</span>
-                    <h3>Teacher Attendance Management</h3>
-                    <p>This module will be connected after checking the teacher attendance API.</p>
+                <div class="teacher-self-attendance module-content">
+                    <div class="attendance-today-card">
+                        <div>
+                            <span class="attendance-label">TODAY'S ATTENDANCE</span>
+                            <h3 id="teacherAttendanceStatus">Checking attendance...</h3>
+                            <p id="teacherAttendanceDate">Loading date...</p>
+                        </div>
+                        <span class="attendance-status-icon">◷</span>
+                    </div>
+
+                    <div class="attendance-gps-card">
+                        <h3>📍 College Office GPS Verification</h3>
+                        <p>Stand within the registered College Office location to mark your attendance.</p>
+                        <button type="button" id="captureTeacherAttendanceGps" class="refresh-btn">
+                            Capture My GPS Location
+                        </button>
+                        <p id="teacherAttendanceGpsStatus" role="status" aria-live="polite">GPS not captured.</p>
+                        <p id="teacherAttendanceCoordinates">Coordinates: Not available</p>
+                        <p id="teacherAttendanceAccuracy">GPS accuracy: Not available</p>
+                    </div>
+
+                    <div class="attendance-action-row">
+                        <button type="button" id="teacherCheckInBtn" disabled>✓ Mark Check-In</button>
+                        <button type="button" id="teacherCheckOutBtn" disabled>↗ Mark Check-Out</button>
+                    </div>
+
+                    <p id="teacherAttendanceMessage" role="status" aria-live="polite"></p>
+
+                    <div class="attendance-history-card">
+                        <div class="attendance-history-heading">
+                            <div>
+                                <h3>My Attendance History</h3>
+                                <p>View your daily attendance records.</p>
+                            </div>
+                            <button type="button" id="refreshTeacherAttendanceHistory">Refresh</button>
+                        </div>
+                        <label for="teacherAttendanceMonth">Select Month</label>
+                        <input type="month" id="teacherAttendanceMonth">
+                        <div id="teacherAttendanceSummary" aria-live="polite">Attendance summary will appear here.</div>
+                        <div id="teacherAttendanceHistory" aria-live="polite">Loading attendance history...</div>
+                    </div>
                 </div>
             </section>
 
-            <!-- 04 QR ATTENDANCE: EXISTING FUNCTIONALITY -->
+            <!-- 04 GPS ATTENDANCE: SESSION MANAGEMENT -->
             <section class="panel module-panel" id="qr-attendance">
                 <div class="panel-heading">
                     <div>
                         <div class="eyebrow">MODULE 04 · ATTENDANCE CONTROL</div>
-                        <h2>QR Attendance Generator</h2>
-                        <p class="panel-description">Create a temporary QR code for a lecture or laboratory session.</p>
+                        <h2>GPS Classroom Attendance</h2>
+                        <p class="panel-description">Start a classroom attendance session using the administrator-registered venue.</p>
                     </div>
                     <span class="panel-symbol">▦</span>
                 </div>
@@ -303,7 +348,7 @@
                             <span class="panel-symbol">＋</span>
                         </div>
 
-                        <p class="panel-description">Generate a unique temporary attendance QR code.</p>
+                        <p class="panel-description">Create a classroom session using the administrator-registered venue.</p>
 
                         <form id="sessionForm">
     <label for="qrClassName">ASSIGNED CLASS</label>
@@ -371,11 +416,11 @@
 
     <p class="panel-description">
         This is a reference count only. Attendance is recorded only after
-        student QR, classroom GPS, face matching and liveness verification.
+        student GPS verification. Attendance remains disabled until face identity and liveness verification are validated.
     </p>
 
     <button type="submit" id="createBtn" class="primary-btn">
-        <span>＋</span> GENERATE ATTENDANCE QR
+        <span>＋</span> START ATTENDANCE SESSION
     </button>
 </form>
                         <p id="sessionMessage" class="message"></p>
@@ -386,7 +431,7 @@
                     <div>
                         <div class="eyebrow">LIVE ATTENDANCE MANAGEMENT</div>
                         <h2>Your Class Sessions</h2>
-                        <p class="panel-description">Generated QR codes and student scan counts.</p>
+                        <p class="panel-description">GPS sessions, verification progress and student counts.</p>
                     </div>
                     <button id="refreshBtn" class="refresh-btn">↻ Refresh</button>
                 </div>
@@ -437,6 +482,9 @@
 
                         <label for="homeworkInstructions">Instructions</label>
                         <textarea id="homeworkInstructions" rows="5" maxlength="10000" required placeholder="Explain the tasks and submission requirements..."></textarea>
+
+                        <label for="homeworkQuestionPdf">Assignment Question PDF (maximum 10 MB)</label>
+                        <input id="homeworkQuestionPdf" type="file" accept=".pdf,application/pdf" required>
 
                         <label for="homeworkDueAt">Submission deadline</label>
                         <input id="homeworkDueAt" type="datetime-local" required>
@@ -711,11 +759,11 @@
                     </div>
                     <span class="panel-symbol">🗓</span>
                 </div>
-                <div class="module-placeholder">
-                    <span>08</span>
-                    <h3>Class Timetable</h3>
-                    <p>Approved class timetables will be displayed here.</p>
-                </div>
+
+            <div id="teacherClassTimetable">
+                <p>Loading assigned class timetables...</p>
+            </div>
+
             </section>
 
             <!-- 09 TEACHER TIMETABLE -->
@@ -728,11 +776,11 @@
                     </div>
                     <span class="panel-symbol">◷</span>
                 </div>
-                <div class="module-placeholder">
-                    <span>09</span>
-                    <h3>My Teaching Schedule</h3>
-                    <p>Your approved teaching timetable will appear here.</p>
-                </div>
+
+            <div id="teacherPersonalTimetable">
+                <p>Loading your teaching timetable...</p>
+            </div>
+
             </section>
 
             <!-- 10 STUDENT LOCATION -->
@@ -745,16 +793,130 @@
                     </div>
                     <span class="panel-symbol">⌖</span>
                 </div>
-                <div class="module-placeholder">
-                    <span>10</span>
-                    <h3>Campus Location Monitor</h3>
-                    <p>Location sharing will respect student consent, role permissions and campus privacy controls.</p>
+                <div class="location-monitor">
+                    <div class="location-monitor-toolbar">
+                        <div>
+                            <h3>Assigned Student Locations</h3>
+                            <p>Only students who have active assignments with you are listed.</p>
+                        </div>
+                        <button type="button" id="refreshStudentLocations" class="location-refresh-btn">
+                            ↻ Refresh
+                        </button>
+                    </div>
+
+                    <div class="location-monitor-stats">
+                        <div><strong id="locationTotalStudents">0</strong><span>Assigned</span></div>
+                        <div><strong id="locationSharingCount">0</strong><span>Sharing</span></div>
+                        <div><strong id="locationWaitingCount">0</strong><span>Waiting / Stale</span></div>
+                    </div>
+
+                    <p id="locationMonitorMessage" role="status">Loading assigned student locations...</p>
+                    <div id="studentLocationList" class="student-location-list">
+                        <p>Connecting to location monitor...</p>
+                    </div>
+
+                    <p class="location-privacy-note">
+                        Location is shown only with student consent and only while the latest GPS reading is fresh.
+                        This monitor does not provide location history.
+                    </p>
                 </div>
             </section>
 
+        <!-- 11 ATTENDANCE CORRECTION -->
+<section class="panel module-panel" id="attendance-correction">
+    <div class="panel-heading">
+        <div>
+            <div class="eyebrow">MODULE 11</div>
+            <h2>Attendance Correction</h2>
+            <p class="panel-description">
+                Record late arrivals and make authorized attendance corrections for your assigned students.
+            </p>
+        </div>
+        <span class="panel-symbol">📝</span>
+    </div>
+
+    <div class="attendance-correction-panel">
+        <div class="attendance-correction-notice">
+            <strong>Teacher-entered attendance</strong>
+            <p>
+                Manual entries require a reason and are saved in the audit history.
+                They are not represented as GPS- or face-verified attendance.
+            </p>
+        </div>
+
+        <div class="attendance-correction-toolbar">
+            <div>
+                <h3>Select Lecture Session</h3>
+                <p>Only your own lecture sessions are available.</p>
+            </div>
+            <button type="button" id="refreshCorrectionSessions" class="location-refresh-btn">
+                ↻ Refresh
+            </button>
+        </div>
+
+        <p id="correctionSessionMessage" role="status">Loading your lecture sessions...</p>
+
+        <form id="attendanceCorrectionForm">
+            <div class="attendance-correction-field">
+                <label for="correctionSessionSelect">Lecture session</label>
+                <select id="correctionSessionSelect" required>
+                    <option value="">Select a lecture session</option>
+                </select>
+            </div>
+
+            <div class="attendance-correction-field">
+                <label for="correctionStudentSelect">Assigned student</label>
+                <select id="correctionStudentSelect" required disabled>
+                    <option value="">Select a session first</option>
+                </select>
+            </div>
+
+            <div class="attendance-correction-field">
+                <label for="correctionStatusSelect">Attendance status</label>
+                <select id="correctionStatusSelect" required>
+                    <option value="Present">Present</option>
+                    <option value="Absent">Absent</option>
+                </select>
+            </div>
+
+            <label class="attendance-late-option" for="correctionLateEntry">
+                <input type="checkbox" id="correctionLateEntry">
+                <span>
+                    <strong>Present — Late Entry</strong>
+                    <small>Give attendance credit while recording that the student arrived late.</small>
+                </span>
+            </label>
+
+            <div class="attendance-correction-field">
+                <label for="correctionReason">Reason (mandatory)</label>
+                <textarea
+                    id="correctionReason"
+                    rows="4"
+                    maxlength="500"
+                    placeholder="Explain why this manual entry or correction is required..."
+                    required
+                ></textarea>
+                <small>Maximum 500 characters.</small>
+            </div>
+
+            <button type="submit" id="saveAttendanceCorrection" class="primary-btn" disabled>
+                Save Attendance Entry
+            </button>
+        </form>
+
+        <p id="attendanceCorrectionResult" role="status"></p>
+
+        <p class="location-privacy-note">
+            Every saved entry records the teacher, reason, previous status (if any),
+            new status and timestamp for administrator review.
+        </p>
+    </div>
+</section>
+
         </section>
 
-        <!-- PROFILE: SECOND AND ONLY OTHER MAIN SECTION -->
+
+<!-- PROFILE: SECOND AND ONLY OTHER MAIN SECTION -->
         <section class="panel profile-page" id="profile">
             <div class="panel-heading">
                 <div>
@@ -799,5 +961,7 @@
 <script src="exam-marks-teacher.js"></script>
 <script src="online-exams-teacher.js"></script>
 <script src="teacher-homework.js"></script>
+<script src="teacher-self-attendance.js"></script>
+<script src="teacher-campus-location.js"></script>
 </body>
 </html>

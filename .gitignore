@@ -24,3 +24,14 @@ local.properties
 
 # Exclude unidentified temporary file
 /how aapt2
+
+# Local backups - never upload
+backups/
+
+# Python generated files and local previous-version copies
+__pycache__/
+*.py[cod]
+*.pre_*_backup
+*.verified_backup
+*.transaction_backup
+*.before_*

@@ -481,3 +481,250 @@ button { cursor: pointer; }
         min-width: 0;
     }
 }
+
+/* CAMPUSOS NEXUS AI - DOCUMENT SOURCE CITATIONS */
+.ai-sources {
+    margin-top: 12px;
+    padding: 9px 11px;
+    border-left: 3px solid #10B981;
+    border-radius: 7px;
+    background: #F0FDF4;
+    color: #315b48;
+    font-size: 11px;
+    line-height: 1.6;
+    white-space: normal;
+}
+
+.ai-sources strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #047857;
+    font-size: 11px;
+}
+
+.ai-source-item {
+    overflow-wrap: anywhere;
+    color: #526b5d;
+    font-size: 10px;
+}
+
+/* CAMPUSOS NEXUS AI - SMART STUDY PLANNER */
+.smart-planner-view {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 30px clamp(16px, 4vw, 48px);
+    background: var(--background);
+}
+
+.smart-planner-view[hidden] {
+    display: none !important;
+}
+
+.planner-heading {
+    max-width: 850px;
+    margin: 0 auto 24px;
+}
+
+.planner-heading .eyebrow {
+    color: #07845d;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.planner-heading h1 {
+    margin: 10px 0;
+    color: #153d2e;
+    font-size: clamp(25px, 4vw, 34px);
+}
+
+.planner-heading h1 span {
+    color: #079568;
+}
+
+.planner-heading p {
+    color: #71877b;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.planner-data-card,
+.planner-input-card,
+.planner-result-card {
+    max-width: 850px;
+    margin: 0 auto 18px;
+    padding: 22px;
+    border: 1px solid #dcebe1;
+    border-radius: 17px;
+    background: white;
+    box-shadow: 0 8px 25px #174b3210;
+}
+
+.planner-data-card h3,
+.planner-result-card h3 {
+    margin: 0 0 15px;
+    color: #075b43;
+    font-size: 15px;
+}
+
+#smartPlannerSummary {
+    color: #526b5d;
+    font-size: 12px;
+    line-height: 1.9;
+    white-space: pre-line;
+}
+
+.planner-input-card label {
+    display: block;
+    margin: 15px 0 8px;
+    color: #315b48;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.planner-input-card input,
+.planner-input-card textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d5e5da;
+    border-radius: 10px;
+    outline: none;
+    background: #fbfefb;
+    color: #193b30;
+    font-size: 13px;
+}
+
+.planner-input-card input:focus,
+.planner-input-card textarea:focus {
+    border-color: #10a875;
+    box-shadow: 0 0 0 3px #10a87518;
+}
+
+#generateSmartPlanBtn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px;
+    border: 0;
+    border-radius: 11px;
+    background: linear-gradient(120deg, #07845d, #07513b);
+    color: white;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+#generateSmartPlanBtn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+#smartPlannerStatus {
+    margin: 12px 0 0;
+    color: #71877b;
+    font-size: 11px;
+}
+
+#smartPlannerAnswer {
+    color: #345747;
+    font-size: 13px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+    .smart-planner-view {
+        padding: 20px 13px 30px;
+    }
+
+    .planner-data-card,
+    .planner-input-card,
+    .planner-result-card {
+        padding: 17px;
+        border-radius: 14px;
+    }
+}
+
+/* CAMPUSOS NEXUS AI - CAREER AND PLACEMENT GUIDANCE */
+.career-guidance-view {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.career-input-card h3 {
+    margin: 0 0 15px;
+    color: #075b43;
+    font-size: 15px;
+}
+
+.career-input-card label {
+    display: block;
+    margin: 15px 0 8px;
+    color: #315b48;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.career-input-card input,
+.career-input-card select,
+.career-input-card textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d5e5da;
+    border-radius: 10px;
+    outline: none;
+    background: #fbfefb;
+    color: #193b30;
+    font-size: 13px;
+}
+
+.career-input-card input:focus,
+.career-input-card select:focus,
+.career-input-card textarea:focus {
+    border-color: #10a875;
+    box-shadow: 0 0 0 3px #10a87518;
+}
+
+#generateCareerPlanBtn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px;
+    border: 0;
+    border-radius: 11px;
+    background: linear-gradient(120deg, #07845d, #07513b);
+    color: white;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+#generateCareerPlanBtn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+#careerGuidanceStatus {
+    margin: 12px 0 0;
+    color: #71877b;
+    font-size: 11px;
+}
+
+#careerGuidanceAnswer {
+    color: #345747;
+    font-size: 13px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+    .career-guidance-view {
+        padding: 20px 13px 30px;
+    }
+
+    .career-input-card,
+    #careerGuidanceResult {
+        padding: 17px;
+        border-radius: 14px;
+    }
+}

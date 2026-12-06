@@ -1,137 +1,190 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CampusOS | Student Registration</title>
-  <link rel="stylesheet" href="register.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusOS | Student Registration</title>
+<link rel="stylesheet" href="register.css">
 </head>
 <body>
-
 <header class="header">
-  <h1>CampusOS</h1>
-  <p>Student Registration Portal</p>
+<h1>CampusOS</h1>
+<p>Student Registration Portal</p>
 </header>
 
 <main class="container">
+<div class="heading">
+<h2>Student Registration</h2>
+<p>Enter your details carefully</p>
+</div>
 
-  <div class="heading">
-    <h2>Student Registration</h2>
-    <p>Enter your details carefully</p>
-  </div>
+<form id="registrationForm">
 
-  <form id="registrationForm">
+<h3>1. Personal Information</h3>
+<div class="form-grid">
+<div class="field">
+<label>Student Full Name *</label>
+<input type="text" name="studentName" required>
+</div>
+<div class="field">
+<label>Date of Birth *</label>
+<input type="date" name="dob" required>
+</div>
+<div class="field">
+<label>Father's Name *</label>
+<input type="text" name="fatherName" required>
+</div>
+<div class="field">
+<label>Mother's Name *</label>
+<input type="text" name="motherName" required>
+</div>
+<div class="field">
+<label>Gender *</label>
+<select name="gender" required>
+<option value="">Select gender</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+<option>Prefer not to say</option>
+</select>
+</div>
+<div class="field">
+<label>Caste / Community (Optional)</label>
+<input type="text" name="caste">
+</div>
+</div>
 
-    <!-- 1. PERSONAL INFORMATION -->
+<h3>2. College and Academic Information</h3>
+<div class="field">
+<label>College Name</label>
+<input type="text" name="collegeName"
+value="Donbosco Institution of Technology Kumbalagodu Bengaluru"
+readonly required>
+</div>
 
-    <h3>1. Personal Information</h3>
+<div class="form-grid">
+<div class="field">
+<label>Course / Branch *</label>
+<select name="courseName" id="courseName" required>
+<option value="">Select course / branch</option>
+<option value="Computer Science and Engineering (CSE)">Computer Science and Engineering (CSE)</option>
+<option value="Computer Science and Engineering - Artificial Intelligence and Machine Learning (CSE-AIML)">Computer Science and Engineering - Artificial Intelligence and Machine Learning (CSE-AIML)</option>
+<option value="Artificial Intelligence and Data Science (AI&DS)">Artificial Intelligence and Data Science (AI&DS)</option>
+<option value="Information Science and Engineering (ISE)">Information Science and Engineering (ISE)</option>
+<option value="Electronics and Communication Engineering (ECE)">Electronics and Communication Engineering (ECE)</option>
+<option value="Electrical and Electronics Engineering (EEE)">Electrical and Electronics Engineering (EEE)</option>
+<option value="Mechanical Engineering">Mechanical Engineering</option>
+<option value="Civil Engineering">Civil Engineering</option>
+<option value="Computer Science and Engineering - IoT and Cyber Security with Blockchain Technology">Computer Science and Engineering - IoT and Cyber Security with Blockchain Technology</option>
+<option value="MBA">Master of Business Administration (MBA)</option>
+</select>
+</div>
 
-    <label>Student Full Name *</label>
-    <input type="text" name="studentName" required>
+<div class="field">
+<label>Semester *</label>
+<select name="semester" id="semester" required>
+<option value="">Select course first</option>
+</select>
+</div>
 
-    <label>Father's Name *</label>
-    <input type="text" name="fatherName" required>
+<div class="field">
+<label>Class / Year</label>
+<input type="text" name="className" id="className" readonly required>
+</div>
 
-    <label>Mother's Name *</label>
-    <input type="text" name="motherName" required>
+<div class="field">
+<label>Section *</label>
+<select name="section" required>
+<option value="">Select section</option>
+<option value="A">A</option>
+<option value="B">B</option>
+<option value="C">C</option>
+<option value="D">D</option>
+</select>
+</div>
 
-    <label>Date of Birth *</label>
-    <input type="date" name="dob" required>
+<div class="field">
+<label>Registration Number *</label>
+<input type="text" name="registrationNumber" required>
+</div>
 
-    <label>Gender *</label>
-    <select name="gender" required>
-      <option value="">Select gender</option>
-      <option value="Male">Male</option>
-      <option value="Female">Female</option>
-      <option value="Other">Other</option>
-      <option value="Prefer not to say">Prefer not to say</option>
-    </select>
+<div class="field">
+<label>Date of Joining College *</label>
+<input type="date" name="dateOfJoining" required>
+</div>
+</div>
 
-    <label>Caste / Community (Optional)</label>
-    <input type="text" name="caste">
+<h3>3. Student Contact Information</h3>
+<div class="form-grid">
+<div class="field">
+<label>Student Email ID *</label>
+<input type="email" name="email" required>
+</div>
+<div class="field">
+<label>Student Phone Number *</label>
+<input type="tel" name="phone" pattern="[0-9]{10}"
+maxlength="10" inputmode="numeric" required>
+</div>
+</div>
 
-    <!-- 2. ACADEMIC AND CONTACT DETAILS -->
+<h3>4. Parent Contact and Occupation</h3>
+<div class="form-grid">
+<div class="field">
+<label>Father's Phone Number *</label>
+<input type="tel" name="fatherPhone" pattern="[0-9]{10}"
+maxlength="10" inputmode="numeric" required>
+</div>
+<div class="field">
+<label>Mother's Phone Number *</label>
+<input type="tel" name="motherPhone" pattern="[0-9]{10}"
+maxlength="10" inputmode="numeric" required>
+</div>
+<div class="field">
+<label>Father's Occupation</label>
+<input type="text" name="fatherOccupation"
+placeholder="Enter father's occupation">
+</div>
+<div class="field">
+<label>Mother's Occupation</label>
+<input type="text" name="motherOccupation"
+placeholder="Enter mother's occupation">
+</div>
+<div class="field">
+<label>Parent's Email ID *</label>
+<input type="email" name="parentEmail" required>
+</div>
+</div>
 
-    <h3>2. Academic and Contact Details</h3>
+<h3>5. Residential Information</h3>
+<div class="form-grid">
+<div class="field">
+<label>Native Village Name *</label>
+<input type="text" name="village" required>
+</div>
+<div class="field">
+<label>Accommodation Type *</label>
+<select name="accommodation" required>
+<option value="">Select accommodation</option>
+<option value="PG">PG</option>
+<option value="Hostel">Hostel</option>
+<option value="Localite">Localite / Day Scholar</option>
+</select>
+</div>
+</div>
 
-    <label>Registration Number *</label>
-    <input type="text" name="registrationNumber" required>
+<div class="notice">
+Your information will be submitted for college administrator verification.
+Login credentials will be issued only after administrator approval.
+</div>
 
-    <label>Student Email ID *</label>
-    <input type="email" name="email" required>
+<button type="submit">Submit Registration</button>
+<p id="message" role="status"></p>
+</form>
 
-    <label>Student Phone Number *</label>
-    <input type="tel" name="phone"
-           pattern="[0-9]{10}"
-           maxlength="10"
-           inputmode="numeric"
-           placeholder="Enter student phone number"
-           required>
-
-    <h3>Parent Contact Information</h3>
-
-    <label>Father's Phone Number *</label>
-    <input type="tel" name="fatherPhone"
-           pattern="[0-9]{10}"
-           maxlength="10"
-           inputmode="numeric"
-           placeholder="Enter father's phone number"
-           required>
-
-    <label>Mother's Phone Number *</label>
-    <input type="tel" name="motherPhone"
-           pattern="[0-9]{10}"
-           maxlength="10"
-           inputmode="numeric"
-           placeholder="Enter mother's phone number"
-           required>
-
-    <label>Parent's Email ID *</label>
-    <input type="email" name="parentEmail" required>
-
-
-    <!-- 4. RESIDENTIAL INFORMATION -->
-
-    <h3>4. Residential Information</h3>
-
-    <label>Native Village Name *</label>
-    <input type="text" name="village" required>
-
-    <label>Accommodation Type *</label>
-    <select name="accommodation" required>
-      <option value="">Select accommodation</option>
-      <option value="PG">PG</option>
-      <option value="Hostel">Hostel</option>
-      <option value="Localite">Localite / Day Scholar</option>
-    </select>
-
-    <!-- NOTICE -->
-
-    <div class="notice">
-      Your information will be submitted for college
-      administrator verification. Login credentials
-      will be issued after approval.
-    </div>
-
-    <button type="submit">
-      Submit Registration
-    </button>
-
-    <p id="message" role="status"></p>
-
-  </form>
-
-  <p class="login-link">
-    Already registered?
-    <a href="index.html">Go to Login</a>
-  </p>
-
+<p class="login-link">Already registered?
+<a href="index.html">Go to Login</a></p>
 </main>
 
-<script type="module" src="register.js?v=6"></script>
-
+<script type="module" src="register.js?v=7"></script>
 </body>
 </html>
-

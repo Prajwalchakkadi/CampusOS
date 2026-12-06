@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10251F">
+  <title>CampusOS | Student Settings</title>
+  <link rel="stylesheet" href="student-home.css">
+  <link rel="stylesheet" href="student-settings.css">
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="student-home.html">
+    <span class="brand-mark">C</span>
+    <span>CampusOS</span>
+  </a>
+
+  <p class="nav-label">STUDENT WORKSPACE</p>
+
+  <nav class="nav">
+    <a class="nav-link" href="student-home.html"><span class="nav-icon">🏠</span> Home</a>
+    <a class="nav-link" href="student-profile.html"><span class="nav-icon">👤</span> My Profile</a>
+    <a class="nav-link" href="student-attendance.html"><span class="nav-icon">📅</span> Attendance</a>
+    <a class="nav-link" href="student-academics.html"><span class="nav-icon">📚</span> Academics</a>
+    <a class="nav-link" href="student-planner.html"><span class="nav-icon">⏱️</span> Study Planner</a>
+    <a class="nav-link" href="student-ai.html"><span class="nav-icon">🤖</span> AI Assistant</a>
+    <a class="nav-link" href="student-library.html"><span class="nav-icon">📖</span> Library</a>
+    <a class="nav-link" href="student-bus.html"><span class="nav-icon">🚌</span> College Bus</a>
+    <a class="nav-link" href="student-hostel.html"><span class="nav-icon">🏢</span> Hostel</a>
+    <a class="nav-link" href="student-campus-map.html"><span class="nav-icon">🗺️</span> Campus Map</a>
+    <a class="nav-link" href="student-events.html"><span class="nav-icon">🎉</span> Events & Notices</a>
+    <a class="nav-link" href="student-notifications.html"><span class="nav-icon">🔔</span> Notifications</a>
+    <a class="nav-link" href="student-improvement.html"><span class="nav-icon">📈</span> Improvement</a>
+    <a class="nav-link active" href="student-settings.html"><span class="nav-icon">⚙️</span> Settings</a>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <div class="help-card">
+      <strong>⚙️ Student Preferences</strong>
+      <p>Manage your CampusOS experience in one place.</p>
+    </div>
+    <button class="logout-btn" id="logoutBtn" type="button">↪ Log out</button>
+  </div>
+</aside>
+
+<main class="main-area">
+  <header class="topbar">
+    <button class="mobile-menu" id="menuBtn" type="button" aria-label="Open menu">☰</button>
+    <div class="breadcrumb">Student Portal / Settings</div>
+    <div class="topbar-right">
+      <span class="live-dot"></span>
+      <span id="connectionLabel">Student Settings</span>
+      <div class="avatar" id="avatarInitial">S</div>
+    </div>
+  </header>
+
+  <section class="settings-page">
+    <div class="settings-hero">
+      <div>
+        <p class="settings-eyebrow">CAMPUSOS · PERSONAL CONTROL CENTRE</p>
+        <h1>Student Settings <span>⚙️</span></h1>
+        <p>Manage your account shortcuts, appearance and dashboard preferences.</p>
+      </div>
+      <div class="settings-hero-icon">⚙️</div>
+    </div>
+
+    <div class="settings-section-heading">
+      <p class="settings-eyebrow">ACCOUNT MANAGEMENT</p>
+      <h2>Account & Personal Information</h2>
+    </div>
+
+    <div class="settings-grid">
+      <a class="settings-card" href="student-profile.html">
+        <span class="settings-icon">👤</span>
+        <span class="settings-card-content">
+          <strong>My Profile</strong>
+          <small>View your personal and academic information.</small>
+        </span>
+        <span class="settings-arrow">→</span>
+      </a>
+
+      <a class="settings-card" href="student-notifications.html">
+        <span class="settings-icon">🔔</span>
+        <span class="settings-card-content">
+          <strong>Notifications</strong>
+          <small>View campus updates and important alerts.</small>
+        </span>
+        <span class="settings-arrow">→</span>
+      </a>
+    </div>
+
+    <div class="settings-section-heading">
+      <p class="settings-eyebrow">PERSONALISE YOUR EXPERIENCE</p>
+      <h2>Appearance</h2>
+    </div>
+
+    <section class="settings-panel">
+      <div class="setting-row">
+        <div class="setting-description">
+          <span class="settings-icon">🎨</span>
+          <div>
+            <strong>Theme preference</strong>
+            <small>Choose how CampusOS looks on this device.</small>
+          </div>
+        </div>
+        <select id="themePreference" class="settings-select">
+          <option value="light">Light mode</option>
+          <option value="dark">Dark mode</option>
+          <option value="system">System default</option>
+        </select>
+      </div>
+      <p class="settings-feedback" id="themeFeedback" role="status">Your theme preference is saved on this device.</p>
+    </section>
+
+    <div class="settings-section-heading">
+      <p class="settings-eyebrow">DASHBOARD EXPERIENCE</p>
+      <h2>Dashboard Preferences</h2>
+    </div>
+
+    <section class="settings-panel">
+      <div class="setting-row">
+        <div class="setting-description">
+          <span class="settings-icon">📊</span>
+          <div>
+            <strong>Show welcome greeting</strong>
+            <small>Display your welcome message on the student dashboard.</small>
+          </div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="welcomePreference" checked>
+          <span class="switch-slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-divider"></div>
+
+      <div class="setting-row">
+        <div class="setting-description">
+          <span class="settings-icon">📈</span>
+          <div>
+            <strong>Show academic overview</strong>
+            <small>Display academic summary cards on your dashboard.</small>
+          </div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="academicPreference" checked>
+          <span class="switch-slider"></span>
+        </label>
+      </div>
+
+      <p class="settings-feedback" id="preferenceFeedback" role="status">Dashboard preferences are saved on this device.</p>
+    </section>
+
+    <div class="settings-section-heading">
+      <p class="settings-eyebrow">ACCOUNT SECURITY</p>
+      <h2>Login & Session</h2>
+    </div>
+
+    <section class="settings-panel">
+      <div class="security-item">
+        <span class="settings-icon">🛡️</span>
+        <div>
+          <strong>Account role</strong>
+          <small id="accountRole">Checking account...</small>
+        </div>
+      </div>
+      <div class="setting-divider"></div>
+      <div class="security-item">
+        <span class="settings-icon">🔐</span>
+        <div>
+          <strong>Session status</strong>
+          <small id="sessionStatus">Checking login session...</small>
+        </div>
+      </div>
+      <div class="setting-divider"></div>
+      <div class="security-item">
+        <span class="settings-icon">📧</span>
+        <div>
+          <strong>Signed-in account</strong>
+          <small id="accountEmail">Not available</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="settings-logout-panel">
+      <div>
+        <strong>Ready to leave CampusOS?</strong>
+        <p>Log out safely from your current student session.</p>
+      </div>
+      <button id="settingsLogoutBtn" type="button">↪ Log out</button>
+    </section>
+
+    <footer class="settings-footer">
+      CampusOS · Student Settings · 2026
+    </footer>
+  </section>
+</main>
+
+<script src="student-settings.js"></script>
+</body>
+</html>

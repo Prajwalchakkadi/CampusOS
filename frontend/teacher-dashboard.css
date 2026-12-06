@@ -1787,3 +1787,417 @@ button:focus-visible {
     }
 }
 
+
+/* TEACHER TIMETABLE SECTIONS */
+.timetable-day {
+    display: grid;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.timetable-day-title {
+    color: var(--lime);
+    font-size: 15px;
+    font-weight: 800;
+    padding-bottom: 9px;
+    border-bottom: 1px solid rgba(111, 255, 192, .22);
+}
+
+.timetable-entry {
+    width: 100%;
+}
+
+.timetable-entry h3 {
+    line-height: 1.5;
+}
+
+.timetable-entry p {
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+/* TEACHER GPS SELF-ATTENDANCE */
+.teacher-self-attendance {
+    position: relative;
+    z-index: 1;
+}
+
+.attendance-today-card,
+.attendance-gps-card,
+.attendance-history-card {
+    padding: 20px;
+    margin: 16px 0;
+    border: 1px solid rgba(111, 255, 192, .16);
+    border-radius: 16px;
+    background: rgba(4, 25, 16, .55);
+}
+
+.attendance-today-card,
+.attendance-history-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.attendance-label {
+    color: #91b4a3;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.attendance-today-card h3,
+.attendance-gps-card h3,
+.attendance-history-card h3 {
+    color: #c6ffe2;
+    margin: 9px 0;
+    font-size: 16px;
+}
+
+.attendance-today-card p,
+.attendance-gps-card p,
+.attendance-history-card p {
+    color: #91b4a3;
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.attendance-status-icon {
+    color: #6fffc0;
+    font-size: 35px;
+}
+
+.attendance-gps-card > button,
+.attendance-action-row button,
+.attendance-history-heading button {
+    border: 1px solid rgba(111, 255, 192, .3);
+    border-radius: 10px;
+    padding: 12px 16px;
+    background: rgba(16, 135, 88, .2);
+    color: #c6ffe2;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.attendance-action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.attendance-action-row button {
+    flex: 1;
+    min-width: 150px;
+    background: linear-gradient(135deg, #087f59, #10a875);
+    color: #fff;
+}
+
+.attendance-action-row button:disabled,
+.attendance-gps-card > button:disabled,
+.attendance-history-heading button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.attendance-history-card label {
+    display: block;
+    margin: 18px 0 8px;
+    color: #91b4a3;
+    font-size: 12px;
+}
+
+.attendance-history-card input[type="month"] {
+    width: 100%;
+    max-width: 260px;
+    padding: 11px;
+    border: 1px solid rgba(111, 255, 192, .25);
+    border-radius: 9px;
+    background: #10291e;
+    color: #c6ffe2;
+}
+
+#teacherAttendanceSummary {
+    margin: 16px 0;
+    color: #91e9bd;
+    font-size: 12px;
+}
+
+.attendance-history-row {
+    padding: 14px 0;
+    border-top: 1px solid rgba(111, 255, 192, .12);
+}
+
+.attendance-history-row strong {
+    color: #c6ffe2;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .attendance-today-card,
+    .attendance-history-heading {
+        align-items: flex-start;
+    }
+
+    .attendance-action-row {
+        flex-direction: column;
+    }
+
+    .attendance-action-row button {
+        width: 100%;
+    }
+}
+
+/* MODULE 10 - STUDENT CAMPUS LOCATION MONITOR */
+.location-monitor {
+    margin-top: 22px;
+    color: #d8f5e6;
+}
+
+.location-monitor-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.location-monitor-toolbar h3 {
+    margin: 0;
+    color: #d8f5e6;
+    font-size: 17px;
+}
+
+.location-monitor-toolbar p {
+    margin: 7px 0 0;
+    color: #91b4a3;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.location-refresh-btn {
+    padding: 10px 16px;
+    border: 1px solid rgba(111, 255, 192, .25);
+    border-radius: 9px;
+    background: linear-gradient(135deg, #087f59, #10a875);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.location-refresh-btn:disabled {
+    opacity: .5;
+    cursor: wait;
+}
+
+.location-monitor-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 22px 0;
+}
+
+.location-monitor-stats > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 17px;
+    border: 1px solid rgba(111, 255, 192, .13);
+    border-radius: 12px;
+    background: rgba(16, 41, 30, .75);
+}
+
+.location-monitor-stats strong {
+    color: #c6ffe2;
+    font-size: 25px;
+}
+
+.location-monitor-stats span {
+    color: #91b4a3;
+    font-size: 11px;
+}
+
+#locationMonitorMessage {
+    margin: 15px 0;
+    color: #91e9bd;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.student-location-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.student-location-card {
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid rgba(111, 255, 192, .15);
+    border-radius: 13px;
+    background: rgba(16, 41, 30, .72);
+}
+
+.student-location-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.student-location-identity {
+    min-width: 0;
+}
+
+.student-location-identity h4 {
+    margin: 0;
+    color: #d8f5e6;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.student-location-class,
+.student-location-description,
+.student-location-updated {
+    color: #91b4a3;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.student-location-class {
+    margin: 5px 0 0;
+}
+
+.student-location-description {
+    margin: 13px 0;
+}
+
+.student-location-badge {
+    flex-shrink: 0;
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 800;
+    text-align: center;
+}
+
+.student-location-badge.sharing {
+    background: rgba(16, 185, 129, .17);
+    color: #6ee7b7;
+}
+
+.student-location-badge.not-sharing {
+    background: rgba(148, 163, 184, .14);
+    color: #cbd5e1;
+}
+
+.student-location-badge.stale,
+.student-location-badge.waiting {
+    background: rgba(245, 158, 11, .14);
+    color: #fcd34d;
+}
+
+.student-location-badge.unknown {
+    background: rgba(239, 68, 68, .14);
+    color: #fca5a5;
+}
+
+.student-location-coordinates {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 9px;
+    background: rgba(4, 15, 11, .45);
+}
+
+.student-location-coordinates p {
+    margin: 5px 0;
+    color: #c6ffe2;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.student-location-map-link {
+    display: inline-block;
+    margin-top: 9px;
+    color: #6ee7b7;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.student-location-map-link:hover {
+    text-decoration: underline;
+}
+
+.student-location-updated {
+    margin: 12px 0 0;
+    font-size: 10px;
+}
+
+.location-empty-state {
+    grid-column: 1 / -1;
+    padding: 24px;
+    border: 1px dashed rgba(111, 255, 192, .2);
+    border-radius: 12px;
+    color: #91b4a3;
+    font-size: 13px;
+    text-align: center;
+}
+
+.location-privacy-note {
+    margin-top: 20px;
+    color: #91b4a3;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+@media (max-width: 700px) {
+    .student-location-list {
+        grid-template-columns: 1fr;
+    }
+
+    .location-monitor-stats {
+        gap: 8px;
+    }
+
+    .location-monitor-stats > div {
+        padding: 12px;
+    }
+
+    .location-monitor-stats strong {
+        font-size: 21px;
+    }
+}
+
+@media (max-width: 400px) {
+    .location-monitor-stats span {
+        font-size: 9px;
+    }
+
+    .student-location-card {
+        padding: 14px;
+    }
+}
+
+/* Homework submission: improve student name and details visibility */
+.homework-submission {
+    color: #1f2937;
+}
+
+.homework-submission h4 {
+    color: #065f46 !important;
+    -webkit-text-fill-color: #065f46;
+    font-weight: 800;
+    visibility: visible;
+    opacity: 1;
+}
+
+.homework-submission p {
+    color: #334155 !important;
+    -webkit-text-fill-color: #334155;
+    visibility: visible;
+    opacity: 1;
+}

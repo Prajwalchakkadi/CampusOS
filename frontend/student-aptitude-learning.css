@@ -1,0 +1,674 @@
+
+/* CAMPUSOS APTITUDE LEARNING CENTRE */
+
+#aptitudeLearningCentre {
+    display: grid;
+    gap: 22px;
+    margin-top: 24px;
+}
+
+.aptitude-section-heading {
+    padding: 24px;
+    background: linear-gradient(135deg, #e6fff2, #f0fdf4);
+    border: 1px solid #ccebd9;
+    border-radius: 18px;
+}
+
+.aptitude-eyebrow {
+    color: #07845d;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+}
+
+.aptitude-section-heading h2,
+.aptitude-quiz h2 {
+    margin: 10px 0;
+    color: #075b43;
+    font-size: 23px;
+}
+
+.aptitude-section-heading p,
+.aptitude-quiz > p {
+    color: #527363;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.aptitude-chapter-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    width: 100%;
+}
+
+.aptitude-chapter {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 26px;
+    border: 1px solid #ccebd9;
+    border-left: 5px solid #10b981;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #ffffff, #f5fdf8);
+}
+
+.aptitude-chapter {
+    min-width: 0;
+    box-shadow: 0 5px 18px #075b430b;
+}
+
+.aptitude-chapter-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.aptitude-chapter-icon {
+    font-size: 27px;
+}
+
+.aptitude-level {
+    padding: 6px 10px;
+    color: #087e5b;
+    background: #e6f8ed;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.aptitude-chapter h3 {
+    margin: 0 0 16px;
+    color: #075b43;
+    font-size: 17px;
+}
+
+.aptitude-chapter h4 {
+    margin: 17px 0 8px;
+    color: #087e5b;
+    font-size: 12px;
+}
+
+.aptitude-concept-list,
+.aptitude-formula-list {
+    padding-left: 19px;
+    color: #456555;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.aptitude-concept-list li,
+.aptitude-formula-list li {
+    margin-bottom: 6px;
+}
+
+.aptitude-formula-list li {
+    padding: 7px 9px;
+    background: #f0fdf4;
+    border-radius: 7px;
+}
+
+.aptitude-example {
+    margin-top: 17px;
+    padding: 13px;
+    background: #fffbea;
+    border: 1px solid #f5e8ad;
+    border-radius: 11px;
+}
+
+.aptitude-example strong {
+    color: #886000;
+    font-size: 12px;
+}
+
+.aptitude-example p {
+    margin: 7px 0 0;
+    color: #68572a;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.aptitude-practice-link {
+    display: inline-block;
+    margin-top: 16px;
+    color: #07845d;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.aptitude-practice-link:hover {
+    text-decoration: underline;
+}
+
+.aptitude-quiz {
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #d5eadd;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px #075b430d;
+}
+
+.aptitude-quiz-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 22px 0 10px;
+    color: #456555;
+    font-size: 12px;
+}
+
+.aptitude-quiz-progress {
+    height: 8px;
+    overflow: hidden;
+    background: #e5f2e9;
+    border-radius: 20px;
+}
+
+.aptitude-quiz-progress div {
+    width: 0;
+    height: 100%;
+    background: #10b981;
+    border-radius: inherit;
+    transition: width 0.25s ease;
+}
+
+.aptitude-question-topic {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 6px 10px;
+    color: #087e5b;
+    background: #e6f8ed;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.aptitude-question-text {
+    margin: 14px 0 18px;
+    color: #10251f;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.aptitude-options {
+    display: grid;
+    gap: 10px;
+}
+
+.aptitude-option {
+    width: 100%;
+    padding: 13px 15px;
+    color: #345747;
+    background: #f7fcf8;
+    border: 1px solid #dcebe1;
+    border-radius: 10px;
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.aptitude-option:not(:disabled):hover {
+    background: #e6f8ed;
+    border-color: #10b981;
+}
+
+.aptitude-option:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+.aptitude-option.correct {
+    color: #075b43;
+    background: #dcfce7;
+    border-color: #10b981;
+    font-weight: 800;
+}
+
+.aptitude-option.incorrect {
+    color: #a12d2d;
+    background: #fff0f0;
+    border-color: #f3b2b2;
+}
+
+.aptitude-feedback {
+    margin-top: 16px;
+    padding: 13px;
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.aptitude-feedback:empty {
+    display: none;
+}
+
+.aptitude-feedback.is-correct {
+    color: #075b43;
+    background: #dcfce7;
+}
+
+.aptitude-feedback.is-incorrect {
+    color: #8b3535;
+    background: #fff0f0;
+}
+
+.aptitude-next-btn,
+.aptitude-restart-btn {
+    margin-top: 18px;
+    padding: 12px 20px;
+    color: #ffffff;
+    background: #07845d;
+    border: 0;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.aptitude-next-btn:hover,
+.aptitude-restart-btn:hover {
+    background: #075b43;
+}
+
+@media (max-width: 700px) {
+    .aptitude-chapter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .aptitude-section-heading,
+    .aptitude-quiz {
+        padding: 18px;
+    }
+
+    .aptitude-chapter {
+        padding: 17px;
+    }
+
+    .aptitude-section-heading h2,
+    .aptitude-quiz h2 {
+        font-size: 20px;
+    }
+
+    .aptitude-question-text {
+        font-size: 15px;
+    }
+}
+
+
+/* Chapter navigation */
+.aptitude-chapter-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    padding: 24px;
+    text-align: left;
+    color: #10251f;
+    background: linear-gradient(145deg, #ffffff, #f0fdf4);
+    border: 1px solid #ccebd9;
+    border-left: 5px solid #10b981;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px #075b430b;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.aptitude-chapter-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 24px #075b4318;
+}
+
+.aptitude-chapter-card h3 {
+    margin: 8px 0 14px;
+    color: #075b43;
+    font-size: 19px;
+}
+
+.aptitude-chapter-card-open {
+    color: #087e5b;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.aptitude-chapter-back {
+    margin-bottom: 18px;
+    padding: 11px 17px;
+    color: #075b43;
+    background: #d1fae5;
+    border: 1px solid #a7e8c5;
+    border-radius: 10px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.aptitude-chapter-detail {
+    display: grid;
+    gap: 22px;
+    min-width: 0;
+}
+
+.aptitude-synopsis,
+.aptitude-quiz-section {
+    min-width: 0;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #ccebd9;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px #075b430b;
+}
+
+.aptitude-synopsis {
+    border-left: 5px solid #10b981;
+}
+
+.aptitude-synopsis > h3 {
+    margin: 12px 0;
+    color: #075b43;
+    font-size: 22px;
+}
+
+.aptitude-quiz-section {
+    border-left: 5px solid #facc15;
+    background: linear-gradient(145deg, #ffffff, #f5fdf8);
+}
+
+.aptitude-quiz-section > .aptitude-quiz {
+    margin-top: 12px;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+}
+
+@media (max-width: 700px) {
+    .aptitude-chapter-card {
+        padding: 19px;
+    }
+
+    .aptitude-synopsis,
+    .aptitude-quiz-section {
+        padding: 17px;
+    }
+}
+
+
+/* Chapter learning roadmap */
+.aptitude-roadmap {
+    min-width: 0;
+    padding: 24px;
+    background: linear-gradient(145deg, #ffffff, #f0fdf4);
+    border: 1px solid #ccebd9;
+    border-left: 5px solid #10b981;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px #075b430b;
+}
+
+.aptitude-roadmap > h3 {
+    margin: 12px 0;
+    color: #075b43;
+    font-size: 22px;
+}
+
+.aptitude-roadmap > p {
+    color: #52665e;
+    line-height: 1.6;
+}
+
+.aptitude-roadmap-list {
+    display: grid;
+    gap: 16px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: roadmap-step;
+}
+
+.aptitude-roadmap-step {
+    position: relative;
+    padding: 17px 18px 17px 58px;
+    background: #ffffff;
+    border: 1px solid #d1fae5;
+    border-radius: 14px;
+    counter-increment: roadmap-step;
+}
+
+.aptitude-roadmap-step::before {
+    content: counter(roadmap-step);
+    position: absolute;
+    top: 17px;
+    left: 16px;
+    display: grid;
+    place-items: center;
+    width: 29px;
+    height: 29px;
+    color: #ffffff;
+    background: #059669;
+    border-radius: 50%;
+    font-weight: 800;
+}
+
+.aptitude-roadmap-step > strong {
+    color: #075b43;
+    line-height: 1.5;
+}
+
+.aptitude-roadmap-step > p {
+    margin: 7px 0;
+    color: #52665e;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.aptitude-roadmap-topics {
+    display: grid;
+    gap: 7px;
+    margin: 10px 0 0;
+    padding-left: 19px;
+    color: #315b49;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+@media (max-width: 700px) {
+    .aptitude-roadmap {
+        padding: 17px;
+    }
+
+    .aptitude-roadmap-step {
+        padding: 15px 13px 15px 52px;
+    }
+}
+
+/* 3D Aptitude Chapter Gallery */
+.aptitude-chapter-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.aptitude-chapter-card {
+    min-height: 225px;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 22px 16px;
+    text-align: center;
+    background: linear-gradient(145deg, #ffffff 0%, #ecfdf5 65%, #d1fae5 100%);
+    border: 1px solid #b7e8cf;
+    border-left: 1px solid #b7e8cf;
+    border-bottom: 5px solid #059669;
+    border-radius: 22px;
+    box-shadow: 0 9px 0 #a7d9bf, 0 14px 25px #075b431c;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.aptitude-chapter-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 13px 0 #a7d9bf, 0 22px 30px #075b4328;
+}
+
+.aptitude-chapter-top {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 5px;
+}
+
+.aptitude-chapter-icon {
+    display: grid;
+    place-items: center;
+    width: 88px;
+    height: 88px;
+    font-size: 48px;
+    line-height: 1;
+    background: linear-gradient(145deg, #ffffff, #a7f3d0 55%, #6ee7b7);
+    border: 1px solid #86dcb4;
+    border-radius: 25px;
+    box-shadow:
+        inset 4px 4px 8px #ffffff,
+        inset -5px -6px 10px #05966935,
+        0 8px 0 #69bd98,
+        0 13px 20px #04785730;
+    text-shadow: 0 3px 2px #075b4330;
+    transform: perspective(300px) rotateX(5deg);
+}
+
+.aptitude-chapter-card h3 {
+    margin: 5px 0;
+    color: #064e3b;
+    font-size: 18px;
+    font-weight: 850;
+}
+
+.aptitude-chapter-card-open {
+    display: inline-block;
+    margin-top: 3px;
+    padding: 8px 14px;
+    color: #047857;
+    background: #d1fae5;
+    border: 1px solid #a7f3d0;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+@media (max-width: 700px) {
+    .aptitude-chapter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+    }
+
+    .aptitude-chapter-card {
+        min-height: 190px;
+        padding: 16px 9px;
+    }
+
+    .aptitude-chapter-icon {
+        width: 70px;
+        height: 70px;
+        font-size: 39px;
+        border-radius: 20px;
+    }
+
+    .aptitude-chapter-card h3 {
+        font-size: 15px;
+    }
+
+    .aptitude-level {
+        font-size: 9px;
+    }
+}
+
+/* 3D icons for Aptitude learning sections */
+.aptitude-section-icon {
+    display: grid;
+    place-items: center;
+    width: 86px;
+    height: 86px;
+    margin: 0 0 16px;
+    border: 1px solid rgba(255,255,255,.85);
+    border-radius: 25px;
+    font-size: 46px;
+    line-height: 1;
+    background: linear-gradient(145deg, #ffffff, #d1fae5 55%, #a7f3d0);
+    box-shadow:
+        inset 0 3px 5px rgba(255,255,255,.9),
+        inset 0 -5px 8px rgba(4,120,87,.12),
+        0 7px 0 #6dbb99,
+        0 12px 22px rgba(16,80,58,.2);
+    text-shadow: 0 3px 3px rgba(0,0,0,.12);
+}
+.aptitude-roadmap-icon {
+    background: linear-gradient(145deg, #ffffff, #d1fae5 55%, #a7f3d0);
+    box-shadow: inset 0 3px 5px rgba(255,255,255,.9), inset 0 -5px 8px rgba(4,120,87,.12), 0 7px 0 #69bd98, 0 12px 22px rgba(16,80,58,.2);
+}
+.aptitude-synopsis-icon {
+    background: linear-gradient(145deg, #ffffff, #ccfbf1 55%, #99f6e4);
+    box-shadow: inset 0 3px 5px rgba(255,255,255,.9), inset 0 -5px 8px rgba(13,148,136,.12), 0 7px 0 #5db6a9, 0 12px 22px rgba(16,80,58,.2);
+}
+.aptitude-quiz-icon {
+    background: linear-gradient(145deg, #fffdf4, #fef3c7 55%, #fde68a);
+    box-shadow: inset 0 3px 5px rgba(255,255,255,.9), inset 0 -5px 8px rgba(180,120,20,.12), 0 7px 0 #d7b65f, 0 12px 22px rgba(80,60,16,.18);
+}
+@media (max-width: 600px) {
+    .aptitude-section-icon {
+        width: 72px;
+        height: 72px;
+        border-radius: 21px;
+        font-size: 39px;
+    }
+}
+
+/* Independent Roadmap, Synopsis and Quiz navigation */
+.aptitude-section-nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding: 12px;
+    background: #ecfdf5;
+    border: 1px solid #ccebd9;
+    border-radius: 18px;
+}
+
+.aptitude-section-nav-button {
+    min-width: 0;
+    padding: 16px 10px;
+    color: #075b43;
+    background: #ffffff;
+    border: 1px solid #b7e4ce;
+    border-radius: 13px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.aptitude-section-nav-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(4, 120, 87, .14);
+}
+
+.aptitude-section-nav-button.active {
+    color: #ffffff;
+    background: linear-gradient(135deg, #047857, #10b981);
+    border-color: #047857;
+    box-shadow: 0 5px 0 #065f46, 0 9px 16px rgba(4, 120, 87, .2);
+}
+
+.aptitude-section-content {
+    min-width: 0;
+}
+
+@media (max-width: 480px) {
+    .aptitude-section-nav {
+        gap: 7px;
+        padding: 8px;
+    }
+
+    .aptitude-section-nav-button {
+        padding: 13px 4px;
+        font-size: 12px;
+        border-radius: 10px;
+    }
+}

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#047857">
+    <title>Hostel Management | CampusOS</title>
+    <link rel="stylesheet" href="student-hostel.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="student-home.html">
+            <span class="brand-mark">C</span>
+            <span>CampusOS <small>STUDENT PORTAL</small></span>
+        </a>
+        <div class="top-actions">
+            <a class="back-link" href="student-home.html">← Student Dashboard</a>
+            <button id="logoutButton" class="logout-button" type="button">Logout</button>
+        </div>
+    </header>
+
+    <main class="page-container">
+        <section class="welcome-section hostel-view" data-hostel-view="overview">
+            <div>
+                <p class="eyebrow">STUDENT SERVICES</p>
+                <h1>Hostel Management</h1>
+                <p>Apply for hostel accommodation and track your application.</p>
+            </div>
+            <div class="welcome-icon">🏠</div>
+        </section>
+
+
+        <nav class="hostel-section-nav" id="hostelSectionNavigation" aria-label="Hostel dashboard sections">
+            <button type="button" class="hostel-nav-button active" data-hostel-target="overview">🏠 Overview</button>
+            <button type="button" class="hostel-nav-button" data-hostel-target="profile">👤 Student Profile</button>
+            <button type="button" class="hostel-nav-button" data-hostel-target="application">📝 Hostel Application</button>
+            <button type="button" class="hostel-nav-button" data-hostel-target="status">📋 Application Status</button>
+            <button type="button" class="hostel-nav-button" data-hostel-target="notices">📢 Hostel Notices</button>
+            <button type="button" class="hostel-nav-button" data-hostel-target="complaints">🛠️ Complaints</button>
+            <button type="button" class="hostel-nav-button" data-hostel-target="complaint-history">📁 Complaint History</button>
+            <button type="button" class="hostel-nav-button" data-hostel-target="outing">🎫 Outing Pass</button>
+            <button type="button" class="hostel-nav-button" data-hostel-target="outing-history">🕘 Outing History</button>
+        </nav>
+
+        <div id="pageMessage" class="message" role="status" hidden></div>
+
+        <section class="panel profile-panel hostel-view" data-hostel-view="profile">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR DETAILS</p>
+                    <h2>Student Profile</h2>
+                </div>
+                <span class="read-only-tag">Verified account</span>
+            </div>
+            <div id="studentProfile" class="profile-grid">
+                <p class="loading-text">Loading your student details...</p>
+            </div>
+        </section>
+
+        <section class="panel application-panel hostel-view" data-hostel-view="application">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">HOSTEL REQUEST</p>
+                    <h2>Hostel Application</h2>
+                    <p class="section-description">Explain why you need hostel accommodation.</p>
+                </div>
+                <span class="form-icon">📝</span>
+            </div>
+
+            <div id="applicationNotice" class="application-notice" hidden></div>
+
+            <form id="hostelApplicationForm">
+                <label for="preferredBlock">Preferred hostel block <span>(optional)</span></label>
+                <input id="preferredBlock" name="preferredBlock" type="text"
+                       maxlength="60" placeholder="Example: Block A">
+
+                <label for="applicationReason">Reason for requesting hostel accommodation</label>
+                <textarea id="applicationReason" name="reason" rows="5"
+                          minlength="10" maxlength="1000" required
+                          placeholder="Explain your accommodation requirement (10–1000 characters)..."></textarea>
+                <div class="field-hint">Minimum 10 characters. Maximum 1000 characters.</div>
+
+                <div class="form-footer">
+                    <p id="formMessage" class="form-message" role="status"></p>
+                    <button id="submitApplicationButton" class="primary-button" type="submit">
+                        Submit Application
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel status-panel hostel-view" data-hostel-view="status">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">TRACK YOUR REQUEST</p>
+                    <h2>Application Status</h2>
+                </div>
+                <button id="refreshApplicationsButton" class="secondary-button" type="button">
+                    ↻ Refresh
+                </button>
+            </div>
+            <div id="applicationHistory" class="application-history">
+                <p class="loading-text">Loading application history...</p>
+            </div>
+        </section>
+
+
+        <section class="panel hostel-view" id="studentHostelNoticesSection" data-hostel-view="notices">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">HOSTEL ANNOUNCEMENTS</p>
+            <h2>Hostel Notices</h2>
+            <p class="section-description">Read the latest announcements published by the Hostel Warden.</p>
+        </div>
+        <span class="form-icon">📢</span>
+    </div>
+    <div class="section-heading">
+        <span class="section-description">Published notices</span>
+        <button id="refreshStudentHostelNoticesButton" class="secondary-button" type="button">↻ Refresh</button>
+    </div>
+    <div id="studentHostelNotices" class="application-history">
+        <p class="loading-text">Loading hostel notices...</p>
+    </div>
+</section>
+
+<div id="hostelResidentNotice" class="application-notice" hidden>
+  Hostel complaints and outing passes are available only to students who have an active hostel room allocation.
+</div>
+
+<div id="hostelComplaintsSection" hidden>
+<section class="panel complaint-panel hostel-view" data-hostel-view="complaints">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">STUDENT SUPPORT</p>
+                    <h2>Hostel Complaints</h2>
+                    <p class="section-description">Report hostel issues and track updates from the Warden.</p>
+                </div>
+                <span class="form-icon">📢</span>
+            </div>
+
+            <form id="hostelComplaintForm">
+                <label for="complaintCategory">Complaint category</label>
+                <select id="complaintCategory" name="category" required>
+                    <option value="">Select a category</option>
+                    <option value="Room Maintenance">Room Maintenance</option>
+                    <option value="Cleanliness">Cleanliness</option>
+                    <option value="Water Supply">Water Supply</option>
+                    <option value="Electricity">Electricity</option>
+                    <option value="Food">Food</option>
+                    <option value="Security">Security</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label for="complaintSubject">Complaint subject</label>
+                <input id="complaintSubject" name="subject" type="text"
+                    minlength="5" maxlength="120" required
+                    placeholder="Briefly describe the issue">
+
+                <label for="complaintDescription">Complaint details</label>
+                <textarea id="complaintDescription" name="description" rows="5"
+                    minlength="10" maxlength="2000" required
+                    placeholder="Explain the issue (10–2000 characters)..."></textarea>
+                <div class="field-hint">Minimum 10 characters. Maximum 2000 characters.</div>
+
+                <div class="form-footer">
+                    <p id="complaintFormMessage" class="form-message" role="status"></p>
+                    <button id="submitComplaintButton" class="primary-button" type="submit">
+                        Submit Complaint
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel complaint-history-panel hostel-view" data-hostel-view="complaint-history">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">TRACK YOUR ISSUE</p>
+                    <h2>My Complaint History</h2>
+                </div>
+                <button id="refreshComplaintsButton" class="secondary-button" type="button">
+                    ↻ Refresh
+                </button>
+            </div>
+            <div id="hostelComplaintHistory" class="application-history">
+                <p class="loading-text">Loading complaint history...</p>
+            </div>
+        </section>
+</div>
+
+
+
+        <div id="hostelOutingNotice" class="application-notice" hidden>
+            Outing passes are available only to students with an active hostel room allocation.
+        </div>
+
+        <div id="hostelOutingSection" hidden>
+            <section class="panel complaint-panel hostel-view" data-hostel-view="outing">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">HOSTEL RESIDENT SERVICES</p>
+                        <h2>One-Day Hostel Outing Pass</h2>
+                        <p class="section-description">Submit your outing details before leaving. Your status becomes Outside immediately after the pass is issued.</p>
+                    </div>
+                    <span class="form-icon">🎫</span>
+                </div>
+
+                <form id="hostelOutingForm">
+                    <label for="outingType">Outing type</label>
+                    <select id="outingType" name="outingType" required>
+                        <option value="">Select outing type</option>
+                        <option value="Home Visit">Home Visit</option>
+                        <option value="Medical">Medical</option>
+                        <option value="Emergency">Emergency</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <div class="leave-date-grid">
+                        <div>
+                            <label for="outingDate">Outing date</label>
+                            <input id="outingDate" name="outingDate" type="date" required>
+                        </div>
+                        <div>
+                            <label for="outingDepartureTime">Departure time</label>
+                            <input id="outingDepartureTime" name="departureTime" type="time" required>
+                        </div>
+                    </div>
+
+                    <label for="outingDestination">Destination</label>
+                    <input id="outingDestination" name="destination" type="text" minlength="2" maxlength="200" required placeholder="Enter your destination">
+
+                    <label for="outingReason">Reason for outing</label>
+                    <textarea id="outingReason" name="reason" rows="4" minlength="10" maxlength="1000" required placeholder="Explain your outing reason (10–1000 characters)..."></textarea>
+
+                    <div class="field-hint">One-day pass only. Return date and time are automatically recorded after successful GPS check-in at the hostel.</div>
+
+                    <div class="form-footer">
+                        <p id="outingFormMessage" class="form-message" role="status"></p>
+                        <button id="submitOutingButton" class="primary-button" type="submit">Issue Outing Pass</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="panel complaint-history-panel hostel-view" data-hostel-view="outing-history">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">YOUR DIGITAL PASS</p>
+                        <h2>My Outing Passes</h2>
+                    </div>
+                    <button id="refreshOutingsButton" class="secondary-button" type="button">↻ Refresh</button>
+                </div>
+
+                <div id="hostelOutingHistory" class="application-history">
+                    <p class="loading-text">Loading outing passes...</p>
+                </div>
+            </section>
+        </div>
+
+        <footer class="page-footer">
+            © 2026 CampusOS — Intelligent Campus Management System
+        </footer>
+    </main>
+
+    <script src="student-hostel.js"></script>
+</body>
+</html>

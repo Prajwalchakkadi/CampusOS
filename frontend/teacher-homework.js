@@ -26,7 +26,7 @@
             ...options,
             headers: {
                 Authorization: `Bearer ${token}`,
-                ...(options.body ? { "Content-Type": "application/json" } : {}),
+                ...(options.body && !(options.body instanceof FormData) ? { "Content-Type": "application/json" } : {}),
                 ...options.headers
             }
         });
@@ -112,6 +112,20 @@
         return node;
     }
 
+    function openProtectedPdf(path) {
+        const tab = window.open("about:blank", "_blank");
+        request(path)
+            .then(data => {
+                if (!data.url) throw new Error("PDF link was not returned.");
+                if (tab) tab.location.replace(data.url);
+                else window.location.href = data.url;
+            })
+            .catch(error => {
+                if (tab) tab.close();
+                alert(error.message);
+            });
+    }
+
     async function loadAssignments() {
         const data = await request("/api/teacher/assignments");
 
@@ -184,6 +198,15 @@
                     item.instructions
                 ));
 
+                if (item.questionPdfAvailable) {
+                    const questionPdfButton = element("button", "", "Download Question PDF");
+                    questionPdfButton.type = "button";
+                    questionPdfButton.addEventListener("click", () =>
+                        openProtectedPdf(`/api/homework/${encodeURIComponent(item.id)}/question-pdf`)
+                    );
+                    card.appendChild(questionPdfButton);
+                }
+
                 const button = element(
                     "button",
                     "",
@@ -249,9 +272,26 @@
         status.textContent = "Publishing homework...";
 
         try {
+            const pdfFile = $("homeworkQuestionPdf").files[0];
+            if (
+                !pdfFile ||
+                !/\.pdf$/i.test(pdfFile.name) ||
+                pdfFile.size > 10 * 1024 * 1024 ||
+                (pdfFile.type && !["application/pdf", "application/octet-stream"].includes(pdfFile.type))
+            ) {
+                status.textContent = "Choose a valid PDF file (maximum 10 MB).";
+                return;
+            }
+
+            const formData = new FormData();
+            Object.entries(details).forEach(([key, value]) => {
+                formData.append(key, String(value));
+            });
+            formData.append("questionPdf", pdfFile);
+
             const data = await request("/api/homework", {
                 method: "POST",
-                body: JSON.stringify(details)
+                body: formData
             });
 
             status.textContent = data.message;
@@ -299,7 +339,8 @@
 
             data.submissions.forEach(submission => {
                 const card = element("article", "homework-submission");
-                const name = assignedStudents.get(submission.studentUid) ||
+                const name = submission.studentName ||
+                    assignedStudents.get(submission.studentUid) ||
                     "Student";
 
                 card.appendChild(element("h4", "", name));
@@ -313,6 +354,17 @@
                     "",
                     `Submitted: ${formatDate(submission.submittedAt)}`
                 ));
+
+                if (submission.answerPdfAvailable) {
+                    const answerPdfButton = element("button", "", "Download Student Answer PDF");
+                    answerPdfButton.type = "button";
+                    answerPdfButton.addEventListener("click", () =>
+                        openProtectedPdf(
+                            `/api/homework/${encodeURIComponent(item.id)}/submissions/${encodeURIComponent(submission.studentUid)}/pdf`
+                        )
+                    );
+                    card.appendChild(answerPdfButton);
+                }
 
                 if (submission.text) {
                     const text = element("p", "", submission.text);

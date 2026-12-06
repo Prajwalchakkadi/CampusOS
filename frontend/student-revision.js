@@ -114,6 +114,8 @@ let quizIndex = 0;
 let quizScore = 0;
 let quizAnswered = false;
 let quizFinished = false;
+let activeQuizQuestions = null;
+let activeQuizLabel = "";
 
 function readStorage(key, fallback) {
   try {
@@ -571,7 +573,13 @@ function showMode(nextMode) {
   if (mode === "questionbank") renderQuestionBank();
 }
 
-function startQuiz() {
+function startQuiz(questions = subjects[subject].quiz, label = subject) {
+  if (!Array.isArray(questions) || questions.length === 0) {
+    setRevisionStatus("No quiz questions are available.", true);
+    return;
+  }
+  activeQuizQuestions = questions;
+  activeQuizLabel = label;
   quizIndex = 0;
   quizScore = 0;
   quizAnswered = false;
@@ -580,8 +588,8 @@ function startQuiz() {
 }
 
 function renderQuiz() {
-  const questions = subjects[subject].quiz;
-  $("revisionQuizSubject").textContent = subject.toUpperCase();
+  const questions = activeQuizQuestions || subjects[subject].quiz;
+  $("revisionQuizSubject").textContent = activeQuizLabel.toUpperCase();
   $("revisionFeedback").textContent = "";
   $("revisionQuizNext").hidden = false;
   $("revisionQuizNext").disabled = true;
@@ -615,7 +623,7 @@ function chooseAnswer(selected) {
   if (quizAnswered || quizFinished) return;
   quizAnswered = true;
 
-  const question = subjects[subject].quiz[quizIndex];
+  const question = (activeQuizQuestions || subjects[subject].quiz)[quizIndex];
   const buttons = [...$("revisionOptions").children];
   const correct = selected === question[2];
 
@@ -634,7 +642,7 @@ function chooseAnswer(selected) {
 
 function finishQuiz() {
   quizFinished = true;
-  const total = subjects[subject].quiz.length;
+  const total = (activeQuizQuestions || subjects[subject].quiz).length;
   const percentage = Math.round((quizScore / total) * 100);
 
   lastScore = `${percentage}%`;
@@ -666,7 +674,7 @@ function finishQuiz() {
   const retry = document.createElement("button");
   retry.type = "button";
   retry.textContent = "↻ Try Again";
-  retry.addEventListener("click", startQuiz);
+  retry.addEventListener("click", () => startQuiz(activeQuizQuestions, activeQuizLabel));
 
   result.append(heading, message, retry);
   updateStats();
@@ -731,6 +739,61 @@ $("revisionQuizNext").addEventListener("click", () => {
   quizIndex++;
   quizAnswered = false;
   renderQuiz();
+});
+
+$("revisionAiGenerate").addEventListener("click", async () => {
+  const button = $("revisionAiGenerate");
+  const status = $("revisionAiStatus");
+  const topic = $("revisionAiTopic").value.trim();
+  const difficulty = $("revisionAiDifficulty").value;
+  const count = Number($("revisionAiCount").value);
+
+  if (!topic) {
+    status.textContent = "Please enter a topic first.";
+    $("revisionAiTopic").focus();
+    return;
+  }
+
+  if (!auth.currentUser) {
+    status.textContent = "Please sign in to generate AI practice.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Generating practice...";
+  status.textContent = "Nexus AI is preparing your questions. Please wait.";
+
+  try {
+    const token = await auth.currentUser.getIdToken(true);
+    const response = await fetch(`${window.location.origin}/api/student/ai/practice`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}`
+      },
+      body: JSON.stringify({
+        subject,
+        topic,
+        difficulty,
+        count
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success || !Array.isArray(result.questions) || !result.questions.length) {
+      throw new Error(result.message || "Unable to generate practice questions.");
+    }
+
+    startQuiz(result.questions, `${subject} · ${topic} · AI`);
+    status.textContent = `Your ${result.questions.length}-question AI practice quiz is ready!`;
+  } catch (error) {
+    console.error("Nexus AI practice:", error);
+    status.textContent = error.message || "AI practice is temporarily unavailable. Please try again.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "✦ Generate AI Practice";
+  }
 });
 
 $("revisionCreateForm").addEventListener("submit", event => {

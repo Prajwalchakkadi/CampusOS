@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#075b43">
+    <title>CampusOS | Technical Interview Roadmap</title>
+    <link rel="stylesheet" href="student-placement-roadmap.css">
+</head>
+<body data-roadmap="technical">
+<div class="app">
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-icon">C</div>
+            <div><h2>CampusOS</h2><span>STUDENT INTELLIGENCE</span></div>
+        </div>
+        <a class="back-link" href="student-placement-preparation.html">← Placement Preparation</a>
+        <div class="side-heading">PLACEMENT DEVELOPMENT</div>
+        <div class="side-info"><span class="online-dot"></span> Technical Interview Learning Centre</div>
+        <a class="mode-side" href="student-career-guidance.html">🚀 Career Guidance</a>
+                <a class="mode-side" href="student-aptitude-roadmap.html">🧠 Aptitude Roadmap</a>
+        <a class="mode-side" href="student-coding-roadmap.html">💻 Coding Roadmap</a>
+        <a class="mode-side active" href="student-technical-roadmap.html">⚙️ Technical Roadmap</a>
+        <a class="mode-side" href="student-hr-roadmap.html">🤝 HR Roadmap</a>
+        <a class="mode-side" href="student-resume-roadmap.html">📄 Resume Roadmap</a>
+        <a class="mode-side" href="student-placement-tracker.html">📈 Progress Tracker</a>
+        <div class="sidebar-bottom"><a href="student-home.html">⌂ Student Dashboard</a></div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <button class="menu-btn" id="menuBtn" type="button" aria-label="Open navigation">☰</button>
+            <div>
+                <h3>Technical Roadmap</h3>
+                <span class="status"><span class="online-dot"></span> Your aptitude preparation journey</span>
+            </div>
+            <div class="top-avatar">AR</div>
+        </header>
+
+        <section class="smart-planner-view placement-view">
+            <div class="planner-heading">
+                <span class="eyebrow">CAMPUSOS · PLACEMENT DEVELOPMENT CENTRE</span>
+                <h1>Master <span>Technical Interviews</span></h1>
+                <p>Master core computer science concepts and prepare to explain your projects confidently in technical interviews.</p>
+            </div>
+
+            <div class="placement-overview">
+                <div class="placement-stat">
+                    <span>OVERALL PLACEMENT PROGRESS</span>
+                    <strong id="roadmapPercentage">0%</strong>
+                </div>
+                <div class="placement-progress-track">
+                    <div id="roadmapProgressBar"></div>
+                </div>
+                <p id="roadmapCompleted">0 / 20 completed</p>
+            </div>
+
+            <div id="roadmapContent"></div>
+
+            <section class="placement-tracker">
+                <h2>Your Technical Roadmap</h2>
+                <p>Complete each milestone as you practise. Your progress is saved on this device.</p>
+                <button type="button" id="resetPlacementProgress" class="reset-progress-btn">Reset all placement progress</button>
+                <p id="roadmapStatus" role="status" aria-live="polite"></p>
+            </section>
+        </section>
+    </main>
+</div>
+<script src="student-placement-roadmap.js"></script>
+</body>
+</html>

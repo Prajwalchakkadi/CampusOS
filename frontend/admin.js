@@ -178,7 +178,19 @@ function createApplicationCard(student, applicationId) {
     status.textContent =
         "Status: " + (student.status || "pending");
 
-    card.append(name, email, registration, status);
+
+  const academic = document.createElement("p");
+  academic.textContent =
+    "College: " + (student.collegeName || "Not provided") +
+    " | Course: " + (student.courseName || "Not provided") +
+    " | Semester: " + (student.semester || "Not provided") +
+    " | Class: " + (student.className || "Not provided") +
+    " | Section: " + (student.section || "Not provided") +
+    " | Joining: " + (student.dateOfJoining || "Not provided") +
+    " | Father's occupation: " + (student.fatherOccupation || "Not provided") +
+    " | Mother's occupation: " + (student.motherOccupation || "Not provided");
+
+  card.append(name, email, registration, academic, status);
 
     const currentStatus =
         String(student.status || "pending").toLowerCase();
@@ -552,5 +564,3 @@ teacherForm.addEventListener("submit", async (event) => {
     }
 
 });
-
-

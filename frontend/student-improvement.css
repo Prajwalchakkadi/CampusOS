@@ -1,0 +1,408 @@
+:root {
+  --green: #16A34A;
+  --dark-green: #166534;
+  --light-green: #F0FDF4;
+  --border: #DCFCE7;
+  --text: #172B20;
+  --muted: #64748B;
+  --surface: #FFFFFF;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #F8FAFC;
+  color: var(--text);
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.topbar {
+  height: 66px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.back-link {
+  color: var(--dark-green);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.brand {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.brand span,
+.hero h1 span {
+  color: var(--green);
+}
+
+.top-icon {
+  font-size: 25px;
+}
+
+.container {
+  width: min(1150px, 92%);
+  margin: 30px auto;
+}
+
+.hero {
+  min-height: 280px;
+  padding: 38px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: linear-gradient(120deg, #ECFDF5, #DCFCE7 60%, #F0FDF4);
+}
+
+.hero-copy {
+  max-width: 650px;
+}
+
+.eyebrow {
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.hero h1 {
+  margin: 13px 0;
+  font-size: clamp(30px, 5vw, 47px);
+  line-height: 1.12;
+}
+
+.hero-copy p,
+.section-heading p {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.refresh-btn {
+  margin-top: 12px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--dark-green);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.refresh-btn:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.hero-art {
+  min-width: 210px;
+  height: 190px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.hero-orbit {
+  position: absolute;
+  width: 175px;
+  height: 175px;
+  border: 2px dashed #86EFAC;
+  border-radius: 50%;
+}
+
+.hero-symbol {
+  width: 112px;
+  height: 112px;
+  display: grid;
+  place-items: center;
+  border-radius: 28px;
+  background: white;
+  box-shadow: 0 15px 35px #16653420;
+  font-size: 57px;
+  transform: rotate(-7deg);
+}
+
+.hero-caption {
+  position: absolute;
+  bottom: 0;
+  color: var(--dark-green);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.status-message {
+  margin: 18px 3px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.section-heading {
+  margin: 35px 0 17px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.section-heading h2 {
+  margin: 7px 0 0;
+  font-size: 25px;
+}
+
+.section-heading p {
+  margin: 6px 0 0;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.stat-card,
+.panel,
+.recommendation-card {
+  background: var(--surface);
+  border: 1px solid #E2E8F0;
+  border-radius: 17px;
+  box-shadow: 0 5px 18px #0F172A08;
+}
+
+.stat-card {
+  min-height: 155px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.stat-icon {
+  font-size: 24px;
+}
+
+.stat-label {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.stat-card strong {
+  color: var(--dark-green);
+  font-size: 29px;
+}
+
+.stat-card small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.content-section {
+  margin-top: 38px;
+  scroll-margin-top: 20px;
+}
+
+.content-section .section-heading {
+  margin-bottom: 15px;
+}
+
+.panel {
+  padding: 22px;
+  min-height: 90px;
+}
+
+.empty-state {
+  padding: 18px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 13px;
+}
+
+.data-list {
+  display: grid;
+  gap: 12px;
+}
+
+.data-row {
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+}
+
+.data-main {
+  min-width: 0;
+}
+
+.data-main strong {
+  display: block;
+  font-size: 14px;
+}
+
+.data-main small {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.data-value {
+  flex-shrink: 0;
+  color: var(--dark-green);
+  font-weight: 800;
+  text-align: right;
+}
+
+.progress-track {
+  width: 100%;
+  height: 8px;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #E2E8F0;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #16A34A, #4ADE80);
+}
+
+.status-pill {
+  display: inline-block;
+  margin-top: 7px;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #F1F5F9;
+  color: #475569;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: capitalize;
+}
+
+.status-pill.good {
+  background: #DCFCE7;
+  color: #166534;
+}
+
+.status-pill.warning {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+.status-pill.danger {
+  background: #FEE2E2;
+  color: #991B1B;
+}
+
+.recommendations-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.recommendation-card {
+  padding: 20px;
+}
+
+.recommendation-card h3 {
+  margin: 0 0 9px;
+  font-size: 15px;
+}
+
+.recommendation-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+footer {
+  margin-top: 55px;
+  padding: 22px 0;
+  border-top: 1px solid #E2E8F0;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+@media (max-width: 800px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero-art {
+    min-width: 150px;
+    transform: scale(.85);
+  }
+}
+
+@media (max-width: 520px) {
+  .topbar {
+    padding: 0 4%;
+  }
+
+  .container {
+    width: 94%;
+    margin-top: 16px;
+  }
+
+  .hero {
+    padding: 28px 22px;
+  }
+
+  .hero-art {
+    display: none;
+  }
+
+  .stats-grid {
+    gap: 10px;
+  }
+
+  .stat-card {
+    min-height: 140px;
+    padding: 15px;
+  }
+
+  .stat-card strong {
+    font-size: 25px;
+  }
+
+  .section-heading h2 {
+    font-size: 21px;
+  }
+
+  .panel {
+    padding: 13px;
+  }
+
+  .data-row {
+    padding: 12px;
+  }
+
+  .recommendations-grid {
+    grid-template-columns: 1fr;
+  }
+}

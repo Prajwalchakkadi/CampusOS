@@ -35,6 +35,10 @@
         <button class="mode-side" data-mode="Exam">🎯 Exam Preparation</button>
         <button class="mode-side" data-mode="Notes">📝 Notes Generator</button>
 
+        <div class="side-heading">SMART TOOLS</div>
+        <button class="mode-side" id="smartPlannerBtn">📅 Smart Study Planner</button>
+        <button class="mode-side" id="careerGuidanceBtn">🚀 Career & Placement Guidance</button>
+
         <div class="sidebar-bottom">
             <button id="clearHistoryBtn" class="clear-btn">🗑 Clear conversation history</button>
             <a href="student-home.html">⌂ Student Dashboard</a>
@@ -51,7 +55,84 @@
             <div class="top-avatar">AI</div>
         </header>
 
-        <section class="chat-area" id="chatArea">
+        <section class="smart-planner-view" id="smartPlannerView" hidden>
+            <div class="planner-heading">
+                <span class="eyebrow">NEXUS AI · PERSONAL STUDY COACH</span>
+                <h1>Your Smart <span>Study Planner</span></h1>
+                <p>Generate a realistic study timetable using your CampusOS study goals, progress and pending tasks.</p>
+            </div>
+
+            <div class="planner-data-card">
+                <h3>📊 Your saved study data</h3>
+                <div id="smartPlannerSummary">Your saved planner data will appear here.</div>
+            </div>
+
+            <div class="planner-input-card">
+                <label for="smartExamDate">Upcoming exam date (optional)</label>
+                <input type="date" id="smartExamDate">
+                <label for="smartPriorityTopics">Topics you want to prioritise (optional)</label>
+                <textarea id="smartPriorityTopics" rows="3" maxlength="1000"
+                    placeholder="Example: Semiconductor, Superconductor, Nanomaterials"></textarea>
+                <button type="button" id="generateSmartPlanBtn">✦ Generate my study timetable</button>
+                <p id="smartPlannerStatus" role="status"></p>
+            </div>
+
+            <div class="planner-result-card" id="smartPlannerResult" hidden>
+                <h3>✦ Your AI-generated timetable</h3>
+                <div id="smartPlannerAnswer"></div>
+            </div>
+        </section>
+
+        <section class="smart-planner-view career-guidance-view" id="careerGuidanceView" hidden>
+        <div class="planner-heading">
+            <span class="eyebrow">NEXUS AI · CAREER DEVELOPMENT COACH</span>
+            <h1>Build Your <span>Career & Placement Roadmap</span></h1>
+            <p>Discover career paths, identify skill gaps, build projects and prepare for placements with personalised AI guidance.</p>
+        </div>
+
+        <div class="planner-input-card career-input-card">
+            <h3>🎯 Your career profile</h3>
+
+            <label for="careerTarget">Target career path</label>
+            <select id="careerTarget">
+                <option value="Cloud Computing and DevOps">Cloud Computing & DevOps</option>
+                <option value="Artificial Intelligence and Machine Learning">AI & Machine Learning</option>
+                <option value="Full Stack Development">Full Stack Development</option>
+                <option value="Cybersecurity">Cybersecurity</option>
+                <option value="Data Science and Analytics">Data Science & Analytics</option>
+                <option value="Other or undecided">Explore careers / Not decided</option>
+            </select>
+
+            <label for="careerYear">Current engineering year</label>
+            <select id="careerYear">
+                <option value="1st year">1st Year</option>
+                <option value="2nd year">2nd Year</option>
+                <option value="3rd year">3rd Year</option>
+                <option value="4th year">4th Year</option>
+            </select>
+
+            <label for="careerSkills">Your current skills (optional)</label>
+            <textarea id="careerSkills" rows="3" maxlength="1000"
+                placeholder="Example: C programming, Python basics, HTML, CSS, Git..."></textarea>
+
+            <label for="careerWeeklyHours">Hours available for career preparation per week</label>
+            <input type="number" id="careerWeeklyHours" min="1" max="60" value="10">
+
+            <label for="careerGoal">Placement goal or interests (optional)</label>
+            <textarea id="careerGoal" rows="3" maxlength="1000"
+                placeholder="Example: Prepare for software engineering placements, improve problem-solving, build strong projects..."></textarea>
+
+            <button type="button" id="generateCareerPlanBtn">✦ Generate my career roadmap</button>
+            <p id="careerGuidanceStatus" role="status"></p>
+        </div>
+
+        <div class="planner-result-card" id="careerGuidanceResult" hidden>
+            <h3>🚀 Your personalised career roadmap</h3>
+            <div id="careerGuidanceAnswer"></div>
+        </div>
+    </section>
+
+    <section class="chat-area" id="chatArea">
             <div class="welcome" id="welcomeScreen">
                 <div class="ai-orb">✦</div>
                 <span class="eyebrow">YOUR CAMPUSOS LEARNING PARTNER</span>

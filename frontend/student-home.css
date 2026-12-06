@@ -940,3 +940,67 @@ main,
 .sidebar {
     position: fixed;
 }
+
+/* ==========================================
+   STUDENT SETTINGS - DASHBOARD PREFERENCES
+========================================== */
+
+.welcome-row[hidden],
+.module-card[hidden] {
+  display: none !important;
+}
+
+/* Dashboard dark theme */
+body[data-campus-theme="dark"] {
+  --bg: #0B1713;
+  --white: #14251E;
+  --ink: #E0F2E9;
+  --muted: #A0B7AA;
+  --line: #294438;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+body[data-campus-theme="dark"] .topbar {
+  background: rgba(20, 37, 30, .92);
+  border-bottom-color: #294438;
+  color: #E0F2E9;
+}
+
+body[data-campus-theme="dark"] .breadcrumb,
+body[data-campus-theme="dark"] .footer {
+  color: #A0B7AA;
+}
+
+body[data-campus-theme="dark"] .welcome-row h1,
+body[data-campus-theme="dark"] .section-heading h2 {
+  color: #E0F2E9;
+}
+
+body[data-campus-theme="dark"] .welcome-row h1 span,
+body[data-campus-theme="dark"] .eyebrow {
+  color: #34D399;
+}
+
+body[data-campus-theme="dark"] .module-card {
+  background: linear-gradient(145deg, #193329, #14251E);
+  border-color: #294438;
+  box-shadow: 0 5px 0 #203B30, 0 10px 22px rgba(0, 0, 0, .2);
+}
+
+body[data-campus-theme="dark"] .module-card h3 {
+  color: #E0F2E9;
+}
+
+body[data-campus-theme="dark"] .module-card p {
+  color: #A0B7AA;
+}
+
+body[data-campus-theme="dark"] .notice-placeholder {
+  background: linear-gradient(145deg, #193329, #14251E);
+  color: #D1FAE5;
+}
+
+body[data-campus-theme="dark"] .live-dot {
+  box-shadow: 0 0 0 5px #174A36;
+}

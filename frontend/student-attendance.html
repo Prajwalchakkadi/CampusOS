@@ -105,31 +105,39 @@
       </div>
     </section>
 
-    <!-- QR ATTENDANCE -->
-
+    <!-- CLASSROOM ATTENDANCE: GPS GATE -->
     <section class="attendance-card">
-      <h2>QR Classroom Attendance</h2>
-      <p>Scan the active classroom QR code provided by your teacher.</p>
-
-      <video
-        id="qrVideo"
-        autoplay
-        muted
-        playsinline>
-      </video>
+      <h2>Classroom Face Attendance</h2>
+      <p>Select the active class session started by your teacher.</p>
 
       <div class="attendance-actions">
-        <button id="startQRScannerBtn" type="button">
-          Start QR Scanner
-        </button>
+        <select id="attendanceSessionSelect" aria-label="Active classroom session">
+          <option value="">Loading active class sessions...</option>
+        </select>
+      </div>
 
-        <button id="stopQRScannerBtn" type="button">
-          Stop Scanner
+      <div class="attendance-gps-panel">
+        <h3>📍 Classroom GPS Verification</h3>
+        <p id="attendanceGpsStatus" role="status" aria-live="polite">
+          GPS location will be requested after you select a class session.
+        </p>
+        <p id="attendanceGpsDetails">
+          A fresh GPS reading with accuracy of 30 metres or better is required.
+        </p>
+      </div>
+
+      <div class="attendance-actions">
+        <button id="verifyAttendanceLocationBtn" type="button">
+          Verify Classroom Location
         </button>
       </div>
 
-      <p id="qrScanMessage" aria-live="polite">
-        Scanner is ready.
+      <p id="attendanceFlowMessage" role="status" aria-live="polite">
+        Select an active class session to begin.
+      </p>
+      <p class="attendance-safety-note">
+        GPS verification alone never marks attendance. Face identity matching
+        and liveness verification are not yet available, so attendance remains disabled.
       </p>
     </section>
 
@@ -167,14 +175,23 @@
       <label class="consent-label">
         <input type="checkbox" id="faceConsent">
 
-        I voluntarily consent to face enrollment. I understand
-        that secure face verification is not active until the
-        provider is connected.
+        I voluntarily consent to CampusOS processing three face
+        samples to create encrypted biometric face templates.
+        Original camera images are not stored by the face service.
+        I understand that biometric data is sensitive and enrollment
+        is optional. Liveness detection is not yet implemented.
+        Face attendance remains disabled until identity and
+        anti-spoofing verification are properly validated.
       </label>
 
       <button id="enrollFaceBtn" type="button">
         Submit Face Enrollment Consent
       </button>
+      <div id="faceCaptureProgress">Face samples captured: 0/3</div>
+      <button id="captureFaceBtn" type="button" disabled>
+        Capture Face Sample
+      </button>
+
     </section>
 
     <!-- SUBJECT ATTENDANCE -->

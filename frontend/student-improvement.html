@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F0FDF4">
+  <title>CampusOS | Academic Improvement</title>
+  <link rel="stylesheet" href="student-improvement.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="student-home.html" class="back-link">← Dashboard</a>
+    <a href="student-home.html" class="brand">Campus<span>OS</span></a>
+    <div class="top-icon">📈</div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">CAMPUSOS · PERSONAL ACADEMIC CENTRE</span>
+        <h1>Your Academic <span>Improvement</span></h1>
+        <p>Understand your performance, identify learning gaps and build better study habits using your actual academic records.</p>
+        <button type="button" class="refresh-btn" id="refreshImprovement">↻ Refresh Academic Data</button>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-orbit"></div>
+        <div class="hero-symbol">📈</div>
+        <div class="hero-caption">LEARN · TRACK · IMPROVE</div>
+      </div>
+    </section>
+
+    <p id="improvementStatus" class="status-message" role="status">Loading your academic records...</p>
+
+    <section class="section-heading" id="overview">
+      <div>
+        <span class="eyebrow">YOUR CURRENT POSITION</span>
+        <h2>Academic Overview</h2>
+        <p>A snapshot calculated from your available records.</p>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card">
+        <span class="stat-icon">📊</span>
+        <span class="stat-label">Exam Average</span>
+        <strong id="examAverage">—</strong>
+        <small id="examCount">Approved results</small>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon">🎯</span>
+        <span class="stat-label">Attendance</span>
+        <strong id="attendancePercentage">—</strong>
+        <small id="attendanceCount">Class records</small>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon">📝</span>
+        <span class="stat-label">Pending Homework</span>
+        <strong id="pendingHomework">—</strong>
+        <small id="homeworkCount">Published homework</small>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon">📚</span>
+        <span class="stat-label">Subjects Tracked</span>
+        <strong id="subjectCount">—</strong>
+        <small>From your academic records</small>
+      </article>
+    </section>
+
+    <section class="content-section" id="marksAnalysis">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">EXAMINATION PERFORMANCE</span>
+          <h2>Marks Analysis</h2>
+          <p>Approved examination results grouped by subject.</p>
+        </div>
+      </div>
+      <div id="marksContent" class="panel">
+        <p class="empty-state">Loading examination results...</p>
+      </div>
+    </section>
+
+    <section class="content-section" id="attendanceAnalysis">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">CLASS PARTICIPATION</span>
+          <h2>Attendance Analysis</h2>
+          <p>Monitor your attendance and subject-wise participation.</p>
+        </div>
+      </div>
+      <div id="attendanceContent" class="panel">
+        <p class="empty-state">Loading attendance records...</p>
+      </div>
+    </section>
+
+    <section class="content-section" id="homeworkTracker">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">CONTINUOUS LEARNING</span>
+          <h2>Homework Tracker</h2>
+          <p>Track deadlines, submissions and evaluated work.</p>
+        </div>
+      </div>
+      <div id="homeworkContent" class="panel">
+        <p class="empty-state">Loading homework...</p>
+      </div>
+    </section>
+
+    <section class="content-section" id="improvementPlan">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">YOUR NEXT STEPS</span>
+          <h2>Improvement Plan</h2>
+          <p>Practical recommendations generated from your academic records.</p>
+        </div>
+      </div>
+      <div id="recommendationsContent" class="recommendations-grid">
+        <p class="empty-state">Preparing your improvement plan...</p>
+      </div>
+    </section>
+
+    <footer>© 2026 CampusOS | Intelligent Campus Management System</footer>
+  </main>
+
+  <script src="student-improvement.js"></script>
+</body>
+</html>

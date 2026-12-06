@@ -542,6 +542,34 @@
       </div>
 
       <div class="revision-content-panel" id="revisionQuizPanel" hidden>
+        <div class="revision-ai-practice">
+          <span class="revision-kicker">NEXUS AI PRACTICE</span>
+          <h3>Generate a Personalised Practice Quiz</h3>
+          <p>Choose a topic and difficulty to create a practice-only quiz.</p>
+          <label for="revisionAiTopic">Topic</label>
+          <input type="text" id="revisionAiTopic" maxlength="120"
+            placeholder="e.g. Semiconductor physics">
+          <div class="revision-ai-settings">
+            <div>
+              <label for="revisionAiDifficulty">Difficulty</label>
+              <select id="revisionAiDifficulty">
+                <option value="easy">Easy</option>
+                <option value="medium" selected>Medium</option>
+                <option value="hard">Hard</option>
+              </select>
+            </div>
+            <div>
+              <label for="revisionAiCount">Questions</label>
+              <select id="revisionAiCount">
+                <option value="3">3 Questions</option>
+                <option value="5" selected>5 Questions</option>
+                <option value="10">10 Questions</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" id="revisionAiGenerate">✦ Generate AI Practice</button>
+          <p id="revisionAiStatus" role="status" aria-live="polite"></p>
+        </div>
         <div class="revision-panel-heading">
           <div><span class="revision-kicker">TEST YOURSELF</span><h3>Knowledge Challenge</h3></div>
           <span id="revisionQuizPosition">Question 1</span>

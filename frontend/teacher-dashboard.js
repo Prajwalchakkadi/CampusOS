@@ -338,7 +338,7 @@ document.getElementById("sessionForm")
 
     const createBtn = document.getElementById("createBtn");
     createBtn.disabled = true;
-    createBtn.textContent = "GENERATING QR...";
+    createBtn.textContent = "STARTING SESSION...";
     sessionMessage.textContent = "";
 
     try {
@@ -391,7 +391,7 @@ document.getElementById("sessionForm")
 
     } finally {
         createBtn.disabled = false;
-        createBtn.innerHTML = "<span>＋</span> GENERATE ATTENDANCE QR";
+        createBtn.innerHTML = "<span>＋</span> START ATTENDANCE SESSION";
     }
 });
 
@@ -473,41 +473,60 @@ function displaySessions(sessions) {
         attendance.textContent =
             `Students scanned: ${Number(session.attendanceCount || 0)}`;
 
-        card.append(
-            title,
-            type,
-            room,
-            created,
-            status,
-            attendance
-        );
 
-        if (session.qrCodeDataUrl) {
-            const qrHeading = document.createElement("div");
-            qrHeading.className = "qr-heading";
-            qrHeading.textContent = "STUDENT ATTENDANCE QR";
+            status.textContent = session.status === "Closed"
+                ? "CLOSED"
+                : (isExpired ? "EXPIRED" : "ACTIVE");
 
-            const qrImage = document.createElement("img");
-            qrImage.src = session.qrCodeDataUrl;
-            qrImage.alt = "Attendance QR Code";
-            qrImage.className = "attendance-qr";
+            if (isExpired || session.status === "Closed") {
+                status.classList.add("expired");
+            }
 
-            const countdown = document.createElement("p");
-            countdown.className = "qr-countdown";
-            countdown.dataset.expiry = session.expiresAt || "";
+            attendance.textContent =
+                `Student verifications: ${Number(session.attendanceCount || 0)}`;
 
-            card.append(qrHeading, qrImage, countdown);
-        } else {
-            const noQR = document.createElement("p");
-            noQR.textContent = "QR code is not available.";
-            card.appendChild(noQR);
-        }
+            const expiry = document.createElement("p");
+            expiry.textContent = `Session expires: ${formatDate(session.expiresAt)}`;
 
-        sessionsList.appendChild(card);
+            card.append(title, type, room, created, status, attendance, expiry);
+
+            if (!isExpired && session.status !== "Closed") {
+                const closeButton = document.createElement("button");
+                closeButton.type = "button";
+                closeButton.textContent = "CLOSE SESSION";
+
+                closeButton.addEventListener("click", async () => {
+                    if (!confirm("Close this classroom attendance session?")) return;
+
+                    closeButton.disabled = true;
+                    try {
+                        const response = await fetch(
+                            `${API_URL}/api/teacher/sessions/${encodeURIComponent(session.id)}/close`,
+                            {
+                                method: "POST",
+                                headers: { Authorization: `Bearer ${token}` }
+                            }
+                        );
+
+                        const result = await response.json();
+                        if (!response.ok) {
+                            throw new Error(result.message || "Could not close session.");
+                        }
+
+                        sessionMessage.textContent = "Classroom session closed.";
+                        await loadTeacherDashboard();
+                    } catch (error) {
+                        sessionMessage.textContent = error.message;
+                        closeButton.disabled = false;
+                    }
+                });
+
+                card.appendChild(closeButton);
+            }
+
+            sessionsList.appendChild(card);
+
     });
-
-    updateCountdowns();
-    countdownInterval = setInterval(updateCountdowns, 1000);
 }
 
 // FORMAT DATE
@@ -521,34 +540,6 @@ function formatDate(value) {
     }
 
     return date.toLocaleString();
-}
-
-// UPDATE QR EXPIRY COUNTDOWN
-function updateCountdowns() {
-    document.querySelectorAll(".qr-countdown").forEach(countdown => {
-        const expiry = new Date(countdown.dataset.expiry).getTime();
-
-        if (!Number.isFinite(expiry)) {
-            countdown.textContent = "Expiry unavailable";
-            return;
-        }
-
-        const remaining = expiry - Date.now();
-
-        if (remaining <= 0) {
-            countdown.textContent = "QR EXPIRED — CREATE A NEW SESSION";
-            countdown.classList.add("expired");
-            return;
-        }
-
-        const minutes = Math.floor(remaining / 60000);
-        const seconds = Math.floor((remaining % 60000) / 1000);
-
-        countdown.textContent =
-            `QR EXPIRES IN ${minutes}:${String(seconds).padStart(2, "0")}`;
-
-        countdown.classList.remove("expired");
-    });
 }
 
 // REFRESH
@@ -637,6 +628,131 @@ async function loadAssignedStudents() {
     }
 }
 
+
+// ==========================================
+// CAMPUSOS TEACHER TIMETABLES
+// ==========================================
+
+const TIMETABLE_DAYS = [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday"
+];
+
+function renderTeacherTimetable(containerId, entries, emptyMessage) {
+    const container = document.getElementById(containerId);
+
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    if (!Array.isArray(entries) || entries.length === 0) {
+        const message = document.createElement("p");
+        message.textContent = emptyMessage;
+        container.appendChild(message);
+        return;
+    }
+
+    TIMETABLE_DAYS.forEach(day => {
+        const dayEntries = entries.filter(entry => entry.day === day);
+
+        if (dayEntries.length === 0) return;
+
+        const daySection = document.createElement("div");
+        daySection.className = "timetable-day";
+
+        const heading = document.createElement("h3");
+        heading.className = "timetable-day-title";
+        heading.textContent = day;
+
+        daySection.appendChild(heading);
+
+        dayEntries.forEach(entry => {
+            const card = document.createElement("article");
+            card.className = "session-card timetable-entry";
+
+            const subject = document.createElement("h3");
+            subject.textContent =
+                `${entry.subject || "Subject"} (${entry.subjectCode || "-"})`;
+
+            const details = [
+                `Time: ${entry.startTime || "-"} - ${entry.endTime || "-"}`,
+                `Class: ${entry.className || "-"}`,
+                `Section: ${entry.section || "-"}`,
+                `Semester: ${entry.semester || "-"}`,
+                `Classroom: ${entry.classroom || "-"}`,
+                `Type: ${entry.classType || "-"}`
+            ];
+
+            const information = document.createElement("p");
+            information.textContent = details.join(" | ");
+
+            card.append(subject, information);
+            daySection.appendChild(card);
+        });
+
+        container.appendChild(daySection);
+    });
+}
+
+async function loadTeacherTimetable(
+    endpoint,
+    containerId,
+    emptyMessage
+) {
+    const container = document.getElementById(containerId);
+
+    if (!container) return;
+
+    container.textContent = "Loading timetable...";
+
+    try {
+        const response = await fetch(`${API_URL}${endpoint}`, {
+            method: "GET",
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(
+                data.message || "Unable to load timetable."
+            );
+        }
+
+        renderTeacherTimetable(
+            containerId,
+            data.entries || [],
+            emptyMessage
+        );
+
+    } catch (error) {
+        console.error(`Timetable error (${endpoint}):`, error);
+
+        container.textContent =
+            "Unable to load timetable. Please refresh and try again.";
+    }
+}
+
+function loadTeacherTimetables() {
+    loadTeacherTimetable(
+        "/api/teacher/class-timetable",
+        "teacherClassTimetable",
+        "No published timetables found for your assigned classes."
+    );
+
+    loadTeacherTimetable(
+        "/api/teacher/timetable",
+        "teacherPersonalTimetable",
+        "No published teaching timetable found for your account."
+    );
+}
+
 // REFRESH ASSIGNED STUDENTS
 document.getElementById("refreshAssignmentsBtn")
     ?.addEventListener("click", loadAssignedStudents);
@@ -646,6 +762,7 @@ if (token) {
     loadTeacherDashboard();
     loadAssignedStudents();
     loadSessionFormOptions();
+    loadTeacherTimetables();
 }
 
 
