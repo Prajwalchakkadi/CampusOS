@@ -81,6 +81,62 @@ async function checkHealth() {
     }
 }
 
+async function checkInfrastructure() {
+    setText("firestoreStatus", "Checking...");
+    setText("firestoreDetail", "Connecting to Firestore");
+    setText("firestoreMessage", "Running secure administrator diagnostic...");
+
+    try {
+        const user = auth.currentUser;
+        if (!user) throw new Error("Administrator session unavailable.");
+
+        const token = await user.getIdToken();
+
+        const response = await fetch(
+            "https://campusos-backend-be2r.onrender.com/api/admin/infrastructure/health",
+            {
+                method: "GET",
+                headers: {
+                    Authorization: `Bearer ${token}`
+                },
+                cache: "no-store",
+                signal: AbortSignal.timeout(15000)
+            }
+        );
+
+        const data = await response.json();
+        const firestore = data.services?.firestore;
+
+        setText("firestoreLastChecked",
+            `Checked: ${formatDate(data.checkedAt || new Date().toISOString())}`);
+
+        if (!response.ok || data.success !== true || !firestore) {
+            setText("firestoreStatus", "Unavailable");
+            setText("firestoreDetail", `HTTP ${response.status}`);
+            setText("firestoreMessage",
+                data.message || "Firestore diagnostic was unsuccessful.");
+            setText("backendUptime", "Unavailable");
+            return;
+        }
+
+        setText("firestoreStatus", firestore.status);
+        setText("firestoreDetail",
+            `${firestore.responseTimeMs} ms response time`);
+        setText("firestoreMessage",
+            "Authenticated Firestore connectivity check completed successfully.");
+        setText("backendUptime",
+            `${Math.floor(data.uptimeSeconds / 60)} min`);
+    } catch (error) {
+        setText("firestoreStatus", "Unavailable");
+        setText("firestoreDetail", "Diagnostic failed");
+        setText("firestoreMessage",
+            error.message || "Unable to complete infrastructure diagnostic.");
+        setText("firestoreLastChecked",
+            `Checked: ${new Date().toLocaleString()}`);
+        setText("backendUptime", "Unavailable");
+    }
+}
+
 async function loadWorkflowRuns() {
     const rows = document.getElementById("workflowRows");
     setText("workflowMessage", "Loading GitHub Actions history...");
@@ -180,6 +236,7 @@ async function refreshDashboard() {
     try {
         await Promise.allSettled([
             checkHealth(),
+            checkInfrastructure(),
             loadWorkflowRuns()
         ]);
     } finally {

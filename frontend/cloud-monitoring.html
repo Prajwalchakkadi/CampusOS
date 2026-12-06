@@ -42,6 +42,16 @@
                     <span class="metric-detail">Latest browser health check</span>
                 </article>
                 <article class="metric-card">
+                    <span class="metric-label">Firestore Status</span>
+                    <strong id="firestoreStatus" class="metric-value">Checking...</strong>
+                    <span id="firestoreDetail" class="metric-detail">Waiting for diagnostic</span>
+                </article>
+                <article class="metric-card">
+                    <span class="metric-label">Backend Uptime</span>
+                    <strong id="backendUptime" class="metric-value">—</strong>
+                    <span class="metric-detail">Current server process</span>
+                </article>
+                <article class="metric-card">
                     <span class="metric-label">Recent Workflow Runs</span>
                     <strong id="runCount" class="metric-value">—</strong>
                     <span class="metric-detail">Latest runs returned by GitHub</span>
@@ -70,6 +80,19 @@
                 </div>
                 <p id="healthMessage" class="result-message" aria-live="polite">
                     Waiting for health check...
+                </p>
+            </section>
+
+            <section class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Firebase / Firestore Connectivity</h2>
+                        <p>Administrator-authenticated, read-only connectivity diagnostic</p>
+                    </div>
+                    <span id="firestoreLastChecked" class="muted">Not checked yet</span>
+                </div>
+                <p id="firestoreMessage" class="result-message" aria-live="polite">
+                    Waiting for infrastructure diagnostic...
                 </p>
             </section>
 

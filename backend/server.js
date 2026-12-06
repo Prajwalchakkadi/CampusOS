@@ -118,6 +118,61 @@ function requireRole(role) {
     };
 }
 
+
+// CAMPUSOS ADMIN INFRASTRUCTURE HEALTH
+app.get(
+    "/api/admin/infrastructure/health",
+    authenticateToken,
+    requireRole("Administrator"),
+    async (req, res) => {
+        const startedAt = Date.now();
+        let timeoutId;
+
+        try {
+            await Promise.race([
+                db.doc("_campusos_health/connection-check").get(),
+                new Promise((_, reject) => {
+                    timeoutId = setTimeout(
+                        () => reject(new Error("Firestore health check timed out")),
+                        5000
+                    );
+                })
+            ]);
+
+            return res.status(200).json({
+                success: true,
+                checkedAt: new Date().toISOString(),
+                uptimeSeconds: Math.floor(process.uptime()),
+                services: {
+                    backend: { status: "Healthy" },
+                    firestore: {
+                        status: "Connected",
+                        responseTimeMs: Date.now() - startedAt
+                    }
+                }
+            });
+        } catch (error) {
+            logError("Infrastructure Firestore health check failed");
+
+            return res.status(503).json({
+                success: false,
+                checkedAt: new Date().toISOString(),
+                uptimeSeconds: Math.floor(process.uptime()),
+                services: {
+                    backend: { status: "Healthy" },
+                    firestore: {
+                        status: "Unavailable",
+                        responseTimeMs: Date.now() - startedAt
+                    }
+                },
+                message: "Firestore connectivity check failed or timed out."
+            });
+        } finally {
+            clearTimeout(timeoutId);
+        }
+    }
+);
+
 // SAFE QR TOKEN COMPARISON
 function tokensMatch(received, expected) {
     if (
