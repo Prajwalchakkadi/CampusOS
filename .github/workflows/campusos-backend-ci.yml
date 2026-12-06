@@ -1,0 +1,58 @@
+name: CampusOS Backend CI
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "backend/**"
+      - ".github/workflows/campusos-backend-ci.yml"
+  pull_request:
+    branches: [master]
+    paths:
+      - "backend/**"
+      - ".github/workflows/campusos-backend-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backend-validation:
+    name: Backend Install and Syntax Validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout CampusOS
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install backend dependencies
+        run: npm ci
+        working-directory: backend
+
+      - name: Validate backend JavaScript syntax
+        shell: bash
+        run: |
+          set -e
+          count=0
+
+          while IFS= read -r -d '' file; do
+            echo "Checking: $file"
+            node --check "$file"
+            count=$((count + 1))
+          done < <(
+            find backend -type f -name '*.js' \
+              ! -path '*/node_modules/*' \
+              ! -name '*backup*' \
+              ! -name '*before*' \
+              -print0
+          )
+
+          echo "Successfully checked $count JavaScript files."
