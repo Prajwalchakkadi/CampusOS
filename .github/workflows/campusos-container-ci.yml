@@ -1,4 +1,4 @@
-name: CampusOS Docker Build CI
+name: CampusOS Docker Build and Publish
 
 on:
   push:
@@ -19,12 +19,13 @@ on:
 
 permissions:
   contents: read
+  packages: write
 
 jobs:
   docker-build:
-    name: Build CampusOS Docker Image
+    name: Build and Publish CampusOS Image
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
 
     steps:
       - name: Checkout CampusOS
@@ -33,10 +34,28 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
-      - name: Build CampusOS backend image
+      - name: Log in to GitHub Container Registry
+        if: github.event_name != 'pull_request'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Generate Docker image tags
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/prajwalchakkadi/campusos-backend
+          tags: |
+            type=raw,value=latest
+            type=sha,format=long
+
+      - name: Build and publish CampusOS image
         uses: docker/build-push-action@v6
         with:
           context: .
           file: backend/Dockerfile
-          push: false
-          tags: campusos-backend:ci
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
