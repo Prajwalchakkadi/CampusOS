@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusOS | Cloud Monitoring</title>
+    <link rel="stylesheet" href="cloud-monitoring.css">
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <p class="eyebrow">CAMPUSOS DEPLOYHUB</p>
+            <h1>Cloud Monitoring</h1>
+            <p class="subtitle">Live infrastructure health and deployment history</p>
+        </div>
+        <a class="back-link" href="admin.html">← Admin Dashboard</a>
+    </header>
+
+    <main class="dashboard">
+        <section id="accessMessage" class="notice" role="status">
+            Verifying administrator access...
+        </section>
+
+        <div id="dashboardContent" hidden>
+            <section class="toolbar">
+                <div>
+                    <h2>Infrastructure Overview</h2>
+                    <p>Live backend check and GitHub Actions monitoring history</p>
+                </div>
+                <button id="refreshButton" type="button">↻ Refresh</button>
+            </section>
+
+            <section class="metrics">
+                <article class="metric-card">
+                    <span class="metric-label">Backend Status</span>
+                    <strong id="healthStatus" class="metric-value">Checking...</strong>
+                    <span id="healthDetail" class="metric-detail">Waiting for live check</span>
+                </article>
+                <article class="metric-card">
+                    <span class="metric-label">Response Time</span>
+                    <strong id="responseTime" class="metric-value">—</strong>
+                    <span class="metric-detail">Latest browser health check</span>
+                </article>
+                <article class="metric-card">
+                    <span class="metric-label">Recent Workflow Runs</span>
+                    <strong id="runCount" class="metric-value">—</strong>
+                    <span class="metric-detail">Latest runs returned by GitHub</span>
+                </article>
+                <article class="metric-card">
+                    <span class="metric-label">Sample Success Rate</span>
+                    <strong id="successRate" class="metric-value">—</strong>
+                    <span class="metric-detail">Completed runs in displayed sample</span>
+                </article>
+            </section>
+
+            <section class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Live Backend Health</h2>
+                        <p>CampusOS production backend</p>
+                    </div>
+                    <span id="lastChecked" class="muted">Not checked yet</span>
+                </div>
+                <div class="endpoint">
+                    <span>Health endpoint</span>
+                    <a href="https://campusos-backend-be2r.onrender.com/api/health"
+                       target="_blank" rel="noopener noreferrer">
+                        campusos-backend-be2r.onrender.com/api/health
+                    </a>
+                </div>
+                <p id="healthMessage" class="result-message" aria-live="polite">
+                    Waiting for health check...
+                </p>
+            </section>
+
+            <section class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>GitHub Actions Monitoring History</h2>
+                        <p>Recent scheduled and manually triggered health checks</p>
+                    </div>
+                    <a href="https://github.com/Prajwalchakkadi/CampusOS/actions"
+                       target="_blank" rel="noopener noreferrer">Open Actions ↗</a>
+                </div>
+                <div id="workflowMessage" class="result-message" aria-live="polite">
+                    Loading workflow history...
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Workflow Run</th>
+                                <th>Status</th>
+                                <th>Trigger</th>
+                                <th>Started</th>
+                                <th>Report</th>
+                            </tr>
+                        </thead>
+                        <tbody id="workflowRows">
+                            <tr><td colspan="5">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="footnote">
+                    Reports are uploaded as GitHub Actions artifacts. Open a run to
+                    view or download its report. Artifact access may require GitHub
+                    repository access.
+                </p>
+            </section>
+
+            <footer>
+                CampusOS DeployHub · Monitoring data is fetched from live services.
+            </footer>
+        </div>
+    </main>
+
+    <script type="module" src="cloud-monitoring.js"></script>
+</body>
+</html>

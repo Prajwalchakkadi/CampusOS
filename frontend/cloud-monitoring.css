@@ -1,0 +1,225 @@
+* {
+    box-sizing: border-box;
+}
+:root {
+    color-scheme: light;
+    --navy: #10243a;
+    --blue: #1769aa;
+    --green: #16845b;
+    --red: #c43d45;
+    --muted: #64748b;
+    --surface: #ffffff;
+    --background: #f2f6fb;
+}
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--navy);
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 28px max(5%, calc((100% - 1180px) / 2));
+    background: linear-gradient(120deg, #10243a, #174e72);
+    color: white;
+}
+.eyebrow {
+    margin: 0 0 7px;
+    color: #9ed8f4;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+h1, h2, p {
+    margin-top: 0;
+}
+h1 {
+    margin-bottom: 6px;
+    font-size: clamp(25px, 4vw, 36px);
+}
+.subtitle {
+    margin-bottom: 0;
+    color: #d5e6f3;
+}
+.back-link {
+    color: white;
+    text-decoration: none;
+    border: 1px solid #ffffff70;
+    padding: 11px 15px;
+    border-radius: 10px;
+    white-space: nowrap;
+}
+.dashboard {
+    width: min(1180px, 92%);
+    margin: 28px auto;
+}
+.notice, .panel, .metric-card {
+    background: var(--surface);
+    border: 1px solid #e1e9f1;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px #16324b0b;
+}
+.notice {
+    padding: 18px;
+    margin-bottom: 20px;
+}
+.toolbar, .panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+.toolbar {
+    margin: 25px 0 18px;
+}
+.toolbar h2, .panel h2 {
+    margin-bottom: 5px;
+}
+.toolbar p, .panel-heading p {
+    margin-bottom: 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+button {
+    border: 0;
+    border-radius: 10px;
+    padding: 12px 18px;
+    background: var(--blue);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+.metric-card {
+    padding: 20px;
+    min-height: 135px;
+}
+.metric-label, .metric-detail {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+}
+.metric-value {
+    display: block;
+    margin: 12px 0 7px;
+    font-size: clamp(23px, 3vw, 30px);
+}
+.panel {
+    padding: 22px;
+    margin: 18px 0;
+}
+.panel-heading {
+    margin-bottom: 20px;
+}
+.panel-heading a, .endpoint a {
+    color: var(--blue);
+    overflow-wrap: anywhere;
+}
+.muted, .footnote {
+    color: var(--muted);
+    font-size: 12px;
+}
+.endpoint {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px;
+    background: #f2f6fb;
+    border-radius: 10px;
+    font-size: 14px;
+}
+.result-message {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 14px 0 0;
+}
+.table-wrap {
+    overflow-x: auto;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+}
+th, td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #e7edf3;
+    white-space: nowrap;
+}
+th {
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+td a {
+    color: var(--blue);
+    font-weight: 700;
+}
+.status {
+    display: inline-block;
+    border-radius: 30px;
+    padding: 5px 10px;
+    background: #edf1f5;
+    font-size: 12px;
+    font-weight: 800;
+}
+.status.success {
+    background: #e4f6ed;
+    color: var(--green);
+}
+.status.failure {
+    background: #fdebed;
+    color: var(--red);
+}
+.status.pending {
+    background: #fff4d9;
+    color: #946200;
+}
+.footnote {
+    margin: 15px 0 0;
+    line-height: 1.6;
+}
+footer {
+    padding: 20px 0;
+    color: var(--muted);
+    text-align: center;
+    font-size: 12px;
+}
+@media (max-width: 850px) {
+    .metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 600px) {
+    .topbar, .toolbar, .panel-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .topbar {
+        padding: 24px 5%;
+    }
+    .metrics {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+    .metric-card {
+        padding: 15px;
+    }
+    .panel {
+        padding: 16px;
+    }
+}
