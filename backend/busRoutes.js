@@ -1346,7 +1346,7 @@ router.get("/student/me", async (req, res) => {
 
         const decoded = await auth.verifyIdToken(token);
 
-        if (decoded.role !== "Student" || !decoded.applicationId) {
+        if (decoded.role !== "Student" || decoded.admin === true || !decoded.applicationId) {
             return res.status(403).json({
                 success: false,
                 message: "Student access required."
