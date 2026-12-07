@@ -98,6 +98,10 @@
     <span>🏢</span><h3>Hostel Management</h3>
     <p>Create and manage the single Main Hostel Warden account.</p>
 </button>
+        <button class="admin-module-card" data-panel="fee-structure-panel">
+            <span>💰</span><h3>Fee Structure Management</h3>
+            <p>Create and manage academic-year, semester and course fee structures.</p>
+        </button>
 <button class="admin-module-card" data-panel="nexus-documents-panel">
     <span>🧠</span><h3>Nexus AI Documents</h3>
     <p>Upload and manage official campus knowledge documents.</p>
@@ -699,6 +703,64 @@
 </section>
 
 
+<section id="fee-structure-panel" class="admin-panel" hidden>
+    <button type="button" class="back-home">← Back to Home</button>
+
+    <section class="admin-section">
+        <h2>💰 Fee Structure Management</h2>
+        <p>Create fee structures for a course, semester and academic year. Add separate fee categories and amounts.</p>
+
+        <form id="feeStructureForm">
+            <label for="feeStructureTitle">Fee Structure Title</label>
+            <input id="feeStructureTitle" type="text" maxlength="120"
+                placeholder="Example: CSE Semester 1 Fees" required>
+
+            <label for="feeAcademicYear">Academic Year</label>
+            <input id="feeAcademicYear" type="text" maxlength="30"
+                placeholder="Example: 2026-2027" required>
+
+            <label for="feeSemester">Semester</label>
+            <input id="feeSemester" type="text" maxlength="30"
+                placeholder="Example: Semester 1" required>
+
+            <label for="feeCourseName">Course / Department</label>
+            <input id="feeCourseName" type="text" maxlength="100"
+                placeholder="Example: Computer Science Engineering" required>
+
+            <h3>Fee Categories</h3>
+            <div id="feeItemsContainer">
+                <div class="fee-item-row">
+                    <label>Fee Category
+                        <input class="fee-item-name" type="text" maxlength="80"
+                            placeholder="Example: Tuition Fee" required>
+                    </label>
+                    <label>Amount (₹)
+                        <input class="fee-item-amount" type="number"
+                            min="0.01" step="0.01" max="1000000000"
+                            placeholder="Enter amount" required>
+                    </label>
+                    <button type="button" class="fee-remove-item" disabled>Remove</button>
+                </div>
+            </div>
+
+            <button type="button" id="feeAddItem">+ Add Fee Category</button>
+            <h3>Total Fee: <span id="feeStructureTotal">₹0.00</span></h3>
+
+            <button type="submit" id="feeStructureSubmit">Create Fee Structure</button>
+        </form>
+
+        <p id="feeStructureMessage" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="admin-section">
+        <h2>Existing Fee Structures</h2>
+        <button type="button" id="feeStructureRefresh">↻ Refresh Fee Structures</button>
+        <div id="feeStructureList" aria-live="polite">
+            Select Refresh to load fee structures.
+        </div>
+    </section>
+</section>
+
 <section id="hostel-panel" class="admin-panel" hidden>
     <button type="button" class="back-home">← Back to Home</button>
     <section class="admin-section">
@@ -768,6 +830,7 @@
 <script type="module" src="library-admin-management.js"></script>
 <script type="module" src="bus-admin-management.js"></script>
 <script type="module" src="nexus-document-admin.js"></script>
+<script type="module" src="fee-structure-admin.js"></script>
 <script type="module" src="hostel-admin-management.js"></script>
 </body>
 </html>

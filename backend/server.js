@@ -1450,6 +1450,7 @@ app.use("/api/bus", require("./busRoutes"));
 app.use("/api/study-planner", require("./studyPlannerRoutes"));
 app.use("/api/focus", require("./focusModeRoutes"));
 app.use("/api/hostel", require("./hostelRoutes"));
+app.use("/api/fee-structures", require("./feeStructureRoutes"));
 // START SERVER
 app.listen(PORT, () => {
     console.log("\n");

@@ -1186,3 +1186,62 @@ body {
         flex-direction: column;
     }
 }
+
+/* CAMPUSOS FEE STRUCTURE MANAGEMENT */
+
+#fee-structure-panel .fee-item-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    gap: 14px;
+    align-items: end;
+    padding: 15px;
+    margin: 12px 0;
+    border: 1px solid #e4c77b;
+    border-radius: 12px;
+    background: #fffdf5;
+}
+
+#fee-structure-panel .fee-item-row label {
+    min-width: 0;
+}
+
+#fee-structure-panel .fee-item-row button {
+    margin-bottom: 16px;
+}
+
+#fee-structure-panel .fee-structure-card {
+    padding: 18px;
+    margin: 15px 0;
+    border: 1px solid #e4c77b;
+    border-left: 5px solid var(--admin-red);
+    border-radius: 12px;
+    background: #fffdf5;
+}
+
+#fee-structure-panel .fee-structure-card h3 {
+    margin-top: 0;
+}
+
+#fee-structure-panel .fee-structure-card li {
+    margin: 7px 0;
+    color: var(--admin-text);
+}
+
+#fee-structure-panel #feeStructureTotal {
+    color: var(--admin-red);
+}
+
+@media (max-width: 650px) {
+    #fee-structure-panel .fee-item-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    #fee-structure-panel .fee-item-row button {
+        margin: 0 0 10px;
+    }
+
+    #fee-structure-panel {
+        padding: 14px;
+    }
+}
