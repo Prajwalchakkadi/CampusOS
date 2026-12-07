@@ -1,7 +1,4 @@
-import { db } from "./firebase.js";
-import {
-  collection, doc, setDoc, serverTimestamp
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
 
 const form = document.getElementById("registrationForm");
 const message = document.getElementById("message");
@@ -124,22 +121,26 @@ form.addEventListener("submit", async (event) => {
     village: getValue(data, "village"),
     accommodation: getValue(data, "accommodation"),
 
-    status: "pending",
-    credentialStatus: "not_issued",
-    createdAt: serverTimestamp()
   };
 
   try {
     button.disabled = true;
     message.textContent = "Submitting your application...";
 
-    const applicationRef = doc(collection(db, "pendingRegistrations"));
-    await setDoc(applicationRef, application);
+    const response = await fetch("/api/registration/applications", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(application)
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || "Registration submission failed.");
+    }
 
     message.textContent =
-      "Application submitted successfully! Application ID: " +
-      applicationRef.id +
-      ". Wait for college administrator approval.";
+      result.message + " Application ID: " + result.applicationId;
 
     form.reset();
     semesterSelect.innerHTML =
