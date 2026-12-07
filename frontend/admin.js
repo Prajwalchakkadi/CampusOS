@@ -2,7 +2,8 @@
 import { auth, db } from "./firebase.js";
 
 import {
-    onAuthStateChanged
+    onAuthStateChanged,
+    sendPasswordResetEmail
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 import {
@@ -403,14 +404,13 @@ async function createParentAccount(applicationId, button) {
 // ==========================================
 
 async function createStudentAccount(applicationId, button) {
-
     if (!adminAuthorized) {
         alert("Administrator access required.");
         return;
     }
 
     if (!confirm(
-        "Create this student's Firebase account and send a password setup email?"
+        "Create or recover this student's Firebase account and send a password setup email?"
     )) {
         return;
     }
@@ -419,7 +419,6 @@ async function createStudentAccount(applicationId, button) {
     button.textContent = "Creating account...";
 
     try {
-
         const user = auth.currentUser;
 
         if (!user) {
@@ -427,9 +426,35 @@ async function createStudentAccount(applicationId, button) {
         }
 
         const idToken = await user.getIdToken(true);
+        const accountUrl =
+            `${API_URL}/api/admin/applications/${encodeURIComponent(applicationId)}/create-account`;
 
-        const response = await fetch(
-            `${API_URL}/api/admin/applications/${encodeURIComponent(applicationId)}/create-account`,
+        const response = await fetch(accountUrl, {
+            method: "POST",
+            headers: {
+                "Authorization": "Bearer " + idToken,
+                "Content-Type": "application/json"
+            }
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Account creation failed.");
+        }
+
+        const studentEmail = String(result.email || "").trim();
+
+        if (!studentEmail) {
+            throw new Error("Student email was not returned by the server.");
+        }
+
+        button.textContent = "Sending setup email...";
+
+        await sendPasswordResetEmail(auth, studentEmail);
+
+        const confirmResponse = await fetch(
+            `${API_URL}/api/admin/applications/${encodeURIComponent(applicationId)}/confirm-email`,
             {
                 method: "POST",
                 headers: {
@@ -439,36 +464,33 @@ async function createStudentAccount(applicationId, button) {
             }
         );
 
-        const result = await response.json();
+        const confirmResult = await confirmResponse.json();
 
-        if (!response.ok || !result.success) {
+        if (!confirmResponse.ok || !confirmResult.success) {
             throw new Error(
-                result.message || "Account creation failed."
+                confirmResult.message ||
+                "Email was requested, but account status could not be updated."
             );
         }
 
         alert(
-            "Student account created successfully! " +
-            "Password setup email sent to " +
-            result.email
+            "Student account is ready. Firebase password setup email sent to " +
+            studentEmail
         );
 
         await loadApplications();
 
     } catch (error) {
-
         console.error("Student account error:", error);
 
         alert(
-            "Unable to create student account: " +
-            error.message
+            "Student account process: " + error.message +
+            "\n\nThe Firebase account may already exist. You can safely retry."
         );
 
         button.disabled = false;
         button.textContent = "Create Student Account";
-
     }
-
 }
 
 // ==========================================

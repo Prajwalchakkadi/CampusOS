@@ -3,7 +3,7 @@ const express = require("express");
 const crypto = require("crypto");
 const { db, auth } = require("./firebaseAdmin");
 const { FieldValue } = require("firebase-admin/firestore");
-const { sendPasswordSetupEmail, sendParentSetupEmail } = require("./emailService");
+const { sendParentSetupEmail } = require("./emailService");
 
 const router = express.Router();
 
@@ -144,31 +144,19 @@ router.post(
         applicationId: applicationId
       });
 
-      // ======================================
-      // GENERATE PASSWORD SETUP LINK
-      // ======================================
-
-      const setupLink =
-        await auth.generatePasswordResetLink(email);
-
-      // SEND PASSWORD SETUP EMAIL
-      await sendPasswordSetupEmail(email, setupLink);
-
-      // ======================================
-      // UPDATE FIRESTORE APPLICATION
-      // ======================================
-
+      // SAVE ACCOUNT DETAILS BEFORE EMAIL DELIVERY
       await applicationRef.update({
-        credentialStatus: "issued",
+        credentialStatus: "pending_email",
         studentUid: user.uid,
-        credentialIssuedAt: FieldValue.serverTimestamp()
+        emailStatus: "pending",
+        accountCreatedAt: FieldValue.serverTimestamp()
       });
 
-      // SUCCESS RESPONSE
       return res.status(200).json({
         success: true,
-        message: "Student account created and setup email sent.",
-        email: email
+        message: "Student account is ready. Password setup email is pending.",
+        email: email,
+        applicationId: applicationId
       });
 
     } catch (error) {
@@ -181,6 +169,59 @@ router.post(
       return res.status(500).json({
         success: false,
         message: "Unable to create student account."
+      });
+    }
+  }
+);
+
+// CONFIRM STUDENT PASSWORD-RESET EMAIL REQUEST
+router.post(
+  "/applications/:applicationId/confirm-email",
+  verifyAdmin,
+  async (req, res) => {
+    try {
+      const applicationRef = db
+        .collection("pendingRegistrations")
+        .doc(req.params.applicationId);
+
+      const snapshot = await applicationRef.get();
+
+      if (!snapshot.exists) {
+        return res.status(404).json({
+          success: false,
+          message: "Student application not found."
+        });
+      }
+
+      const student = snapshot.data();
+
+      if (
+        student.status !== "approved" ||
+        !student.studentUid ||
+        !student.email
+      ) {
+        return res.status(400).json({
+          success: false,
+          message: "Student account is not ready for email confirmation."
+        });
+      }
+
+      await applicationRef.update({
+        credentialStatus: "issued",
+        emailStatus: "sent",
+        credentialIssuedAt: FieldValue.serverTimestamp()
+      });
+
+      return res.status(200).json({
+        success: true,
+        message: "Student password-reset email request confirmed."
+      });
+    } catch (error) {
+      console.error("Student email confirmation error:", error.message);
+
+      return res.status(500).json({
+        success: false,
+        message: "Unable to confirm student email status."
       });
     }
   }
