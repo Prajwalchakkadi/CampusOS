@@ -78,6 +78,17 @@ form.addEventListener("submit", async (event) => {
     return;
   }
 
+  const minimumBirthDate = new Date(`${today}T00:00:00.000Z`);
+  minimumBirthDate.setUTCFullYear(
+    minimumBirthDate.getUTCFullYear() - 17
+  );
+  const minimumAgeDate = minimumBirthDate.toISOString().slice(0, 10);
+
+  if (!dob || dob > minimumAgeDate) {
+    message.textContent = "Student must be at least 17 years old to register.";
+    return;
+  }
+
   if (dateOfJoining > today) {
     message.textContent = "Date of joining cannot be in the future.";
     return;

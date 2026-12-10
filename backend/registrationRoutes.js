@@ -98,7 +98,7 @@ router.post("/applications", async (req, res) => {
             });
         }
 
-        if (!["A", "B", "C", "D"].includes(body.section)) {
+        if (!["A", "B", "C", "D", "E", "F", "G"].includes(body.section)) {
             return res.status(400).json({
                 success: false,
                 message: "Select a valid section."
@@ -144,9 +144,16 @@ router.post("/applications", async (req, res) => {
 
         const today = new Date().toISOString().slice(0, 10);
 
+        const minimumBirthDate = new Date(`${today}T00:00:00.000Z`);
+        minimumBirthDate.setUTCFullYear(
+            minimumBirthDate.getUTCFullYear() - 17
+        );
+
+        const minimumAgeDate = minimumBirthDate.toISOString().slice(0, 10);
+
         if (!validDate(body.dob) ||
             !validDate(body.dateOfJoining) ||
-            body.dob > today ||
+            body.dob > minimumAgeDate ||
             body.dateOfJoining > today ||
             body.dateOfJoining < body.dob) {
             return res.status(400).json({
