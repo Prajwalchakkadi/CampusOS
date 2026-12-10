@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusOS | Student Fee Allocation</title>
+    <link rel="stylesheet" href="fee-allocation-admin.css">
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <p class="eyebrow">CAMPUSOS FINANCE MANAGEMENT</p>
+            <h1>Student Fee Allocation</h1>
+            <p class="subtitle">Assign approved academic fee structures to students</p>
+        </div>
+        <a class="back-link" href="admin.html">← Admin Dashboard</a>
+    </header>
+
+    <main class="dashboard">
+        <section id="accessMessage" class="notice" role="status">
+            Verifying administrator access...
+        </section>
+
+        <div id="dashboardContent" hidden>
+            <section class="metrics">
+                <article class="metric-card">
+                    <span class="metric-label">Approved Students</span>
+                    <strong id="studentCount" class="metric-value">—</strong>
+                    <span class="metric-detail">Eligible student accounts</span>
+                </article>
+                <article class="metric-card">
+                    <span class="metric-label">Active Fee Structures</span>
+                    <strong id="structureCount" class="metric-value">—</strong>
+                    <span class="metric-detail">Available for allocation</span>
+                </article>
+                <article class="metric-card">
+                    <span class="metric-label">Total Allocations</span>
+                    <strong id="allocationCount" class="metric-value">—</strong>
+                    <span class="metric-detail">Recorded student allocations</span>
+                </article>
+            </section>
+
+            <section class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Allocate Fees to Student</h2>
+                        <p>Select an approved student and a matching active fee structure</p>
+                    </div>
+                    <button id="refreshButton" type="button" class="secondary-button">↻ Refresh</button>
+                </div>
+
+                <form id="allocationForm">
+                    <div class="form-grid">
+                        <label>
+                            Student
+                            <select id="studentSelect" required>
+                                <option value="">Loading approved students...</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Fee Structure
+                            <select id="structureSelect" required disabled>
+                                <option value="">Select a student first</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <section id="studentDetails" class="preview" hidden>
+                        <h3>Student Details</h3>
+                        <div class="detail-grid">
+                            <p><span>Registration Number</span><strong id="studentReg">—</strong></p>
+                            <p><span>Course</span><strong id="studentCourse">—</strong></p>
+                            <p><span>Semester</span><strong id="studentSemester">—</strong></p>
+                            <p><span>Admission Year</span><strong id="studentAdmission">—</strong></p>
+                        </div>
+                    </section>
+
+                    <section id="feePreview" class="preview" hidden>
+                        <h3>Fee Structure Preview</h3>
+                        <p id="structureTitle" class="preview-subtitle"></p>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr><th>Fee Description</th><th>Amount</th></tr>
+                                </thead>
+                                <tbody id="feeItemRows"></tbody>
+                                <tfoot>
+                                    <tr><th>Total Fee</th><th id="feeTotal">₹0.00</th></tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </section>
+
+                    <p id="formMessage" class="result-message" role="status" aria-live="polite"></p>
+                    <button id="allocateButton" type="submit" disabled>Allocate Fees</button>
+                </form>
+            </section>
+
+            <section class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Student Fee Allocation Records</h2>
+                        <p>Previously assigned fee structures</p>
+                    </div>
+                </div>
+                <p id="allocationMessage" class="result-message" aria-live="polite">
+                    Loading allocation records...
+                </p>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Registration No.</th>
+                                <th>Course</th>
+                                <th>Semester</th>
+                                <th>Fee Structure</th>
+                                <th>Academic Year</th>
+                                <th>Total Fee</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="allocationRows">
+                            <tr><td colspan="8">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>CampusOS Finance Management · Administrator Access Only</footer>
+    <script type="module" src="fee-allocation-admin.js"></script>
+</body>
+</html>
