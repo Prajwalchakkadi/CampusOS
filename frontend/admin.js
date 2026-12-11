@@ -256,6 +256,17 @@ function createApplicationCard(student, applicationId) {
             const parentIssued = document.createElement("p");
             parentIssued.textContent = "Parent account: Created and linked";
             card.appendChild(parentIssued);
+
+            const updateParentButton = createButton(
+                "Update Parent Email",
+                "#2563eb"
+            );
+
+            updateParentButton.addEventListener("click", () => {
+                updateParentEmail(applicationId, updateParentButton);
+            });
+
+            card.appendChild(updateParentButton);
         } else {
             const parentButton = createButton(
                 "Create Parent Account",
@@ -397,6 +408,59 @@ async function createParentAccount(applicationId, button) {
 
         button.disabled = false;
         button.textContent = "Create Parent Account";
+    }
+}
+
+// ==========================================
+// UPDATE EXISTING PARENT EMAIL
+// ==========================================
+async function updateParentEmail(applicationId, button) {
+    if (!adminAuthorized) {
+        alert("Administrator access required.");
+        return;
+    }
+
+    if (!confirm(
+        "Update the existing Parent account to the new email saved in this student application? The existing password and student links will be preserved."
+    )) {
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Updating Parent Email...";
+
+    try {
+        const user = auth.currentUser;
+        if (!user) {
+            throw new Error("Please log in again.");
+        }
+
+        const idToken = await user.getIdToken(true);
+        const response = await fetch(
+            `${API_URL}/api/admin/applications/${encodeURIComponent(applicationId)}/update-parent-email`,
+            {
+                method: "POST",
+                headers: {
+                    "Authorization": "Bearer " + idToken,
+                    "Content-Type": "application/json"
+                }
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Parent email update failed.");
+        }
+
+        alert(result.message + "\nNew Parent email: " + result.email);
+        await loadApplications();
+
+    } catch (error) {
+        console.error("Parent email update error:", error);
+        alert("Unable to update Parent email: " + error.message);
+        button.disabled = false;
+        button.textContent = "Update Parent Email";
     }
 }
 

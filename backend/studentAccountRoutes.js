@@ -506,5 +506,135 @@ router.post(
     }
 );
 
+
+// ==========================================
+// UPDATE EXISTING PARENT EMAIL
+// ==========================================
+router.post(
+    "/applications/:applicationId/update-parent-email",
+    verifyAdmin,
+    async (req, res) => {
+        try {
+            const applicationId = req.params.applicationId;
+            const applicationRef = db.collection("pendingRegistrations").doc(applicationId);
+            const snapshot = await applicationRef.get();
+
+            if (!snapshot.exists) {
+                return res.status(404).json({ success: false, message: "Student application not found." });
+            }
+
+            const student = snapshot.data();
+            const parentUid = String(student.parentUid || "").trim();
+            const newEmail = String(student.parentEmail || "").trim().toLowerCase();
+
+            if (String(student.status || "").toLowerCase() !== "approved" ||
+                !student.parentCredentialStatus || student.parentCredentialStatus !== "issued") {
+                return res.status(400).json({ success: false, message: "An approved application with an existing Parent account is required." });
+            }
+
+            if (!parentUid || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newEmail)) {
+                return res.status(400).json({ success: false, message: "Parent UID or new email is invalid." });
+            }
+
+            const parentRef = db.collection("parents").doc(parentUid);
+            const parentSnapshot = await parentRef.get();
+
+            if (!parentSnapshot.exists || parentSnapshot.data().role !== "Parent") {
+                return res.status(404).json({ success: false, message: "Existing Parent profile not found." });
+            }
+
+            const parentUser = await auth.getUser(parentUid);
+
+            if (parentUser.customClaims?.role !== "Parent") {
+                return res.status(403).json({ success: false, message: "The existing account is not a Parent account." });
+            }
+
+            const oldEmail = parentUser.email;
+            if (!oldEmail) {
+                return res.status(400).json({ success: false, message: "Existing Parent account has no email address." });
+            }
+
+            if (oldEmail.toLowerCase() === newEmail) {
+                return res.json({ success: true, message: "Parent account already uses this email.", email: newEmail });
+            }
+
+            try {
+                const otherUser = await auth.getUserByEmail(newEmail);
+                if (otherUser.uid !== parentUid) {
+                    return res.status(409).json({ success: false, message: "This email already belongs to another Firebase account." });
+                }
+            } catch (error) {
+                if (error.code !== "auth/user-not-found") throw error;
+            }
+
+            const linksSnapshot = await db.collection("parentStudentLinks")
+                .where("parentUid", "==", parentUid)
+                .get();
+
+            const applicationsSnapshot = await db.collection("pendingRegistrations")
+                .where("parentUid", "==", parentUid)
+                .get();
+
+            if (linksSnapshot.size + applicationsSnapshot.size > 450) {
+                return res.status(409).json({ success: false, message: "Too many linked records for a safe single update. Contact the system administrator." });
+            }
+
+            await auth.updateUser(parentUid, {
+                email: newEmail,
+                emailVerified: false
+            });
+
+            try {
+                const batch = db.batch();
+
+                batch.set(parentRef, {
+                    email: newEmail,
+                    updatedAt: FieldValue.serverTimestamp(),
+                    emailUpdatedBy: req.adminUser.uid
+                }, { merge: true });
+
+                applicationsSnapshot.docs.forEach(doc => {
+                    batch.update(doc.ref, {
+                        parentEmail: newEmail,
+                        parentEmailUpdatedAt: FieldValue.serverTimestamp(),
+                        parentEmailUpdatedBy: req.adminUser.uid
+                    });
+                });
+
+                linksSnapshot.docs.forEach(doc => {
+                    batch.update(doc.ref, {
+                        parentEmail: newEmail,
+                        updatedAt: FieldValue.serverTimestamp()
+                    });
+                });
+
+                await batch.commit();
+            } catch (firestoreError) {
+                try {
+                    await auth.updateUser(parentUid, {
+                        email: oldEmail,
+                        emailVerified: parentUser.emailVerified
+                    });
+                } catch (rollbackError) {
+                    console.error("Parent email rollback failed:", rollbackError);
+                }
+                throw firestoreError;
+            }
+
+            return res.json({
+                success: true,
+                message: "Existing Parent email updated. UID, password and student links were preserved.",
+                email: newEmail
+            });
+        } catch (error) {
+            console.error("Parent email update error:", error);
+            return res.status(500).json({
+                success: false,
+                message: "Unable to update the existing Parent email."
+            });
+        }
+    }
+);
+
 module.exports = router;
 
