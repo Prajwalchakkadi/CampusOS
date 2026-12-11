@@ -376,3 +376,332 @@ button:disabled {
     }
 }
 
+
+/* =========================================
+   CAMPUSOS 3D FUTURISTIC LOGIN DESIGN
+   CSS-only enhancement: preserves existing UI
+========================================= */
+
+:root {
+    --dark: #080d20;
+    --dark-green: #101936;
+    --primary: #6478ff;
+    --emerald: #24d9ef;
+    --mint: #b8f5ff;
+    --white: #f7f9ff;
+    --ink: #eaf0ff;
+    --muted: #a6b3d1;
+    --line: rgba(151, 181, 255, .2);
+    --background: #080d20;
+}
+
+body {
+    color: var(--ink);
+    background:
+        radial-gradient(ellipse at 15% 20%, rgba(38, 91, 220, .24), transparent 38%),
+        radial-gradient(ellipse at 85% 75%, rgba(140, 48, 220, .20), transparent 38%),
+        #080d20;
+    overflow-x: hidden;
+}
+
+.container {
+    perspective: 1400px;
+    position: relative;
+    isolation: isolate;
+}
+
+.left-section {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 80% 20%, rgba(27, 213, 255, .2), transparent 35%),
+        radial-gradient(circle at 15% 85%, rgba(131, 66, 255, .25), transparent 38%),
+        linear-gradient(145deg, #090f25, #111c40 65%, #17265a);
+    border-right: 1px solid rgba(113, 170, 255, .15);
+}
+
+.left-section::before {
+    content: "";
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    top: 20%;
+    right: -170px;
+    border: 1px solid rgba(52, 218, 255, .35);
+    border-radius: 50%;
+    box-shadow:
+        0 0 35px rgba(42, 199, 255, .13),
+        inset 0 0 45px rgba(42, 199, 255, .1);
+    animation: campusOrb 14s linear infinite;
+    pointer-events: none;
+}
+
+.left-section::after {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    top: 27%;
+    right: -95px;
+    border: 1px solid rgba(165, 104, 255, .45);
+    border-radius: 50%;
+    transform: rotateX(65deg) rotateY(35deg);
+    box-shadow: 0 0 35px rgba(143, 87, 255, .2);
+    animation: campusFloat 6s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.left-section > * {
+    position: relative;
+    z-index: 1;
+}
+
+.brand-icon {
+    background: linear-gradient(135deg, #39e6ff, #8174ff);
+    color: #080d20;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 15px;
+    box-shadow:
+        0 8px 25px rgba(34, 211, 238, .3),
+        inset 0 1px 5px rgba(255,255,255,.5);
+    transform: perspective(300px) rotateY(-12deg);
+}
+
+.brand h1 {
+    color: #fff;
+    text-shadow: 0 0 22px rgba(73, 208, 255, .3);
+}
+
+.brand p {
+    color: #75eaff;
+}
+
+.welcome-tag {
+    color: #8ceeff;
+    background: rgba(48, 186, 255, .08);
+    border-color: rgba(87, 213, 255, .35);
+    box-shadow: 0 0 22px rgba(44, 192, 255, .1);
+    backdrop-filter: blur(12px);
+}
+
+.welcome h2 {
+    text-shadow: 0 8px 35px rgba(0,0,0,.3);
+}
+
+.welcome h2 span {
+    background: linear-gradient(90deg, #43eaff, #a58bff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.welcome > p,
+.feature,
+.footer-text {
+    color: #c0cbea;
+}
+
+.feature {
+    padding: 12px 15px;
+    border: 1px solid rgba(124, 176, 255, .14);
+    border-radius: 12px;
+    background: rgba(255,255,255,.035);
+    backdrop-filter: blur(10px);
+    transition: transform .3s ease, border-color .3s ease;
+}
+
+.feature:hover {
+    transform: translate3d(8px, -3px, 10px);
+    border-color: rgba(61, 219, 255, .5);
+}
+
+.feature span {
+    color: #48e8ff;
+}
+
+.right-section {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 85% 15%, rgba(95, 80, 255, .14), transparent 38%),
+        radial-gradient(circle at 10% 90%, rgba(20, 205, 255, .1), transparent 40%);
+}
+
+.login-box {
+    position: relative;
+    z-index: 1;
+    color: #eaf0ff;
+    background: linear-gradient(
+        145deg,
+        rgba(27, 39, 76, .88),
+        rgba(13, 21, 48, .92)
+    );
+    border: 1px solid rgba(132, 170, 255, .28);
+    border-radius: 25px;
+    box-shadow:
+        0 30px 90px rgba(0,0,0,.4),
+        0 0 45px rgba(69, 118, 255, .12),
+        inset 0 1px 1px rgba(255,255,255,.12);
+    backdrop-filter: blur(22px);
+    transform: perspective(1100px) rotateY(-2deg);
+    transition: transform .4s ease, box-shadow .4s ease;
+    animation: loginAppear .8s ease both;
+}
+
+.login-box:hover {
+    transform: perspective(1100px) rotateY(0deg) translateY(-4px);
+    box-shadow:
+        0 35px 100px rgba(0,0,0,.48),
+        0 0 55px rgba(69, 118, 255, .2);
+}
+
+.login-heading h2 {
+    color: #fff;
+}
+
+.login-heading p,
+.help-text {
+    color: #aab8d6;
+}
+
+.small-heading {
+    color: #55e7ff;
+}
+
+form label {
+    color: #dbe6ff;
+}
+
+input,
+select {
+    color: #f4f7ff;
+    background: rgba(5, 12, 33, .75);
+    border: 1px solid rgba(139, 170, 255, .24);
+    border-radius: 11px;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,.15);
+}
+
+input:focus,
+select:focus {
+    border-color: #42dfff;
+    box-shadow:
+        0 0 0 3px rgba(44, 208, 255, .12),
+        0 0 20px rgba(44, 208, 255, .12);
+}
+
+input::placeholder {
+    color: #8493b4;
+}
+
+select option {
+    color: #fff;
+    background: #111b3b;
+}
+
+.remember {
+    color: #b6c3df;
+}
+
+.options a,
+.register-link a {
+    color: #5ee8ff;
+}
+
+button {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(110deg, #187eea, #6855ef 55%, #a34fe9);
+    color: white;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 12px;
+    box-shadow:
+        0 10px 28px rgba(80, 92, 255, .28),
+        inset 0 1px 1px rgba(255,255,255,.3);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+button:hover {
+    background: linear-gradient(110deg, #249cff, #7865ff 55%, #b75cff);
+    transform: translateY(-3px);
+    box-shadow: 0 16px 38px rgba(80, 92, 255, .4);
+}
+
+button:active {
+    transform: translateY(0) scale(.99);
+}
+
+#message {
+    color: #61e8ff;
+}
+
+.register-link {
+    color: #b6c3df;
+}
+
+.security-note {
+    color: #a4eaff;
+    background: rgba(34, 174, 220, .09);
+    border: 1px solid rgba(68, 211, 255, .18);
+}
+
+@keyframes campusOrb {
+    from { transform: rotate(0deg) rotateX(65deg); }
+    to { transform: rotate(360deg) rotateX(65deg); }
+}
+
+@keyframes campusFloat {
+    0%, 100% { transform: translateY(0) rotateX(65deg) rotateY(35deg); }
+    50% { transform: translateY(-22px) rotateX(65deg) rotateY(65deg); }
+}
+
+@keyframes loginAppear {
+    from { opacity: 0; transform: perspective(1100px) translateY(25px) rotateX(5deg); }
+    to { opacity: 1; transform: perspective(1100px) translateY(0) rotateY(-2deg); }
+}
+
+@media (max-width: 850px) {
+    .left-section {
+        border-right: none;
+        border-bottom: 1px solid rgba(113, 170, 255, .15);
+    }
+
+    .left-section::before {
+        width: 230px;
+        height: 230px;
+        top: 12%;
+        right: -115px;
+    }
+
+    .left-section::after {
+        width: 150px;
+        height: 150px;
+        top: 20%;
+        right: -75px;
+    }
+
+    .login-box {
+        transform: none;
+        padding: 30px 23px;
+    }
+
+    .login-box:hover {
+        transform: translateY(-2px);
+    }
+}
+
+@media (max-width: 380px) {
+    .login-box {
+        padding: 25px 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
