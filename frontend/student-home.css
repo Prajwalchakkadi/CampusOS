@@ -1004,3 +1004,385 @@ body[data-campus-theme="dark"] .notice-placeholder {
 body[data-campus-theme="dark"] .live-dot {
   box-shadow: 0 0 0 5px #174A36;
 }
+
+/* ==========================================
+   CAMPUSOS STUDENT DASHBOARD
+   PREMIUM LIGHT 3D DESIGN
+   ========================================== */
+
+:root {
+  --primary: #3478f6;
+  --emerald: #16b8c5;
+  --mint: #e1f5ff;
+  --gold: #ffbd59;
+  --dark: #ffffff;
+  --bg: #f1f7ff;
+  --white: #ffffff;
+  --ink: #19345b;
+  --muted: #7185a5;
+  --line: #dce8fa;
+}
+
+html {
+  background: #f1f7ff;
+}
+
+body,
+body[data-campus-theme="dark"] {
+  color: #19345b !important;
+  background:
+    radial-gradient(ellipse at 10% 10%, rgba(82, 168, 255, .18), transparent 35%),
+    radial-gradient(ellipse at 90% 25%, rgba(151, 126, 255, .13), transparent 35%),
+    linear-gradient(135deg, #f7fbff, #edf5ff 55%, #f7faff) !important;
+  background-attachment: fixed !important;
+  --bg: #f1f7ff;
+  --white: #ffffff;
+  --ink: #19345b;
+  --muted: #7185a5;
+  --line: #dce8fa;
+}
+
+/* Light floating sidebar */
+.sidebar {
+  background: linear-gradient(160deg, #ffffff, #edf5ff) !important;
+  color: #19345b !important;
+  border-right: 1px solid #dce8fa;
+  box-shadow: 8px 0 35px rgba(53, 105, 180, .09);
+}
+
+.brand {
+  color: #19345b !important;
+}
+
+.brand-mark {
+  background: linear-gradient(145deg, #57c8ff, #687fff) !important;
+  color: white;
+  border: 1px solid rgba(255,255,255,.8);
+  box-shadow: 0 5px 0 #4771d6, 0 12px 25px rgba(75, 132, 255, .22);
+}
+
+.nav-label {
+  color: #8a9bb8 !important;
+}
+
+.nav-link {
+  color: #526b91 !important;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #ffffff !important;
+  background: linear-gradient(110deg, #3988f7, #6876f5) !important;
+  box-shadow: 0 7px 18px rgba(65, 119, 239, .22);
+  transform: translateX(4px);
+}
+
+.nav-icon {
+  filter: saturate(1.15);
+}
+
+.help-card {
+  color: #31547e !important;
+  background: linear-gradient(145deg, #e5f5ff, #f0efff) !important;
+  border: 1px solid #d7e7ff;
+  box-shadow: 0 8px 22px rgba(75, 123, 190, .10);
+}
+
+.help-card p {
+  color: #7185a5 !important;
+}
+
+.logout-btn {
+  color: #e05d70 !important;
+  border-color: #f3dce2 !important;
+  background: #fff6f7 !important;
+}
+
+/* Main workspace */
+.main-area {
+  background: transparent !important;
+}
+
+.topbar {
+  color: #29466e !important;
+  background: rgba(255,255,255,.82) !important;
+  border-bottom: 1px solid rgba(210, 226, 250, .8);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 5px 22px rgba(54, 100, 160, .045);
+}
+
+.breadcrumb,
+.footer {
+  color: #8495b0 !important;
+}
+
+.avatar {
+  color: white !important;
+  background: linear-gradient(135deg, #438df8, #8d79f5) !important;
+  box-shadow: 0 5px 14px rgba(90, 116, 230, .22);
+}
+
+.mobile-menu {
+  color: #3478f6 !important;
+  background: #eaf3ff !important;
+  border: 1px solid #d6e6ff;
+  border-radius: 10px;
+}
+
+/* Welcome section */
+.page-content {
+  color: #19345b;
+}
+
+.eyebrow {
+  color: #4388e9 !important;
+  letter-spacing: 2px;
+}
+
+.welcome-row h1,
+.welcome-row h1 span {
+  color: #19345b !important;
+}
+
+.welcome-row h1 span {
+  background: linear-gradient(90deg, #3788f7, #8b70ee);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.muted,
+.welcome-row .muted {
+  color: #7185a5 !important;
+}
+
+/* Floating 3D hero card */
+.hero-card {
+  position: relative;
+  overflow: hidden;
+  color: #ffffff !important;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(255,255,255,.35), transparent 32%),
+    linear-gradient(120deg, #398af6 0%, #627cf2 52%, #9b77ed 100%) !important;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 25px;
+  box-shadow:
+    0 8px 0 #d5e3ff,
+    0 18px 40px rgba(69, 111, 210, .20),
+    inset 0 1px 2px rgba(255,255,255,.4);
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.hero-card:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    0 10px 0 #d5e3ff,
+    0 25px 48px rgba(69, 111, 210, .25);
+}
+
+.hero-card::before,
+.hero-card::after {
+  border-color: rgba(255,255,255,.2) !important;
+}
+
+.hero-content h2,
+.hero-content p,
+.hero-tag {
+  color: #ffffff !important;
+}
+
+.hero-tag {
+  background: rgba(255,255,255,.17) !important;
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: 30px;
+  backdrop-filter: blur(10px);
+}
+
+/* Decorative campus illustration */
+.campus-art {
+  filter: drop-shadow(0 16px 20px rgba(31, 57, 125, .18));
+}
+
+.campus-scene {
+  transform-style: preserve-3d;
+  transition: transform .45s ease;
+}
+
+.hero-card:hover .campus-scene {
+  transform: perspective(700px) rotateY(-8deg) rotateX(4deg) translateY(-5px);
+}
+
+/* Dashboard headings */
+.section-heading h2 {
+  color: #19345b !important;
+}
+
+.section-heading p {
+  color: #8293ae !important;
+}
+
+/* 3D module cards */
+.module-grid {
+  gap: 19px;
+}
+
+.module-card {
+  position: relative;
+  color: #19345b !important;
+  background: linear-gradient(145deg, #ffffff, #f5f9ff) !important;
+  border: 1px solid #dce8fa !important;
+  border-radius: 19px;
+  box-shadow:
+    0 5px 0 #e0eaff,
+    0 10px 23px rgba(65, 111, 177, .09),
+    inset 0 1px 1px #ffffff;
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+
+.module-card:hover {
+  color: #19345b !important;
+  border-color: #9cc5ff !important;
+  transform: translateY(-7px) perspective(800px) rotateX(2deg);
+  box-shadow:
+    0 7px 0 #d3e4ff,
+    0 19px 34px rgba(65, 111, 177, .17);
+}
+
+.module-card .card-icon {
+  border-radius: 15px;
+  background: linear-gradient(145deg, #e4f4ff, #e9eaff) !important;
+  box-shadow: 0 5px 12px rgba(80, 130, 210, .10);
+  transition: transform .3s ease;
+}
+
+.module-card:hover .card-icon {
+  transform: translateY(-3px) rotate(-5deg) scale(1.06);
+}
+
+.module-card h3 {
+  color: #24466f !important;
+}
+
+.module-card p {
+  color: #8293ae !important;
+}
+
+.module-card .arrow {
+  color: #4388ed !important;
+  background: #edf5ff !important;
+  border-radius: 50%;
+}
+
+/* Notices and empty states */
+.notice-grid {
+  gap: 16px;
+}
+
+.notice-card {
+  background: #ffffff !important;
+  border: 1px solid #dce8fa !important;
+  border-radius: 18px;
+  box-shadow: 0 7px 22px rgba(65, 111, 177, .08);
+}
+
+.notice-card h3 {
+  color: #24466f !important;
+}
+
+.notice-placeholder {
+  color: #7185a5 !important;
+  background: linear-gradient(145deg, #f0f7ff, #f6f3ff) !important;
+  border: 1px dashed #c9dcf8;
+  border-radius: 14px;
+}
+
+.home-notification-badge {
+  color: white !important;
+  background: #f16b85 !important;
+  box-shadow: 0 3px 9px rgba(241, 107, 133, .25);
+}
+
+/* Connection indicator */
+.live-dot {
+  background: #22c995 !important;
+  box-shadow: 0 0 0 5px #e0f8ef !important;
+}
+
+/* Decorative particles */
+.campus-particle {
+  background: #7cb9ff !important;
+  opacity: .32;
+}
+
+/* Force light appearance even if preferences request dark */
+body[data-campus-theme="dark"] .sidebar {
+  background: linear-gradient(160deg, #ffffff, #edf5ff) !important;
+  color: #19345b !important;
+}
+
+body[data-campus-theme="dark"] .brand,
+body[data-campus-theme="dark"] .nav-link,
+body[data-campus-theme="dark"] .module-card h3,
+body[data-campus-theme="dark"] .module-card p,
+body[data-campus-theme="dark"] .welcome-row h1,
+body[data-campus-theme="dark"] .section-heading h2 {
+  color: #19345b !important;
+}
+
+body[data-campus-theme="dark"] .nav-link:hover,
+body[data-campus-theme="dark"] .nav-link.active {
+  color: #ffffff !important;
+  background: linear-gradient(110deg, #3988f7, #6876f5) !important;
+}
+
+body[data-campus-theme="dark"] .topbar {
+  color: #29466e !important;
+  background: rgba(255,255,255,.9) !important;
+}
+
+body[data-campus-theme="dark"] .module-card {
+  color: #19345b !important;
+  background: linear-gradient(145deg, #ffffff, #f5f9ff) !important;
+  border-color: #dce8fa !important;
+  box-shadow: 0 5px 0 #e0eaff, 0 10px 23px rgba(65,111,177,.09);
+}
+
+body[data-campus-theme="dark"] .notice-placeholder {
+  color: #7185a5 !important;
+  background: linear-gradient(145deg, #f0f7ff, #f6f3ff) !important;
+}
+
+/* Responsive layout */
+@media (max-width: 700px) {
+  .sidebar {
+    background: linear-gradient(160deg, #ffffff, #edf5ff) !important;
+    box-shadow: 12px 0 35px rgba(45, 92, 160, .16);
+  }
+
+  .hero-card {
+    border-radius: 20px;
+  }
+
+  .module-grid {
+    gap: 13px;
+  }
+
+  .module-card {
+    border-radius: 15px;
+  }
+}
+
+/* Motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
