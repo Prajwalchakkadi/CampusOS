@@ -1,15 +1,13 @@
 "use strict";
 
-// CampusOS email delivery through Resend HTTPS API.
-// Uses Node.js built-in fetch; no additional package required.
+// CampusOS email delivery through Gmail SMTP.
+const nodemailer = require("nodemailer");
 
 function getSender(name) {
-    const configured = process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev";
-    const match = configured.match(/<([^>]+)>/);
-    const address = match ? match[1].trim() : configured.trim();
+    const address = (process.env.GMAIL_USER || "").trim();
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) {
-        throw new Error("Invalid RESEND_FROM_EMAIL configuration.");
+    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(address)) {
+        throw new Error("GMAIL_USER is not configured correctly.");
     }
 
     return `"${name}" <${address}>`;
@@ -18,51 +16,32 @@ function getSender(name) {
 // Compatible with existing transporter.sendMail() callers.
 const transporter = {
     async sendMail(options = {}) {
-        const apiKey = process.env.RESEND_API_KEY;
+        const user = (process.env.GMAIL_USER || "").trim();
+        const pass = (process.env.GMAIL_APP_PASSWORD || "").replace(/[[:space:]]+/g, "");
 
-        if (!apiKey) {
-            throw new Error("RESEND_API_KEY is not configured.");
+        if (!user || !pass) {
+            throw new Error("GMAIL_USER or GMAIL_APP_PASSWORD is not configured.");
         }
 
         if (!options.to || !options.subject || (!options.text && !options.html)) {
             throw new Error("Email recipient, subject, and message are required.");
         }
 
-        const payload = {
-            from: options.from || getSender("CampusOS"),
-            to: Array.isArray(options.to) ? options.to : [options.to],
-            subject: options.subject
-        };
-
-        if (options.text) payload.text = options.text;
-        if (options.html) payload.html = options.html;
-
-        const response = await fetch("https://api.resend.com/emails", {
-            method: "POST",
-            headers: {
-                "Authorization": `Bearer ${apiKey}`,
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(payload),
-            signal: AbortSignal.timeout(15000)
+        const mailer = nodemailer.createTransport({
+            host: "smtp.gmail.com",
+            port: 465,
+            secure: true,
+            auth: { user, pass },
+            connectionTimeout: 15000,
+            greetingTimeout: 15000,
+            socketTimeout: 20000
         });
 
-        let result = {};
         try {
-            result = await response.json();
-        } catch {
-            // Keep the error message safe if the API returns non-JSON.
+            return await mailer.sendMail(options);
+        } finally {
+            mailer.close();
         }
-
-        if (!response.ok) {
-            const reason = result.message || result.error || `HTTP ${response.status}`;
-            throw new Error(`Resend email failed: ${reason}`);
-        }
-
-        return {
-            messageId: result.id,
-            response: "Email accepted by Resend"
-        };
     }
 };
 
