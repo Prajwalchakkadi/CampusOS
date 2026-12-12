@@ -6,7 +6,7 @@ const nodemailer = require("nodemailer");
 function getSender(name) {
     const address = (process.env.GMAIL_USER || "").trim();
 
-    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(address)) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) {
         throw new Error("GMAIL_USER is not configured correctly.");
     }
 
