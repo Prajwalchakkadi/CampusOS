@@ -196,6 +196,24 @@ function createApplicationCard(student, applicationId) {
     const currentStatus =
         String(student.status || "pending").toLowerCase();
 
+    const editButton = createButton(
+        "Edit Registration",
+        "#6c757d"
+    );
+
+    editButton.addEventListener("click", () => {
+        if (!adminAuthorized) {
+            alert("Administrator access required.");
+            return;
+        }
+
+        window.location.href =
+            "admin-registration-edit.html?applicationId=" +
+            encodeURIComponent(applicationId);
+    });
+
+    card.appendChild(editButton);
+
     if (currentStatus === "pending") {
 
         const approveButton = createButton(

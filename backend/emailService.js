@@ -162,6 +162,20 @@ If you did not expect this email, please contact your Bus Admin.`
     });
 }
 
+// Student registration email verification OTP.
+async function sendRegistrationOtpEmail(email, otp) {
+    return transporter.sendMail({
+        from: getSender("CampusOS Registration"),
+        to: email,
+        subject: "Your CampusOS registration verification code",
+        text: `Your CampusOS email verification code is: ${otp}
+
+This code expires in 5 minutes. Do not share it with anyone.
+
+If you did not request this code, you can ignore this email.`
+    });
+}
+
 module.exports = {
     transporter,
     sendPasswordSetupEmail,
@@ -169,5 +183,6 @@ module.exports = {
     sendLibraryAdminSetupEmail,
     sendBusAdminSetupEmail,
     sendHostelWardenSetupEmail,
-    sendBusDriverSetupEmail
+    sendBusDriverSetupEmail,
+    sendRegistrationOtpEmail
 };

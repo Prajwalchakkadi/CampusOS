@@ -168,3 +168,17 @@ a {
     gap: 4px;
   }
 }
+
+/* Email verification gate */
+.verification-panel {
+  background: #ffffff;
+  border: 1px solid #dce5ef;
+  border-radius: 12px;
+  padding: 22px;
+  margin: 20px 0;
+}
+.verification-panel .field { margin: 14px 0; }
+.verification-panel [hidden],
+#registrationForm[hidden] { display: none !important; }
+#resendOtpButton { background: #64748b; }
+#verificationMessage { min-height: 22px; }

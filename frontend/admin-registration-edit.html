@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusOS | Edit Student Registration</title>
+<link rel="stylesheet" href="register.css">
+<style>
+.container { max-width: 850px; }
+.editor-status { margin: 15px 0; font-weight: 600; color: #1763ad; }
+.editor-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:22px; }
+.editor-actions button { width:auto; min-width:170px; }
+button:disabled { opacity:.6; cursor:not-allowed; }
+</style>
+</head>
+<body>
+<header class="header">
+<h1>CampusOS</h1>
+<p>Administrator Registration Editor</p>
+</header>
+<main class="container">
+<div class="heading">
+<h2>Edit Student Registration</h2>
+<p>Changes are saved to the existing application.</p>
+</div>
+<p id="applicationStatus" class="notice">Loading application...</p>
+<form id="adminRegistrationForm" hidden>
+<h3>1. Personal Information</h3>
+<div class="form-grid">
+<div class="field"><label>Student Full Name *</label><input name="studentName" required maxlength="120"></div>
+<div class="field"><label>Date of Birth *</label><input type="date" name="dob" required></div>
+<div class="field"><label>Father's Name *</label><input name="fatherName" required maxlength="120"></div>
+<div class="field"><label>Mother's Name *</label><input name="motherName" required maxlength="120"></div>
+<div class="field"><label>Gender *</label><select name="gender" required><option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option><option>Prefer not to say</option></select></div>
+<div class="field"><label>Caste / Community</label><input name="caste" maxlength="80"></div>
+</div>
+<h3>2. College and Academic Information</h3>
+<div class="field"><label>College Name *</label><input name="collegeName" value="Donbosco Institution of Technology Kumbalagodu Bengaluru" readonly required></div>
+<div class="form-grid">
+<div class="field"><label>Course / Branch *</label><select name="courseName" id="courseName" required>
+<option value="">Select course / branch</option>
+<option value="Computer Science and Engineering (CSE)">Computer Science and Engineering (CSE)</option>
+<option value="Computer Science and Engineering - Artificial Intelligence and Machine Learning (CSE-AIML)">Computer Science and Engineering - Artificial Intelligence and Machine Learning (CSE-AIML)</option>
+<option value="Artificial Intelligence and Data Science (AI&DS)">Artificial Intelligence and Data Science (AI&DS)</option>
+<option value="Information Science and Engineering (ISE)">Information Science and Engineering (ISE)</option>
+<option value="Electronics and Communication Engineering (ECE)">Electronics and Communication Engineering (ECE)</option>
+<option value="Electrical and Electronics Engineering (EEE)">Electrical and Electronics Engineering (EEE)</option>
+<option value="Mechanical Engineering">Mechanical Engineering</option>
+<option value="Civil Engineering">Civil Engineering</option>
+<option value="Computer Science and Engineering - IoT and Cyber Security with Blockchain Technology">Computer Science and Engineering - IoT and Cyber Security with Blockchain Technology</option>
+<option value="MBA">Master of Business Administration (MBA)</option>
+</select></div>
+<div class="field"><label>Semester *</label><select name="semester" id="semester" required><option value="">Select course first</option></select></div>
+<div class="field"><label>Class / Year *</label><input name="className" id="className" readonly required></div>
+<div class="field"><label>Section *</label><select name="section" required><option value="">Select section</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select></div>
+<div class="field"><label>Registration Number *</label><input name="registrationNumber" required maxlength="120"></div>
+<div class="field"><label>Date of Joining College *</label><input type="date" name="dateOfJoining" required></div>
+</div>
+<h3>3. Student Contact Information</h3>
+<div class="form-grid">
+<div class="field"><label>Student Email ID *</label><input type="email" name="email" required maxlength="120"></div>
+<div class="field"><label>Student Phone Number *</label><input name="phone" pattern="[0-9]{10}" maxlength="10" inputmode="numeric" required></div>
+</div>
+<h3>4. Parent Contact and Occupation</h3>
+<div class="form-grid">
+<div class="field"><label>Father's Phone Number *</label><input name="fatherPhone" pattern="[0-9]{10}" maxlength="10" inputmode="numeric" required></div>
+<div class="field"><label>Mother's Phone Number *</label><input name="motherPhone" pattern="[0-9]{10}" maxlength="10" inputmode="numeric" required></div>
+<div class="field"><label>Father's Occupation</label><input name="fatherOccupation" maxlength="100"></div>
+<div class="field"><label>Mother's Occupation</label><input name="motherOccupation" maxlength="100"></div>
+<div class="field"><label>Parent's Email ID *</label><input type="email" name="parentEmail" required maxlength="120"></div>
+</div>
+<h3>5. Residential Information</h3>
+<div class="form-grid">
+<div class="field"><label>Native Village Name *</label><input name="village" required maxlength="120"></div>
+<div class="field"><label>Accommodation Type *</label><select name="accommodation" required><option value="">Select accommodation</option><option value="PG">PG</option><option value="Hostel">Hostel</option><option value="Localite">Localite / Day Scholar</option></select></div>
+</div>
+<p class="notice">Application status and student account credentials are not changed by this editor.</p>
+<div class="editor-actions">
+<button type="submit" id="saveButton">Save Registration Changes</button>
+<button type="button" id="backButton" style="background:#6c757d">Back to Admin</button>
+</div>
+<p id="message" class="editor-status" role="status"></p>
+</form>
+</main>
+<script type="module" src="admin-registration-edit.js"></script>
+</body>
+</html>
