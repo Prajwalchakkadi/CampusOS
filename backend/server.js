@@ -1452,6 +1452,7 @@ app.use("/api/focus", require("./focusModeRoutes"));
 app.use("/api/hostel", require("./hostelRoutes"));
 app.use("/api/fee-structures", require("./feeStructureRoutes"));
 app.use("/api/fee-allocation", require("./feeAllocationRoutes"));
+app.use("/api/fee-payment", require("./feePaymentRoutes"));
 app.use("/api/registration", require("./registrationRoutes"));
 // START SERVER
 app.listen(PORT, () => {

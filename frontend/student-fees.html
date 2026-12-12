@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eff6ff">
+  <title>CampusOS | My Fees</title>
+  <link rel="stylesheet" href="student-fees.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="student-home.html">CampusOS</a>
+    <a class="back-link" href="student-home.html">← Student Dashboard</a>
+  </header>
+
+  <main class="container">
+    <section class="page-heading">
+      <p class="eyebrow">STUDENT FINANCE</p>
+      <h1>My Fees</h1>
+      <p>View your allocated fees, payment status and payment history.</p>
+    </section>
+
+    <div id="pageMessage" class="message" role="status">Loading your fee details...</div>
+
+    <section class="summary-grid" aria-label="Fee summary">
+      <article class="summary-card total">
+        <span>Total allocated</span>
+        <strong id="totalFees">—</strong>
+      </article>
+      <article class="summary-card paid">
+        <span>Total paid</span>
+        <strong id="totalPaid">—</strong>
+      </article>
+      <article class="summary-card due">
+        <span>Outstanding balance</span>
+        <strong id="totalDue">—</strong>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <h2>My Fee Allocations</h2>
+          <p>Fee structures assigned to your student account.</p>
+        </div>
+        <button id="refreshButton" type="button">Refresh</button>
+      </div>
+      <div id="feeList" class="fee-list">
+        <p class="empty-state">Loading fee allocations...</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Payment History</h2>
+          <p>Payments recorded by your college administrator.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fee</th>
+              <th>Date</th>
+              <th>Amount</th>
+              <th>Method</th>
+              <th>Reference</th>
+            </tr>
+          </thead>
+          <tbody id="paymentHistory">
+            <tr><td colspan="5" class="empty-state">Loading payment history...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="notice">This page is read-only. For payment or fee corrections, please contact your college administration office.</p>
+  </main>
+
+  <script type="module" src="student-fees.js"></script>
+</body>
+</html>

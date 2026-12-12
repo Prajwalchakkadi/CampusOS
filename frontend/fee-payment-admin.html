@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusOS | Fee Payment Management</title>
+  <link rel="stylesheet" href="fee-payment-admin.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="admin.html" class="brand">CampusOS</a>
+    <a href="admin.html" class="back-link">← Admin Dashboard</a>
+  </header>
+
+  <main class="container">
+    <section class="page-heading">
+      <p class="eyebrow">ADMINISTRATION / FINANCE</p>
+      <h1>Fee Payment Management</h1>
+      <p>Record payments, monitor outstanding balances and review payment history.</p>
+    </section>
+
+    <div id="accessMessage" class="message">Verifying administrator access...</div>
+
+    <div id="dashboardContent" hidden>
+      <section class="summary-grid">
+        <article class="summary-card">
+          <span>Total Allocated</span>
+          <strong id="totalAllocated">₹0.00</strong>
+        </article>
+        <article class="summary-card paid">
+          <span>Total Collected</span>
+          <strong id="totalCollected">₹0.00</strong>
+        </article>
+        <article class="summary-card due">
+          <span>Total Outstanding</span>
+          <strong id="totalOutstanding">₹0.00</strong>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Student Fee Allocations</h2>
+            <p>Select an allocation to view its payment history or record a payment.</p>
+          </div>
+          <button id="refreshButton" type="button">Refresh</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Registration No.</th>
+                <th>Fee Structure</th>
+                <th>Total</th>
+                <th>Paid</th>
+                <th>Outstanding</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="allocationTable">
+              <tr><td colspan="8" class="empty-state">Loading allocations...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="paymentPanel">
+        <div class="panel-heading">
+          <div>
+            <h2 id="formTitle">Record Student Payment</h2>
+            <p id="selectedAllocation">Select an allocation from the table first.</p>
+          </div>
+        </div>
+
+        <form id="paymentForm">
+          <div class="form-grid">
+            <label>Amount (₹)
+              <input id="amount" type="number" min="0.01" step="0.01" required placeholder="e.g. 15000">
+            </label>
+            <label>Payment Method
+              <select id="paymentMethod" required>
+                <option value="Cash">Cash</option>
+                <option value="UPI">UPI</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+              </select>
+            </label>
+            <label>Transaction Reference
+              <input id="transactionReference" maxlength="120" placeholder="Required for UPI / Bank Transfer">
+            </label>
+            <label>Payment Date
+              <input id="paymentDate" type="date" required>
+            </label>
+            <label class="full-width">Remarks
+              <textarea id="remarks" maxlength="500" rows="3" placeholder="Optional remarks"></textarea>
+            </label>
+          </div>
+          <div class="form-actions">
+            <button id="savePaymentButton" type="submit" disabled>Record Payment</button>
+            <button id="cancelEditButton" class="secondary" type="button" hidden>Cancel Correction</button>
+          </div>
+        </form>
+        <div id="formMessage" class="message" hidden></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Payment History</h2>
+            <p id="historyHeading">Select an allocation to view its recorded payments.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Student</th>
+                <th>Amount</th>
+                <th>Method</th>
+                <th>Reference</th>
+                <th>Remarks</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="paymentTable">
+              <tr><td colspan="7" class="empty-state">No allocation selected.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="fee-payment-admin.js"></script>
+</body>
+</html>
