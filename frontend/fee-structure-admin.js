@@ -205,6 +205,19 @@ form.addEventListener("submit", async event => {
         return;
     }
 
+    const selectedCourse = document.getElementById("feeCourseName").value;
+    const selectedSemester = Number(document.getElementById("feeSemester").value);
+
+    if (
+        !selectedCourse ||
+        !Number.isInteger(selectedSemester) ||
+        selectedSemester < 1 ||
+        selectedSemester > (selectedCourse === "MBA" ? 4 : 8)
+    ) {
+        showMessage("Select a valid semester for the chosen course.", true);
+        return;
+    }
+
     const rows = getFeeRows();
 
     if (rows.length < 1 || rows.length > 30) {

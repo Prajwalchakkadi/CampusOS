@@ -730,12 +730,32 @@
                 placeholder="Example: 2026-2027" required>
 
             <label for="feeSemester">Semester</label>
-            <input id="feeSemester" type="text" maxlength="30"
-                placeholder="Example: Semester 1" required>
+            <select id="feeSemester" required>
+                <option value="">Select Semester</option>
+                <option value="1">Semester 1</option>
+                <option value="2">Semester 2</option>
+                <option value="3">Semester 3</option>
+                <option value="4">Semester 4</option>
+                <option value="5">Semester 5</option>
+                <option value="6">Semester 6</option>
+                <option value="7">Semester 7</option>
+                <option value="8">Semester 8</option>
+            </select>
 
             <label for="feeCourseName">Course / Department</label>
-            <input id="feeCourseName" type="text" maxlength="100"
-                placeholder="Example: Computer Science Engineering" required>
+            <select id="feeCourseName" required>
+                <option value="">Select Course</option>
+                <option value="Computer Science and Engineering (CSE)">Computer Science and Engineering (CSE)</option>
+                <option value="Computer Science and Engineering - Artificial Intelligence and Machine Learning (CSE-AIML)">Computer Science and Engineering - Artificial Intelligence and Machine Learning (CSE-AIML)</option>
+                <option value="Artificial Intelligence and Data Science (AI&DS)">Artificial Intelligence and Data Science (AI&DS)</option>
+                <option value="Information Science and Engineering (ISE)">Information Science and Engineering (ISE)</option>
+                <option value="Electronics and Communication Engineering (ECE)">Electronics and Communication Engineering (ECE)</option>
+                <option value="Electrical and Electronics Engineering (EEE)">Electrical and Electronics Engineering (EEE)</option>
+                <option value="Mechanical Engineering">Mechanical Engineering</option>
+                <option value="Civil Engineering">Civil Engineering</option>
+                <option value="Computer Science and Engineering - IoT and Cyber Security with Blockchain Technology">Computer Science and Engineering - IoT and Cyber Security with Blockchain Technology</option>
+                <option value="MBA">MBA</option>
+            </select>
 
             <h3>Fee Categories</h3>
             <div id="feeItemsContainer">
