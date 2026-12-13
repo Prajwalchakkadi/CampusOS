@@ -233,7 +233,11 @@ async function loadSelectedChildData(studentUid) {
 
     await Promise.all([
         loadAttendance(studentUid, requestVersion),
-        loadExamResults(studentUid, requestVersion)
+        loadExamResults(studentUid, requestVersion),
+        loadParentFees(studentUid, requestVersion),
+        loadParentTimetable(studentUid, requestVersion),
+        loadParentTransport(studentUid, requestVersion),
+        loadParentNotifications(studentUid, requestVersion)
     ]);
 }
 
@@ -516,6 +520,216 @@ async function loadAnnouncements() {
 // CHILD SELECTOR
 // ==========================================
 
+
+// ==========================================
+// PARENT EXTENDED SECTIONS — READ ONLY
+// ==========================================
+function sectionMessage(id, message, error = false) {
+    const el = $(id);
+    if (!el) return;
+    el.hidden = false;
+    el.textContent = message;
+    el.classList.toggle("error", error);
+}
+
+function resetSection(loadingId, contentId, message) {
+    sectionMessage(loadingId, message);
+    const content = $(contentId);
+    if (content) content.replaceChildren();
+}
+
+function addSectionCard(containerId, heading, lines) {
+    const container = $(containerId);
+    if (!container) return;
+    const card = document.createElement("article");
+    card.className = "announcement-card";
+    const title = document.createElement("h3");
+    title.textContent = heading || "Details";
+    card.appendChild(title);
+    (lines || []).filter(Boolean).forEach(value => {
+        const p = document.createElement("p");
+        p.textContent = String(value);
+        card.appendChild(p);
+    });
+    container.appendChild(card);
+}
+
+function formatRupees(paise) {
+    return "₹" + (Number(paise || 0) / 100).toLocaleString("en-IN", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+
+async function loadParentFees(uid, version) {
+    resetSection("feesLoading", "feesList", "Loading fee details...");
+    try {
+        const data = await parentApi(`/api/parent/children/${encodeURIComponent(uid)}/fees`);
+        if (version !== childRequestVersion) return;
+        $("feesLoading").hidden = true;
+        const fees = Array.isArray(data.fees) ? data.fees : [];
+        if (!fees.length) return sectionMessage("feesLoading", "No fee allocations available.");
+        fees.forEach(fee => {
+            const details = [
+                fee.academicYear && `Academic year: ${fee.academicYear}`,
+                fee.courseName && `Course: ${fee.courseName}`,
+                fee.semester && `Semester: ${fee.semester}`,
+                `Total allocated: ${formatRupees(fee.totalAmountPaise)}`,
+                `Paid: ${formatRupees(fee.paidAmountPaise)}`,
+                `Outstanding: ${formatRupees(fee.outstandingBalancePaise)}`,
+                `Payment status: ${fee.paymentStatus || "Not specified"}`,
+                "Fee item breakdown:"
+            ];
+
+            const feeItems = Array.isArray(fee.feeItems) ? fee.feeItems : [];
+            if (feeItems.length) {
+                feeItems.forEach(item => {
+                    details.push(
+                        `${item.name || "Fee item"}: ${formatRupees(item.amountPaise)}`
+                    );
+                });
+            } else {
+                details.push("No individual fee items recorded.");
+            }
+
+            details.push("Payment history:");
+            const payments = Array.isArray(fee.paymentHistory)
+                ? fee.paymentHistory
+                : [];
+
+            if (payments.length) {
+                payments.forEach(payment => {
+                    details.push(
+                        `Payment: ${formatRupees(payment.amountPaise)}`
+                    );
+                    if (payment.paymentDate) {
+                        details.push(`Date: ${formatDate(payment.paymentDate)}`);
+                    }
+                    if (payment.paymentMethod) {
+                        details.push(`Method: ${payment.paymentMethod}`);
+                    }
+                    if (payment.transactionReference) {
+                        details.push(`Reference: ${payment.transactionReference}`);
+                    }
+                    if (payment.remarks) {
+                        details.push(`Remarks: ${payment.remarks}`);
+                    }
+                });
+            } else {
+                details.push("No payment transactions recorded.");
+            }
+
+            addSectionCard(
+                "feesList",
+                fee.feeStructureTitle || "Fee allocation",
+                details
+            );
+        });
+    } catch (e) {
+        if (version === childRequestVersion) sectionMessage("feesLoading", e.message, true);
+    }
+}
+
+async function loadParentTimetable(uid, version) {
+    resetSection("timetableLoading", "timetableTable", "Loading timetable...");
+    try {
+        const data = await parentApi(`/api/parent/children/${encodeURIComponent(uid)}/timetable`);
+        if (version !== childRequestVersion) return;
+        $("timetableLoading").hidden = true;
+        const body = $("timetableTable");
+        const entries = Array.isArray(data.entries) ? data.entries : [];
+        if (!entries.length) {
+            const row = body.insertRow();
+            const cell = row.insertCell();
+            cell.colSpan = 5;
+            cell.className = "empty-cell";
+            cell.textContent = "No published timetable available.";
+            return;
+        }
+        entries.forEach(entry => {
+            const row = body.insertRow();
+            [
+                entry.day,
+                [entry.startTime, entry.endTime].filter(Boolean).join(" - "),
+                entry.subject || entry.subjectName,
+                entry.teacherName || entry.facultyName,
+                entry.classroom || entry.room || entry.roomNumber
+            ].forEach(value => {
+                row.insertCell().textContent = value == null ? "" : String(value);
+            });
+        });
+    } catch (e) {
+        if (version === childRequestVersion) sectionMessage("timetableLoading", e.message, true);
+    }
+}
+
+async function loadParentTransport(uid, version) {
+    resetSection("transportLoading", "transportDetails", "Loading transport details...");
+    try {
+        const data = await parentApi(`/api/parent/children/${encodeURIComponent(uid)}/transport`);
+        if (version !== childRequestVersion) return;
+        $("transportLoading").hidden = true;
+        if (!data.assigned) return sectionMessage("transportLoading", data.message || "No active bus assignment.");
+        const bus = data.bus || {};
+        const route = data.route || {};
+        const driver = data.driver || {};
+        const stops = Array.isArray(route.stops) ? route.stops.map(stop =>
+            typeof stop === "string" ? stop : (stop.name || stop.stopName || stop.location || "")
+        ).filter(Boolean).join(", ") : "";
+        addSectionCard("transportDetails", "Assigned Bus", [
+            bus.busName && `Bus: ${bus.busName}`,
+            bus.registrationNumber && `Registration: ${bus.registrationNumber}`,
+            route.routeName && `Route: ${route.routeName}`,
+            route.startPoint && `Start: ${route.startPoint}`,
+            route.endPoint && `End: ${route.endPoint}`,
+            stops && `Stops: ${stops}`,
+            driver.name && `Driver: ${driver.name}`,
+            driver.phone && `Driver phone: ${driver.phone}`
+        ]);
+    } catch (e) {
+        if (version === childRequestVersion) sectionMessage("transportLoading", e.message, true);
+    }
+}
+
+async function loadParentNotifications(uid, version) {
+    resetSection("notificationsLoading", "notificationsList", "Loading notifications...");
+    try {
+        const data = await parentApi(`/api/parent/children/${encodeURIComponent(uid)}/notifications`);
+        if (version !== childRequestVersion) return;
+        $("notificationsLoading").hidden = true;
+        const items = Array.isArray(data.notifications) ? data.notifications : [];
+        if (!items.length) return sectionMessage("notificationsLoading", "No notifications available.");
+        items.forEach(item => addSectionCard("notificationsList", item.title || "Notification", [
+            item.message,
+            item.type && `Type: ${item.type}`,
+            item.createdAt && `Date: ${formatDate(item.createdAt)}`,
+            item.read ? "Status: Read" : "Status: Unread"
+        ]));
+    } catch (e) {
+        if (version === childRequestVersion) sectionMessage("notificationsLoading", e.message, true);
+    }
+}
+
+async function loadParentEvents() {
+    resetSection("eventsLoading", "eventsList", "Loading published events...");
+    try {
+        const data = await parentApi("/api/parent/events");
+        $("eventsLoading").hidden = true;
+        const items = Array.isArray(data.events) ? data.events : [];
+        if (!items.length) return sectionMessage("eventsLoading", "No published college events.");
+        items.forEach(item => addSectionCard("eventsList", item.title || "College event", [
+            item.description,
+            item.date && `Date: ${formatDate(item.date)}`,
+            item.endDate && `End date: ${formatDate(item.endDate)}`,
+            item.venue && `Venue: ${item.venue}`,
+            item.category && `Category: ${item.category}`,
+            item.registrationOpen ? "Registration: Open" : "Registration: Not open"
+        ]));
+    } catch (e) {
+        sectionMessage("eventsLoading", e.message, true);
+    }
+}
+
 const childSelector = $("childSelector");
 
 if (childSelector) {
@@ -575,4 +789,5 @@ if (logoutBtn) {
 if (token && role === "Parent") {
     loadParentDashboard();
     loadAnnouncements();
+    loadParentEvents();
 }

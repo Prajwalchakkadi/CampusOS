@@ -403,4 +403,260 @@ router.get(
     }
 );
 
+
+
+// ==========================================
+// PARENT EXTENDED READ-ONLY SECTIONS
+// Every child endpoint verifies the active parent-child link.
+// ==========================================
+
+// FEES AND PAYMENT HISTORY — READ ONLY
+router.get("/children/:studentUid/fees", authenticateParent, async (req, res) => {
+    try {
+        const child = await getLinkedChild(req.parent.uid, req.params.studentUid);
+        if (!child) {
+            return res.status(403).json({ success: false, message: "You are not authorized to access this student." });
+        }
+
+        const snapshot = await db.collection("studentFeeAllocations")
+            .where("studentUid", "==", child.uid).limit(100).get();
+
+        const fees = [];
+        for (const doc of snapshot.docs) {
+            const allocation = doc.data();
+            const paymentSnapshot = await db.collection("feePayments")
+                .where("allocationId", "==", doc.id).limit(500).get();
+
+            const history = paymentSnapshot.docs.map(paymentDoc => {
+                const payment = paymentDoc.data();
+                return {
+                    id: paymentDoc.id,
+                    amountPaise: payment.amountPaise || 0,
+                    paymentMethod: payment.paymentMethod || "",
+                    paymentDate: toIso(payment.paymentDate) || payment.paymentDate || "",
+                    transactionReference: payment.transactionReference || ""
+                };
+            });
+
+            history.sort((a, b) =>
+                String(b.paymentDate).localeCompare(String(a.paymentDate))
+            );
+
+            const total = Number(allocation.totalAmountPaise || 0);
+            const paid = Number(allocation.paidAmountPaise || 0);
+
+            fees.push({
+                allocationId: doc.id,
+                feeStructureTitle: allocation.feeStructureTitle || "",
+                academicYear: allocation.academicYear || "",
+                courseName: allocation.courseName || "",
+                semester: allocation.semester || "",
+                feeItems: allocation.feeItems || [],
+                totalAmountPaise: total,
+                paidAmountPaise: paid,
+                outstandingBalancePaise: Math.max(0, total - paid),
+                paymentStatus: allocation.paymentStatus || "Pending",
+                paymentHistory: history
+            });
+        }
+
+        return res.json({ success: true, child, fees });
+    } catch (error) {
+        console.error("Parent fees error:", error);
+        return res.status(500).json({ success: false, message: "Unable to load fee details." });
+    }
+});
+
+// PUBLISHED CLASS TIMETABLE — READ ONLY
+router.get("/children/:studentUid/timetable", authenticateParent, async (req, res) => {
+    try {
+        const child = await getLinkedChild(req.parent.uid, req.params.studentUid);
+        if (!child) {
+            return res.status(403).json({ success: false, message: "You are not authorized to access this student." });
+        }
+
+        const assignmentSnapshot = await db.collection("studentAssignments")
+            .where("studentUid", "==", child.uid)
+            .where("status", "==", "active").get();
+
+        if (assignmentSnapshot.empty) {
+            return res.json({ success: true, child, entries: [] });
+        }
+
+        const assignments = assignmentSnapshot.docs.map(doc => doc.data());
+        const timetableSnapshot = await db.collection("collegeTimetables")
+            .where("published", "==", true).get();
+
+        const entries = timetableSnapshot.docs.map(doc => ({
+            id: doc.id,
+            ...doc.data()
+        })).filter(entry => assignments.some(assignment =>
+            String(assignment.className || "").toLowerCase() === String(entry.className || "").toLowerCase() &&
+            String(assignment.section || "").toLowerCase() === String(entry.section || "").toLowerCase() &&
+            String(assignment.semester || "").toLowerCase() === String(entry.semester || "").toLowerCase()
+        ));
+
+        const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+        entries.sort((a, b) =>
+            (days.indexOf(a.day) - days.indexOf(b.day)) ||
+            String(a.startTime || "").localeCompare(String(b.startTime || ""))
+        );
+
+        return res.json({ success: true, child, entries });
+    } catch (error) {
+        console.error("Parent timetable error:", error);
+        return res.status(500).json({ success: false, message: "Unable to load timetable." });
+    }
+});
+
+// ASSIGNED TRANSPORT — READ ONLY
+router.get("/children/:studentUid/transport", authenticateParent, async (req, res) => {
+    try {
+        const child = await getLinkedChild(req.parent.uid, req.params.studentUid);
+        if (!child) {
+            return res.status(403).json({ success: false, message: "You are not authorized to access this student." });
+        }
+
+        const applicationSnap = await db.collection("pendingRegistrations")
+            .doc(child.applicationId).get();
+
+        if (!applicationSnap.exists ||
+            applicationSnap.data().studentUid !== child.uid ||
+            applicationSnap.data().status !== "approved") {
+            return res.status(403).json({ success: false, message: "Approved student registration not found." });
+        }
+
+        const assignment = applicationSnap.data().busAssignment || {};
+        const busId = assignment.busId || "";
+        const routeId = assignment.routeId || "";
+
+        if (!busId || !routeId) {
+            return res.json({ success: true, child, assigned: false, message: "No bus assignment is available." });
+        }
+
+        const [busSnap, routeSnap] = await Promise.all([
+            db.collection("buses").doc(busId).get(),
+            db.collection("busRoutes").doc(routeId).get()
+        ]);
+
+        if (!busSnap.exists || !routeSnap.exists) {
+            return res.json({ success: true, child, assigned: false, message: "The assigned bus or route is unavailable." });
+        }
+
+        const bus = busSnap.data();
+        const route = routeSnap.data();
+
+        if (bus.accountStatus !== "active" ||
+            route.accountStatus !== "active" ||
+            bus.assignedRouteId !== routeId) {
+            return res.json({ success: true, child, assigned: false, message: "The bus assignment is currently unavailable." });
+        }
+
+        let driver = null;
+        const driverUid = bus.assignedDriverId || "";
+        if (driverUid) {
+            const driverSnap = await db.collection("busDrivers").doc(driverUid).get();
+            if (driverSnap.exists) {
+                const data = driverSnap.data();
+                driver = {
+                    name: data.name || "",
+                    phone: data.phone || "",
+                    accountStatus: data.accountStatus || ""
+                };
+            }
+        }
+
+        return res.json({
+            success: true,
+            child,
+            assigned: true,
+            bus: {
+                busName: bus.busName || "",
+                registrationNumber: bus.registrationNumber || ""
+            },
+            route: {
+                routeName: route.routeName || "",
+                startPoint: route.startPoint || "",
+                endPoint: route.endPoint || "",
+                stops: route.stops || []
+            },
+            driver
+        });
+    } catch (error) {
+        console.error("Parent transport error:", error);
+        return res.status(500).json({ success: false, message: "Unable to load transport details." });
+    }
+});
+
+// PUBLISHED COLLEGE EVENTS — VIEW ONLY
+router.get("/events", authenticateParent, async (req, res) => {
+    try {
+        const snapshot = await db.collection("events")
+            .where("status", "==", "published").limit(100).get();
+
+        const events = snapshot.docs.map(doc => {
+            const data = doc.data();
+            return {
+                id: doc.id,
+                title: data.title || "",
+                description: data.description || "",
+                type: data.type || "",
+                category: data.category || "",
+                venue: data.venue || "",
+                date: toIso(data.date) || data.date || "",
+                endDate: toIso(data.endDate) || data.endDate || "",
+                registrationDeadline: toIso(data.registrationDeadline) || data.registrationDeadline || "",
+                registrationOpen: data.registrationOpen === true
+            };
+        }).filter(event => event.title);
+
+        events.sort((a, b) => String(a.date).localeCompare(String(b.date)));
+        return res.json({ success: true, events });
+    } catch (error) {
+        console.error("Parent events error:", error);
+        return res.status(500).json({ success: false, message: "Unable to load college events." });
+    }
+});
+
+// LINKED CHILD NOTIFICATIONS — READ ONLY; DOES NOT MARK AS READ
+router.get("/children/:studentUid/notifications", authenticateParent, async (req, res) => {
+    try {
+        const child = await getLinkedChild(req.parent.uid, req.params.studentUid);
+        if (!child) {
+            return res.status(403).json({ success: false, message: "You are not authorized to access this student." });
+        }
+
+        const snapshot = await db.collection("notifications")
+            .where("recipientUid", "==", child.uid).limit(200).get();
+
+        const notifications = snapshot.docs.map(doc => {
+            const data = doc.data();
+            return {
+                id: doc.id,
+                title: data.title || "",
+                message: data.message || "",
+                type: data.type || "",
+                read: data.read === true,
+                createdAt: toIso(data.createdAt),
+                sender: data.sender || ""
+            };
+        });
+
+        notifications.sort((a, b) =>
+            String(b.createdAt || "").localeCompare(String(a.createdAt || ""))
+        );
+
+        return res.json({
+            success: true,
+            notifications,
+            unreadCount: notifications.filter(item => !item.read).length,
+            total: notifications.length
+        });
+    } catch (error) {
+        console.error("Parent notifications error:", error);
+        return res.status(500).json({ success: false, message: "Unable to load child notifications." });
+    }
+});
+
+
 module.exports = router;

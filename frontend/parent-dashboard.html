@@ -24,6 +24,11 @@
         <a class="nav-link" href="#children"><span class="nav-icon">👨‍👩‍👧</span> My Children</a>
         <a class="nav-link" href="#attendance"><span class="nav-icon">📅</span> Attendance</a>
         <a class="nav-link" href="#academics"><span class="nav-icon">📚</span> Academic Results</a>
+        <a class="nav-link" href="#fees"><span class="nav-icon">💳</span> Fees & Payments</a>
+        <a class="nav-link" href="#timetable"><span class="nav-icon">🗓️</span> Class Timetable</a>
+        <a class="nav-link" href="#transport"><span class="nav-icon">🚌</span> Transport</a>
+        <a class="nav-link" href="#events"><span class="nav-icon">🎉</span> College Events</a>
+        <a class="nav-link" href="#notifications"><span class="nav-icon">🔔</span> Notifications</a>
         <a class="nav-link" href="#announcements"><span class="nav-icon">📢</span> Announcements</a>
         <a class="nav-link" href="#profile"><span class="nav-icon">👤</span> My Profile</a>
     </nav>
@@ -160,6 +165,55 @@
                     <div class="empty-cell">No academic results loaded.</div>
                 </div>
             </article>
+        </section>
+
+
+        <section class="panel" id="fees">
+            <div class="section-heading"><div>
+                <h2>💳 Fees & Payments</h2>
+                <p>View allocated fees and recorded payments. Payment management is restricted to the college administrator.</p>
+            </div></div>
+            <div id="feesLoading" class="status-message">Select a child to load fee details.</div>
+            <div id="feesList" class="results-list"></div>
+        </section>
+
+        <section class="panel" id="timetable">
+            <div class="section-heading"><div>
+                <h2>🗓️ Class Timetable</h2>
+                <p>Published class timetable for the selected child.</p>
+            </div></div>
+            <div id="timetableLoading" class="status-message">Select a child to load timetable.</div>
+            <div class="table-wrap"><table>
+                <thead><tr><th>Day</th><th>Time</th><th>Subject</th><th>Teacher</th><th>Room</th></tr></thead>
+                <tbody id="timetableTable"><tr><td colspan="5" class="empty-cell">No timetable loaded.</td></tr></tbody>
+            </table></div>
+        </section>
+
+        <section class="panel" id="transport">
+            <div class="section-heading"><div>
+                <h2>🚌 Transport Details</h2>
+                <p>Assigned bus, route, stops and driver information.</p>
+            </div></div>
+            <div id="transportLoading" class="status-message">Select a child to load transport details.</div>
+            <div id="transportDetails" class="results-list"></div>
+        </section>
+
+        <section class="panel" id="events">
+            <div class="section-heading"><div>
+                <h2>🎉 College Events</h2>
+                <p>Events published by your college.</p>
+            </div></div>
+            <div id="eventsLoading" class="status-message">Loading events...</div>
+            <div id="eventsList" class="announcement-list"></div>
+        </section>
+
+        <section class="panel" id="notifications">
+            <div class="section-heading"><div>
+                <h2>🔔 Child Notifications</h2>
+                <p>Notifications sent to the selected child's account. View-only.</p>
+            </div></div>
+            <div id="notificationsLoading" class="status-message">Select a child to load notifications.</div>
+            <div id="notificationsList" class="announcement-list"></div>
         </section>
 
         <section class="panel announcements-panel" id="announcements">
