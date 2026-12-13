@@ -524,20 +524,15 @@ async function createParentAccount(applicationId, button) {
     }
 
     if (!confirm(
-        "Create or link the Parent account and send a setup email if it is new?"
-    )) {
-        return;
-    }
+        "Create or link the Parent account and send an activation email if required?"
+    )) return;
 
     button.disabled = true;
     button.textContent = "Creating Parent account...";
 
     try {
         const user = auth.currentUser;
-
-        if (!user) {
-            throw new Error("Please log in again.");
-        }
+        if (!user) throw new Error("Please log in again.");
 
         const idToken = await user.getIdToken(true);
 
@@ -555,21 +550,32 @@ async function createParentAccount(applicationId, button) {
         const result = await response.json();
 
         if (!response.ok || !result.success) {
-            throw new Error(
-                result.message || "Parent account creation failed."
-            );
+            throw new Error(result.message || "Parent account creation failed.");
         }
 
-        alert(result.message + "\nParent email: " + result.email);
+        let message = result.message + "\\nParent email: " + result.email;
+
+        if (result.sendSetupEmail) {
+            try {
+                button.textContent = "Sending activation email...";
+                await sendPasswordResetEmail(auth, result.email);
+                message += "\\n\\nFirebase activation email sent successfully.";
+            } catch (emailError) {
+                console.error("Parent activation email error:", emailError);
+                message +=
+                    "\\n\\nParent account is created and linked, but the activation email could not be sent: " +
+                    emailError.message +
+                    "\\nPlease retry the Parent account action to send it again.";
+            }
+        }
+
+        alert(message);
         await loadApplications();
 
     } catch (error) {
         console.error("Parent account error:", error);
-
-        alert(
-            "Unable to create Parent account: " + error.message
-        );
-
+        alert("Unable to create Parent account: " + error.message);
+    } finally {
         button.disabled = false;
         button.textContent = "Create Parent Account";
     }

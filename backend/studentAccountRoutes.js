@@ -3,7 +3,6 @@ const express = require("express");
 const crypto = require("crypto");
 const { db, auth } = require("./firebaseAdmin");
 const { FieldValue } = require("firebase-admin/firestore");
-const { sendParentSetupEmail } = require("./emailService");
 
 const router = express.Router();
 
@@ -398,6 +397,7 @@ router.post(
 
             let parentUser;
             let isNewAccount = false;
+        let needsSetupEmail = false;
 
             try {
                 parentUser = await auth.getUserByEmail(email);
@@ -420,6 +420,11 @@ router.post(
                         message: "Parent account profile is missing. Contact the system administrator."
                     });
                 }
+
+            needsSetupEmail =
+                !parentUser.emailVerified &&
+                existingParent.data().credentialStatus === "issued";
+
             } catch (error) {
                 if (error.code !== "auth/user-not-found") {
                     throw error;
@@ -439,6 +444,7 @@ router.post(
                 });
 
                 isNewAccount = true;
+            needsSetupEmail = true;
             }
 
             const parentRef = db.collection("parents").doc(parentUser.uid);
@@ -481,19 +487,17 @@ router.post(
                 parentAccountLinkedAt: FieldValue.serverTimestamp()
             });
 
-            if (isNewAccount) {
-                const setupLink = await auth.generatePasswordResetLink(email);
-                await sendParentSetupEmail(email, setupLink);
-            }
+
 
             return res.status(isNewAccount ? 201 : 200).json({
                 success: true,
                 message: isNewAccount
-                    ? "Parent account created, linked and setup email sent."
+                    ? "Parent account created and linked successfully."
                     : "Student linked to the existing Parent account.",
                 email,
                 linkedStudent: studentName,
-                accountCreated: isNewAccount
+                accountCreated: isNewAccount,
+                sendSetupEmail: needsSetupEmail
             });
         } catch (error) {
             console.error("Parent account creation error:", error);
