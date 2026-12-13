@@ -623,7 +623,18 @@ async function updateParentEmail(applicationId, button) {
             throw new Error(result.message || "Parent email update failed.");
         }
 
-        alert(result.message + "\nNew Parent email: " + result.email);
+        let message = result.message + "\nNew Parent email: " + result.email;
+
+        try {
+            button.textContent = "Sending password reset link...";
+            await sendPasswordResetEmail(auth, result.email);
+            message += "\n\nPassword reset link sent successfully. Ask the parent to check Gmail Inbox and Spam.";
+        } catch (emailError) {
+            console.error("Parent password reset email error:", emailError);
+            message += "\n\nEmail update succeeded, but the reset link could not be sent: " + emailError.message;
+        }
+
+        alert(message);
         await loadApplications();
 
     } catch (error) {
