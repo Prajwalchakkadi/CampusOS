@@ -212,6 +212,16 @@ async function loadParentDashboard() {
 // LOAD SELECTED CHILD DATA
 // ==========================================
 
+function getParentPage() {
+    const pageClass = [...document.body.classList].find(
+        name => name.startsWith("parent-page-")
+    );
+
+    return pageClass
+        ? pageClass.slice("parent-page-".length)
+        : "dashboard";
+}
+
 async function loadSelectedChildData(studentUid) {
     // Only permit a UID returned by the authenticated dashboard API.
     const child = linkedChildren.find(
@@ -228,17 +238,44 @@ async function loadSelectedChildData(studentUid) {
     const requestVersion = ++childRequestVersion;
 
     displayChild(child);
-    resetAttendance();
-    resetResults();
 
-    await Promise.all([
-        loadAttendance(studentUid, requestVersion),
-        loadExamResults(studentUid, requestVersion),
-        loadParentFees(studentUid, requestVersion),
-        loadParentTimetable(studentUid, requestVersion),
-        loadParentTransport(studentUid, requestVersion),
-        loadParentNotifications(studentUid, requestVersion)
-    ]);
+    const page = getParentPage();
+
+    try {
+        switch (page) {
+            case "attendance":
+                resetAttendance();
+                await loadAttendance(studentUid, requestVersion);
+                break;
+
+            case "academics":
+                resetResults();
+                await loadExamResults(studentUid, requestVersion);
+                break;
+
+            case "fees":
+                await loadParentFees(studentUid, requestVersion);
+                break;
+
+            case "timetable":
+                await loadParentTimetable(studentUid, requestVersion);
+                break;
+
+            case "transport":
+                await loadParentTransport(studentUid, requestVersion);
+                break;
+
+            case "notifications":
+                await loadParentNotifications(studentUid, requestVersion);
+                break;
+
+            default:
+                // Overview, Children and Profile need no child module request.
+                break;
+        }
+    } catch (error) {
+        console.error("Parent module loading error:", error);
+    }
 }
 
 // ==========================================
@@ -788,6 +825,14 @@ if (logoutBtn) {
 
 if (token && role === "Parent") {
     loadParentDashboard();
-    loadAnnouncements();
-    loadParentEvents();
+
+    const page = getParentPage();
+
+    if (page === "announcements") {
+        loadAnnouncements();
+    }
+
+    if (page === "events") {
+        loadParentEvents();
+    }
 }

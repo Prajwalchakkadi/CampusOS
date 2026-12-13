@@ -4,10 +4,35 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#10251F">
-    <title>CampusOS | Parent Dashboard</title>
+    <title>CampusOS | Parent Overview</title>
     <link rel="stylesheet" href="parent-dashboard.css">
+
+<style>
+.parent-page-dashboard .page-content > section:not(#overview):not(.hero-card):not(#children),
+.parent-page-children .page-content > section:not(#children),
+.parent-page-attendance .page-content > section:not(#children):not(#attendance):not(.content-grid),
+.parent-page-academics .page-content > section:not(#children):not(.content-grid),
+.parent-page-fees .page-content > section:not(#children):not(#fees),
+.parent-page-timetable .page-content > section:not(#children):not(#timetable),
+.parent-page-transport .page-content > section:not(#children):not(#transport),
+.parent-page-events .page-content > section:not(#children):not(#events),
+.parent-page-notifications .page-content > section:not(#children):not(#notifications),
+.parent-page-announcements .page-content > section:not(#children):not(#announcements),
+.parent-page-profile .page-content > section:not(#children):not(#profile) {
+    display: none !important;
+}
+.parent-page-attendance .content-grid > article:nth-child(2),
+.parent-page-academics .content-grid > article:nth-child(1) {
+    display: none !important;
+}
+.parent-page-attendance .content-grid,
+.parent-page-academics .content-grid {
+    display: grid !important;
+}
+</style>
+
 </head>
-<body>
+<body class="parent-page-dashboard">
 
 <div class="campus-particles" id="campusParticles" aria-hidden="true"></div>
 
@@ -20,17 +45,17 @@
     <p class="nav-label">PARENT WORKSPACE</p>
 
     <nav class="nav">
-        <a class="nav-link active" href="#overview"><span class="nav-icon">🏠</span> Overview</a>
-        <a class="nav-link" href="#children"><span class="nav-icon">👨‍👩‍👧</span> My Children</a>
-        <a class="nav-link" href="#attendance"><span class="nav-icon">📅</span> Attendance</a>
-        <a class="nav-link" href="#academics"><span class="nav-icon">📚</span> Academic Results</a>
-        <a class="nav-link" href="#fees"><span class="nav-icon">💳</span> Fees & Payments</a>
-        <a class="nav-link" href="#timetable"><span class="nav-icon">🗓️</span> Class Timetable</a>
-        <a class="nav-link" href="#transport"><span class="nav-icon">🚌</span> Transport</a>
-        <a class="nav-link" href="#events"><span class="nav-icon">🎉</span> College Events</a>
-        <a class="nav-link" href="#notifications"><span class="nav-icon">🔔</span> Notifications</a>
-        <a class="nav-link" href="#announcements"><span class="nav-icon">📢</span> Announcements</a>
-        <a class="nav-link" href="#profile"><span class="nav-icon">👤</span> My Profile</a>
+        <a class="nav-link active" href="parent-dashboard.html"><span class="nav-icon">🏠</span> Overview</a>
+        <a class="nav-link" href="parent-children.html"><span class="nav-icon">👨‍👩‍👧</span> My Children</a>
+        <a class="nav-link" href="parent-attendance.html"><span class="nav-icon">📅</span> Attendance</a>
+        <a class="nav-link" href="parent-academics.html"><span class="nav-icon">📚</span> Academic Results</a>
+        <a class="nav-link" href="parent-fees.html"><span class="nav-icon">💳</span> Fees & Payments</a>
+        <a class="nav-link" href="parent-timetable.html"><span class="nav-icon">🗓️</span> Class Timetable</a>
+        <a class="nav-link" href="parent-transport.html"><span class="nav-icon">🚌</span> Transport</a>
+        <a class="nav-link" href="parent-events.html"><span class="nav-icon">🎉</span> College Events</a>
+        <a class="nav-link" href="parent-notifications.html"><span class="nav-icon">🔔</span> Notifications</a>
+        <a class="nav-link" href="parent-announcements.html"><span class="nav-icon">📢</span> Announcements</a>
+        <a class="nav-link" href="parent-profile.html"><span class="nav-icon">👤</span> My Profile</a>
     </nav>
 
     <div class="sidebar-bottom">
