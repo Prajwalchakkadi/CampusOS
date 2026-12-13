@@ -762,3 +762,358 @@ button:active {
         border-radius: 50% / 13%;
     }
 }
+
+/* ==========================================
+   CAMPUSOS — SOFT NEUMORPHIC LOGIN REDESIGN
+   Preserves existing HTML and authentication
+========================================== */
+
+:root {
+    --campus-blue: #087cf0;
+    --campus-purple: #8b42f5;
+    --campus-navy: #14275f;
+}
+
+html, body {
+    min-height: 100%;
+}
+
+body {
+    color: #172653;
+    background:
+        radial-gradient(circle at 5% 5%, #dce8ff 0, transparent 32%),
+        radial-gradient(circle at 95% 90%, #e5dcff 0, transparent 35%),
+        linear-gradient(135deg, #f8faff, #eaf0ff 55%, #f8f9ff);
+}
+
+/* Desktop branding */
+.left-section {
+    background: linear-gradient(145deg, #e9f1ff, #f7f8ff);
+    color: #172653;
+}
+
+.brand-icon {
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #13d7f5, #087cf0 55%, #a344f5);
+    color: white;
+    box-shadow: 0 8px 22px rgba(57, 119, 240, .28);
+}
+
+.brand p {
+    color: #6278a8;
+}
+
+.welcome h2,
+.welcome > p,
+.feature,
+.footer-text {
+    color: #263968;
+}
+
+.welcome h2 span,
+.feature span {
+    color: #087cf0;
+}
+
+.welcome-tag {
+    color: #087cf0;
+    border-color: #c5d7f8;
+}
+
+/* Main login area */
+.right-section {
+    background: transparent;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 540px;
+    padding: 42px 38px;
+    color: #172653;
+    background: linear-gradient(145deg, #f8faff, #e9efff);
+    border: 1px solid rgba(255,255,255,.95);
+    border-radius: 50% / 14%;
+    box-shadow:
+        16px 16px 35px rgba(75, 98, 155, .16),
+        -12px -12px 30px rgba(255,255,255,.95),
+        inset 2px 2px 8px rgba(255,255,255,.85);
+    backdrop-filter: blur(12px);
+    transform: none;
+    animation: loginAppear .6s ease both;
+}
+
+.login-box:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        18px 18px 38px rgba(75, 98, 155, .18),
+        -12px -12px 30px rgba(255,255,255,.95);
+}
+
+.mobile-brand {
+    display: none;
+}
+
+.login-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.small-heading {
+    color: #087cf0;
+}
+
+.login-heading h2 {
+    color: #14275f;
+    font-size: 30px;
+}
+
+.login-heading p,
+.help-text {
+    color: #7180a2;
+}
+
+/* Form labels */
+form label {
+    color: #243968;
+}
+
+/* Pill-shaped role selector */
+select {
+    min-height: 53px;
+    border-radius: 50px;
+    padding: 14px 20px;
+    color: #263968;
+    background: #eef2ff;
+    border: 1px solid #d5def5;
+    box-shadow:
+        5px 5px 12px rgba(88, 108, 155, .12),
+        -5px -5px 12px rgba(255,255,255,.95);
+}
+
+/* Remove old glowing credential wrapper */
+.login-credentials-circle {
+    padding: 0;
+    margin: 22px 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.login-credentials-circle:focus-within {
+    border: none;
+    box-shadow: none;
+}
+
+.login-credentials-circle label {
+    color: #263968;
+    margin: 17px 10px 9px;
+}
+
+/* Email and password pill fields */
+.login-credentials-circle input[type="email"],
+.login-credentials-circle input[type="password"] {
+    width: 100%;
+    min-height: 55px;
+    padding: 15px 22px;
+    border-radius: 50px;
+    color: #243968;
+    background: linear-gradient(145deg, #e9efff, #f8faff);
+    border: 1px solid #d6def3;
+    box-shadow:
+        inset 4px 4px 9px rgba(91, 110, 155, .12),
+        inset -4px -4px 9px rgba(255,255,255,.95);
+}
+
+.login-credentials-circle input:focus {
+    border-color: #5798f5;
+    box-shadow:
+        inset 2px 2px 5px rgba(91, 110, 155, .08),
+        0 0 0 3px rgba(42, 126, 242, .10);
+}
+
+input::placeholder {
+    color: #8997b7;
+}
+
+/* Remember me */
+.remember {
+    color: #526486;
+}
+
+.remember input {
+    accent-color: #087cf0;
+}
+
+.options a,
+.register-link a {
+    color: #087cf0;
+}
+
+/* Gradient login button */
+#loginButton {
+    min-height: 53px;
+    border-radius: 50px;
+    background: linear-gradient(105deg, #08b9ee, #087cf0 50%, #9841ef);
+    color: #fff;
+    box-shadow: 0 9px 20px rgba(64, 108, 230, .24);
+}
+
+#loginButton:hover {
+    background: linear-gradient(105deg, #079fdf, #176be9 50%, #8235e4);
+    transform: translateY(-2px);
+}
+
+#loginButton:disabled {
+    opacity: .65;
+}
+
+#message {
+    color: #176bc9;
+}
+
+.register-link {
+    color: #526486;
+    text-align: center;
+}
+
+.security-note {
+    color: #526b9d;
+    background: #edf3ff;
+    border: 1px solid #dce6fa;
+    border-radius: 50px;
+}
+
+.help-text {
+    text-align: center;
+}
+
+/* Mobile-first circular login layout */
+@media (max-width: 850px) {
+    body {
+        min-height: 100vh;
+        background:
+            radial-gradient(circle at 0% 0%, #dce8ff, transparent 35%),
+            radial-gradient(circle at 100% 100%, #e5dcff, transparent 35%),
+            linear-gradient(145deg, #f8faff, #eaf0ff);
+    }
+
+    .container {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .left-section {
+        display: none;
+    }
+
+    .right-section {
+        width: 100%;
+        min-height: 100vh;
+        padding: 35px 16px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: visible;
+    }
+
+    .mobile-brand {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 13px;
+        margin: 0 auto 35px;
+    }
+
+    .mobile-brand .brand-icon {
+        width: 66px;
+        height: 66px;
+        border-radius: 50%;
+        font-size: 35px;
+        box-shadow: 0 8px 22px rgba(57,119,240,.25);
+    }
+
+    .mobile-brand > span {
+        color: #14275f;
+        font-size: 27px;
+        font-weight: 800;
+    }
+
+    .login-box {
+        width: 100%;
+        max-width: 520px;
+        padding: 38px 28px;
+        border-radius: 50% / 13%;
+    }
+
+    .login-heading h2 {
+        font-size: 29px;
+    }
+
+    .login-credentials-circle {
+        margin: 20px 0;
+    }
+
+    .options {
+        margin: 18px 0;
+    }
+
+    .security-note {
+        font-size: 11px;
+    }
+}
+
+/* Smaller mobile screens */
+@media (max-width: 420px) {
+    .right-section {
+        padding: 25px 12px;
+    }
+
+    .mobile-brand {
+        margin-bottom: 27px;
+    }
+
+    .mobile-brand .brand-icon {
+        width: 54px;
+        height: 54px;
+        font-size: 29px;
+    }
+
+    .mobile-brand > span {
+        font-size: 24px;
+    }
+
+    .login-box {
+        padding: 32px 23px;
+        border-radius: 50% / 12%;
+    }
+
+    .login-heading h2 {
+        font-size: 25px;
+    }
+
+    .login-heading p {
+        font-size: 13px;
+    }
+
+    .login-credentials-circle input[type="email"],
+    .login-credentials-circle input[type="password"] {
+        min-height: 51px;
+        padding: 13px 18px;
+        font-size: 13px;
+    }
+
+    .options a,
+    .remember {
+        font-size: 11px;
+    }
+}
+
+/* Prevent horizontal scrolling */
+* {
+    max-width: 100%;
+}
