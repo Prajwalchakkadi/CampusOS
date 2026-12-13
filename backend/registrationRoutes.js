@@ -1,4 +1,5 @@
 const express = require("express");
+const { isDeepStrictEqual } = require("node:util");
 const { auth } = require("./firebaseAdmin");
 const { FieldValue } = require("firebase-admin/firestore");
 const { db } = require("./firebaseAdmin");
@@ -472,6 +473,8 @@ router.put("/admin/applications/:applicationId", async (req, res) => {
             lastEditedBy: decoded.uid || decoded.email || "administrator"
         };
 
+        const auditRef = db.collection("registrationAuditLogs").doc();
+
         const outcome = await db.runTransaction(async transaction => {
             const [currentSnapshot, registrationSnapshot, emailSnapshot] =
                 await Promise.all([
@@ -491,16 +494,52 @@ router.put("/admin/applications/:applicationId", async (req, res) => {
             if (!currentSnapshot.exists) return "missing";
 
             if (registrationSnapshot.docs.some(doc =>
-                doc.id !== req.params.applicationId) ||
+                    doc.id !== req.params.applicationId) ||
                 emailSnapshot.docs.some(doc =>
                     doc.id !== req.params.applicationId)) {
                 return "duplicate";
             }
 
+            const currentData = currentSnapshot.data();
+            const previousValues = {};
+            const updatedValues = {};
+
+            const changedFields = Object.keys(updates).filter(field => {
+                if (["updatedAt", "lastEditedBy"].includes(field)) {
+                    return false;
+                }
+
+                const before = currentData[field] ?? null;
+                const after = updates[field] ?? null;
+
+                if (isDeepStrictEqual(before, after)) return false;
+
+                previousValues[field] = before;
+                updatedValues[field] = after;
+                return true;
+            });
+
             transaction.update(applicationRef, updates);
+
+            if (changedFields.length > 0) {
+                transaction.set(auditRef, {
+                    actorUid: decoded.uid || null,
+                    actorEmail: decoded.email || null,
+                    action: "STUDENT_REGISTRATION_UPDATED",
+                    recordType: "studentRegistration",
+                    recordId: req.params.applicationId,
+                    details: {
+                        registrationNumber,
+                        changedFields,
+                        previousValues,
+                        updatedValues
+                    },
+                    createdAt: FieldValue.serverTimestamp()
+                });
+            }
+
             return "updated";
         });
-
         if (outcome === "missing") {
             return res.status(404).json({
                 success: false,
@@ -525,6 +564,62 @@ router.put("/admin/applications/:applicationId", async (req, res) => {
         return res.status(500).json({
             success: false,
             message: "Unable to update registration. Please try again later."
+        });
+    }
+});
+
+
+// ==========================================
+// ADMINISTRATOR REGISTRATION AUDIT HISTORY
+// ==========================================
+router.get("/admin/applications/:applicationId/audit", async (req, res) => {
+    try {
+        const header = req.headers.authorization || "";
+        const token = header.startsWith("Bearer ")
+            ? header.slice(7).trim()
+            : "";
+
+        if (!token) {
+            return res.status(401).json({
+                success: false,
+                message: "Administrator authentication required."
+            });
+        }
+
+        let decoded;
+        try {
+            decoded = await auth.verifyIdToken(token);
+        } catch {
+            return res.status(401).json({
+                success: false,
+                message: "Invalid or expired administrator session."
+            });
+        }
+
+        if (decoded.admin !== true) {
+            return res.status(403).json({
+                success: false,
+                message: "Administrator access required."
+            });
+        }
+
+        const snapshot = await db.collection("registrationAuditLogs")
+            .where("recordId", "==", req.params.applicationId)
+            .orderBy("createdAt", "desc")
+            .limit(50)
+            .get();
+
+        const audits = snapshot.docs.map(doc => ({
+            id: doc.id,
+            ...doc.data()
+        }));
+
+        return res.json({ success: true, audits });
+    } catch (error) {
+        console.error("Registration audit history:", error.code || error.message);
+        return res.status(500).json({
+            success: false,
+            message: "Unable to load registration audit history."
         });
     }
 });

@@ -214,6 +214,152 @@ function createApplicationCard(student, applicationId) {
 
     card.appendChild(editButton);
 
+    // REGISTRATION EDIT HISTORY
+    const historyButton = createButton(
+        "View Edit History",
+        "#0d6efd"
+    );
+
+    const historyPanel = document.createElement("div");
+    historyPanel.style.cssText =
+        "display:none;margin-top:12px;padding:14px;" +
+        "background:#f8f9fa;border:1px solid #ddd;border-radius:8px;";
+
+    historyButton.addEventListener("click", async () => {
+        if (!adminAuthorized) {
+            alert("Administrator access required.");
+            return;
+        }
+
+        const isVisible = historyPanel.style.display !== "none";
+
+        if (isVisible) {
+            historyPanel.style.display = "none";
+            historyButton.textContent = "View Edit History";
+            return;
+        }
+
+        historyPanel.style.display = "block";
+        historyButton.disabled = true;
+        historyButton.textContent = "Loading History...";
+        historyPanel.textContent = "Loading registration edit history...";
+
+        try {
+            const user = auth.currentUser;
+            if (!user) {
+                throw new Error("Please log in again.");
+            }
+
+            const idToken = await user.getIdToken(true);
+
+            const response = await fetch(
+                `${API_URL}/api/registration/admin/applications/${encodeURIComponent(applicationId)}/audit`,
+                {
+                    method: "GET",
+                    headers: {
+                        "Authorization": "Bearer " + idToken
+                    }
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(
+                    result.message || "Unable to load edit history."
+                );
+            }
+
+            historyPanel.replaceChildren();
+
+            if (!Array.isArray(result.audits) || result.audits.length === 0) {
+                historyPanel.textContent = "No registration edit history found.";
+            } else {
+                const heading = document.createElement("h4");
+                heading.textContent = "Registration Edit History";
+                historyPanel.appendChild(heading);
+
+                const displayValue = (value) => {
+                    if (value === null || value === undefined) {
+                        return "Not set";
+                    }
+
+                    if (typeof value === "object") {
+                        return JSON.stringify(value);
+                    }
+
+                    return String(value);
+                };
+
+                for (const audit of result.audits) {
+                    const entry = document.createElement("div");
+                    entry.style.cssText =
+                        "padding:12px;margin:10px 0;background:white;" +
+                        "border:1px solid #ddd;border-radius:6px;";
+
+                    const actor = document.createElement("p");
+                    actor.textContent =
+                        "Edited by: " +
+                        (audit.actorEmail || audit.actorUid || "Administrator");
+
+                    const created = document.createElement("p");
+                    const timestamp = audit.createdAt;
+                    let dateText = "Date unavailable";
+
+                    if (timestamp) {
+                        const dateValue =
+                            timestamp.seconds
+                                ? new Date(timestamp.seconds * 1000)
+                                : timestamp._seconds
+                                    ? new Date(timestamp._seconds * 1000)
+                                    : new Date(timestamp);
+
+                        if (!Number.isNaN(dateValue.getTime())) {
+                            dateText = dateValue.toLocaleString();
+                        }
+                    }
+
+                    created.textContent = "Edited on: " + dateText;
+                    entry.append(actor, created);
+
+                    const details = audit.details || {};
+                    const fields = Array.isArray(details.changedFields)
+                        ? details.changedFields
+                        : [];
+
+                    for (const field of fields) {
+                        const change = document.createElement("p");
+                        change.style.cssText =
+                            "margin:8px 0;overflow-wrap:anywhere;";
+
+                        change.textContent =
+                            field +
+                            " | Previous: " +
+                            displayValue(details.previousValues?.[field]) +
+                            " | Updated: " +
+                            displayValue(details.updatedValues?.[field]);
+
+                        entry.appendChild(change);
+                    }
+
+                    historyPanel.appendChild(entry);
+                }
+            }
+
+            historyButton.textContent = "Hide Edit History";
+
+        } catch (error) {
+            console.error("Registration audit history error:", error);
+            historyPanel.textContent =
+                "Unable to load edit history: " + error.message;
+            historyButton.textContent = "Retry Edit History";
+        } finally {
+            historyButton.disabled = false;
+        }
+    });
+
+    card.append(historyButton, historyPanel);
+
     if (currentStatus === "pending") {
 
         const approveButton = createButton(
