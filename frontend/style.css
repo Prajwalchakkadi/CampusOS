@@ -705,3 +705,60 @@ button:active {
         scroll-behavior: auto !important;
     }
 }
+
+/* CAMPUSOS CIRCULAR LOGIN DESIGN */
+.login-credentials-circle {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 30px 25px;
+    margin: 15px 0 22px;
+    border: 2px solid #10B981;
+    border-radius: 50% / 17%;
+    background: linear-gradient(145deg, #ffffff, #ecfdf5);
+    box-shadow:
+        0 0 0 5px rgba(16,185,129,.08),
+        0 10px 30px rgba(16,185,129,.13),
+        inset 0 0 18px rgba(16,185,129,.06);
+    transition: box-shadow .3s ease, border-color .3s ease;
+}
+
+.login-credentials-circle:focus-within {
+    border-color: #047857;
+    box-shadow: 0 0 22px rgba(16,185,129,.28);
+}
+
+.login-credentials-circle label {
+    color: #123D2E;
+}
+
+.login-credentials-circle input[type="email"],
+.login-credentials-circle input[type="password"] {
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 50px;
+}
+
+#loginButton.is-authenticating {
+    animation: campusLoginMove .75s ease-in-out infinite alternate;
+    box-shadow: 0 0 22px rgba(16,185,129,.55);
+    cursor: wait;
+}
+
+@keyframes campusLoginMove {
+    0% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-5px) scale(1.025);
+    }
+    100% {
+        transform: translateY(2px) scale(.99);
+    }
+}
+
+@media (max-width: 480px) {
+    .login-credentials-circle {
+        padding: 24px 20px;
+        border-radius: 50% / 13%;
+    }
+}

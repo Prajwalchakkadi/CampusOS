@@ -160,6 +160,7 @@ if (loginForm) {
         if (loginButton) {
             loginButton.disabled = true;
             loginButton.textContent = "Signing in...";
+            loginButton.classList.add("is-authenticating");
         }
 
         clearSession();
@@ -256,7 +257,8 @@ if (loginForm) {
 
             saveSession(tokenResult.token, user, actualRole);
 
-            showMessage("Login successful. Opening your dashboard...", "success");
+            loginButton.classList.remove("is-authenticating");
+        showMessage("Login successful. Opening your dashboard...", "success");
 
             window.location.replace(dashboard);
 
@@ -271,6 +273,7 @@ if (loginForm) {
             if (loginButton) {
                 loginButton.disabled = false;
                 loginButton.textContent = "Login";
+            loginButton.classList.remove("is-authenticating");
             }
         }
     });
